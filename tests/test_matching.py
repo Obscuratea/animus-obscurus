@@ -12,7 +12,8 @@ def pick(name):
 
 class Pure(unittest.TestCase):
     def test_search_terms(self):
-        self.assertIn("My Little Monster", matching.search_terms("My Little Monster OVA"))
+        terms = matching.search_terms("My Little Monster OVA")   # AniList finds nothing for the name as written
+        self.assertEqual(terms[:2], ["My Little Monster OVA", "My Little Monster"])
         self.assertIn("Haikyu!!", matching.search_terms("Haikyu!! Second Season"))
         self.assertIn("Kamisama Kiss", matching.search_terms("Kamisama Kiss 2"))
         self.assertEqual(matching.search_terms("Frieren")[0], "Frieren")
@@ -44,10 +45,6 @@ class Picks(unittest.TestCase):
     def test_toradora_ova(self):
         c, _ = pick("Toradora! OVA")
         self.assertEqual(c["format"], "OVA")
-
-    def test_my_little_monster_ova(self):
-        # AniList finds nothing for the name as written; the plain term without "OVA" is the one that answers
-        self.assertEqual(CANDS["My Little Monster OVA"]["term"], "My Little Monster")
 
     def test_frieren(self):
         c, _ = pick("Frieren")

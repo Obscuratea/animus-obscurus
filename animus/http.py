@@ -101,6 +101,7 @@ def dispatch(req):
     except ApiError as e:
         return error(e.status, e.message)
     except ValueError:
+        traceback.print_exc()   # the answer stays short; the console shows where it came from
         return error(400, "bad request")
     except Exception as e:   # AniList or another site failing: a plain message, not a crash
         traceback.print_exc()
@@ -117,8 +118,14 @@ class Handler(BaseHTTPRequestHandler):
     def _handle(self):
         url = urlparse(self.path)
         query = {k: v[0] for k, v in parse_qs(url.query, keep_blank_values=True).items()}
-        length = int(self.headers.get("Content-Length") or 0)
-        body = self.rfile.read(length) if length > 0 else b""
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            length = -1
+        if length < 0:
+            self.close_connection = True   # the body can't be read, so this connection can't be reused
+            return self.send(error(400, "bad request"))
+        body = self.rfile.read(length) if length else b""
         req = Request(self.command, unquote(url.path), query, {}, self.headers, body)
         self.send(dispatch(req))
 
@@ -133,7 +140,7 @@ class Handler(BaseHTTPRequestHandler):
         for k, v in resp.headers.items():
             self.send_header(k, v)
         self.end_headers()
-        if resp.status != 304 and self.command != "HEAD":
+        if resp.status != 304:
             self.wfile.write(resp.body)
 
 

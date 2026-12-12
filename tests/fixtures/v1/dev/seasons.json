@@ -1,0 +1,972 @@
+{
+ "Black Clover Season 2": {
+  "at": 1797082718.2826931,
+  "v": 4,
+  "seasons": [
+   {
+    "n": 1,
+    "title": "Black Clover",
+    "ro": "Black Clover",
+    "jp": "\u30d6\u30e9\u30c3\u30af\u30af\u30ed\u30fc\u30d0\u30fc",
+    "parts": [
+     {
+      "id": 97940,
+      "episodes": 170
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx97940-fyh8o7gNbha0.png",
+    "episodes": 170,
+    "airing": false
+   },
+   {
+    "n": 2,
+    "title": "Black Clover Season 2",
+    "ro": "Black Clover 2nd Season",
+    "jp": "\u30d6\u30e9\u30c3\u30af\u30af\u30ed\u30fc\u30d0\u30fc \u7b2c2\u671f",
+    "parts": [
+     {
+      "id": 195604,
+      "episodes": 10
+     }
+    ],
+    "next": {
+     "episode": 11,
+     "at": 1797084000
+    },
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx195604-tSZcfKbVqSEG.jpg",
+    "episodes": 10,
+    "airing": true
+   }
+  ],
+  "rel": [
+   97940
+  ]
+ },
+ "Reincarnated as a Sword Season 2": {
+  "at": 1797082718.2827356,
+  "v": 4,
+  "seasons": [
+   {
+    "n": 1,
+    "title": "Reincarnated as a Sword",
+    "ro": "Tensei Shitara Ken Deshita",
+    "jp": "\u8ee2\u751f\u3057\u305f\u3089\u5263\u3067\u3057\u305f",
+    "parts": [
+     {
+      "id": 139587,
+      "episodes": 12
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx139587-rbZVcigCRtHY.jpg",
+    "episodes": 12,
+    "airing": false
+   },
+   {
+    "n": 2,
+    "title": "Reincarnated as a Sword Season 2",
+    "ro": "Tensei Shitara Ken Deshita 2nd Season",
+    "jp": "\u8ee2\u751f\u3057\u305f\u3089\u5263\u3067\u3057\u305f \u7b2c2\u671f",
+    "parts": [
+     {
+      "id": 159042,
+      "episodes": 11
+     }
+    ],
+    "next": {
+     "episode": 12,
+     "at": 1797435000
+    },
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx159042-GGFwlDskc5vR.png",
+    "episodes": 11,
+    "airing": true
+   }
+  ],
+  "rel": [
+   139587
+  ]
+ },
+ "Spy x Family": {
+  "at": 1797082718.2829332,
+  "v": 4,
+  "seasons": [
+   {
+    "n": 1,
+    "title": "SPY x FAMILY",
+    "ro": "SPY\u00d7FAMILY",
+    "jp": "SPY\u00d7FAMILY",
+    "parts": [
+     {
+      "id": 140960,
+      "episodes": 12
+     },
+     {
+      "id": 142838,
+      "episodes": 13
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx140960-Kb6R5nYQfjmP.jpg",
+    "episodes": 25,
+    "airing": false
+   },
+   {
+    "n": 2,
+    "title": "SPY x FAMILY Season 2",
+    "ro": "SPY\u00d7FAMILY Season 2",
+    "jp": "SPY\u00d7FAMILY Season 2",
+    "parts": [
+     {
+      "id": 158927,
+      "episodes": 12
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b158927-lfO85WVguYgc.png",
+    "episodes": 12,
+    "airing": false
+   },
+   {
+    "n": 3,
+    "title": "SPY x FAMILY Season 3",
+    "ro": "SPY\u00d7FAMILY Season 3",
+    "jp": "SPY\u00d7FAMILY Season 3",
+    "parts": [
+     {
+      "id": 177937,
+      "episodes": 13
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177937-Tzgg6rAdhCoH.jpg",
+    "episodes": 13,
+    "airing": false
+   },
+   {
+    "n": 4,
+    "title": "SPY x FAMILY Season 4",
+    "ro": "SPY\u00d7FAMILY Season 4",
+    "jp": "SPY\u00d7FAMILY Season 4",
+    "parts": [
+     {
+      "id": 219714,
+      "episodes": null
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx219714-1qmlRk0eU1tb.jpg",
+    "episodes": null,
+    "airing": false
+   }
+  ],
+  "rel": [
+   142838
+  ]
+ },
+ "The Apothecary Diaries Season 3": {
+  "at": 1797082718.2825177,
+  "v": 4,
+  "seasons": [
+   {
+    "n": 1,
+    "title": "The Apothecary Diaries",
+    "ro": "Kusuriya no Hitorigoto",
+    "jp": "\u85ac\u5c4b\u306e\u3072\u3068\u308a\u3054\u3068",
+    "parts": [
+     {
+      "id": 161645,
+      "episodes": 24
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx161645-QLbzHXiYRgV2.jpg",
+    "episodes": 24,
+    "airing": false
+   },
+   {
+    "n": 2,
+    "title": "The Apothecary Diaries Season 2",
+    "ro": "Kusuriya no Hitorigoto 2nd Season",
+    "jp": "\u85ac\u5c4b\u306e\u3072\u3068\u308a\u3054\u3068 \u7b2c2\u671f",
+    "parts": [
+     {
+      "id": 176301,
+      "episodes": 24
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx176301-TIGmldLffQGX.jpg",
+    "episodes": 24,
+    "airing": false
+   },
+   {
+    "n": 3,
+    "title": "The Apothecary Diaries Season 3",
+    "ro": "Kusuriya no Hitorigoto 3rd Season",
+    "jp": "\u85ac\u5c4b\u306e\u3072\u3068\u308a\u3054\u3068 \u7b2c3\u671f",
+    "parts": [
+     {
+      "id": 195516,
+      "episodes": 11
+     },
+     {
+      "id": 200927,
+      "episodes": null
+     }
+    ],
+    "next": {
+     "episode": 12,
+     "at": 1797602400
+    },
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx195516-MJpUZlOberqH.jpg",
+    "episodes": 11,
+    "airing": true
+   }
+  ],
+  "rel": [
+   176301,
+   200927,
+   200929,
+   218532
+  ]
+ },
+ "Cowboy Bebop": {
+  "at": 1797082718.282838,
+  "v": 4,
+  "seasons": [
+   {
+    "n": 1,
+    "title": "Cowboy Bebop",
+    "ro": "Cowboy Bebop",
+    "jp": "\u30ab\u30a6\u30dc\u30fc\u30a4\u30d3\u30d0\u30c3\u30d7",
+    "parts": [
+     {
+      "id": 1,
+      "episodes": 26
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx1-GCsPm7waJ4kS.png",
+    "episodes": 26,
+    "airing": false
+   }
+  ],
+  "rel": [
+   5,
+   17205,
+   4037
+  ]
+ },
+ "Steins;Gate": {
+  "at": 1797082718.2829998,
+  "v": 4,
+  "seasons": [
+   {
+    "n": 1,
+    "title": "Steins;Gate",
+    "ro": "Steins;Gate",
+    "jp": "\u30b7\u30e5\u30bf\u30a4\u30f3\u30ba\u30fb\u30b2\u30fc\u30c8",
+    "parts": [
+     {
+      "id": 9253,
+      "episodes": 24
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx9253-tIUXF2gfU8Sg.jpg",
+    "episodes": 24,
+    "airing": false
+   }
+  ],
+  "rel": [
+   10863,
+   20907,
+   11577
+  ]
+ },
+ "Fullmetal Alchemist: Brotherhood": {
+  "at": 1797082718.28289,
+  "v": 4,
+  "seasons": [
+   {
+    "n": 1,
+    "title": "Fullmetal Alchemist: Brotherhood",
+    "ro": "Hagane no Renkinjutsushi: FULLMETAL ALCHEMIST",
+    "jp": "\u92fc\u306e\u932c\u91d1\u8853\u5e2b FULLMETAL ALCHEMIST",
+    "parts": [
+     {
+      "id": 5114,
+      "episodes": 64
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx5114-nSWCgQlmOMtj.jpg",
+    "episodes": 64,
+    "airing": false
+   }
+  ],
+  "rel": [
+   6421,
+   9135,
+   7902
+  ]
+ },
+ "Death Note": {
+  "at": 1797082718.283061,
+  "v": 4,
+  "seasons": [
+   {
+    "n": 1,
+    "title": "Death Note",
+    "ro": "DEATH NOTE",
+    "jp": "DEATH NOTE",
+    "parts": [
+     {
+      "id": 1535,
+      "episodes": 37
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx1535-kUgkcrfOrkUM.jpg",
+    "episodes": 37,
+    "airing": false
+   }
+  ],
+  "rel": [
+   2994
+  ]
+ },
+ "Mob Psycho 100": {
+  "at": 1797082718.2830746,
+  "v": 4,
+  "seasons": [
+   {
+    "n": 1,
+    "title": "Mob Psycho 100",
+    "ro": "Mob Psycho 100",
+    "jp": "\u30e2\u30d6\u30b5\u30a4\u30b3100",
+    "parts": [
+     {
+      "id": 21507,
+      "episodes": 12
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21507-6YUSbh2m0N1p.jpg",
+    "episodes": 12,
+    "airing": false
+   },
+   {
+    "n": 2,
+    "title": "Mob Psycho 100 II",
+    "ro": "Mob Psycho 100 II",
+    "jp": "\u30e2\u30d6\u30b5\u30a4\u30b3100 II",
+    "parts": [
+     {
+      "id": 101338,
+      "episodes": 13
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx101338-rokVscjRYzdP.jpg",
+    "episodes": 13,
+    "airing": false
+   },
+   {
+    "n": 3,
+    "title": "Mob Psycho 100 III",
+    "ro": "Mob Psycho 100 III",
+    "jp": "\u30e2\u30d6\u30b5\u30a4\u30b3100 \u2162",
+    "parts": [
+     {
+      "id": 140439,
+      "episodes": 12
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx140439-bPKmhe1wNxc9.jpg",
+    "episodes": 12,
+    "airing": false
+   }
+  ],
+  "rel": [
+   101338,
+   102449,
+   100353
+  ]
+ },
+ "Demon Slayer: Kimetsu no Yaiba": {
+  "at": 1797082718.2831295,
+  "v": 4,
+  "seasons": [
+   {
+    "n": 1,
+    "title": "Demon Slayer: Kimetsu no Yaiba",
+    "ro": "Kimetsu no Yaiba",
+    "jp": "\u9b3c\u6ec5\u306e\u5203",
+    "parts": [
+     {
+      "id": 101922,
+      "episodes": 26
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx101922-WBsBl0ClmgYL.jpg",
+    "episodes": 26,
+    "airing": false
+   },
+   {
+    "n": 2,
+    "title": "Demon Slayer: Kimetsu no Yaiba Mugen Train Arc",
+    "ro": "Kimetsu no Yaiba: Mugen Ressha-hen (TV)",
+    "jp": "\u9b3c\u6ec5\u306e\u5203 \u7121\u9650\u5217\u8eca\u7de8 (TV)",
+    "parts": [
+     {
+      "id": 129874,
+      "episodes": 7
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx129874-g6ZKXB94Hui1.jpg",
+    "episodes": 7,
+    "airing": false
+   },
+   {
+    "n": 3,
+    "title": "Demon Slayer: Kimetsu no Yaiba Entertainment District Arc",
+    "ro": "Kimetsu no Yaiba: Yuukaku-hen",
+    "jp": "\u9b3c\u6ec5\u306e\u5203 \u904a\u90ed\u7de8",
+    "parts": [
+     {
+      "id": 142329,
+      "episodes": 11
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx142329-kET1PIXJv2eW.jpg",
+    "episodes": 11,
+    "airing": false
+   },
+   {
+    "n": 4,
+    "title": "Demon Slayer: Kimetsu no Yaiba Swordsmith Village Arc",
+    "ro": "Kimetsu no Yaiba: Katanakaji no Sato-hen",
+    "jp": "\u9b3c\u6ec5\u306e\u5203 \u5200\u935b\u51b6\u306e\u91cc\u7de8",
+    "parts": [
+     {
+      "id": 145139,
+      "episodes": 11
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx145139-rRimpHGWLhym.png",
+    "episodes": 11,
+    "airing": false
+   },
+   {
+    "n": 5,
+    "title": "Demon Slayer: Kimetsu no Yaiba Hashira Training Arc",
+    "ro": "Kimetsu no Yaiba: Hashira Geiko-hen",
+    "jp": "\u9b3c\u6ec5\u306e\u5203 \u67f1\u7a3d\u53e4\u7de8",
+    "parts": [
+     {
+      "id": 166240,
+      "episodes": 8
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx166240-PBV7zukIHW7V.png",
+    "episodes": 8,
+    "airing": false
+   }
+  ],
+  "rel": [
+   112151,
+   129874
+  ]
+ },
+ "Violet Evergarden": {
+  "at": 1797082718.2832568,
+  "v": 4,
+  "seasons": [
+   {
+    "n": 1,
+    "title": "Violet Evergarden",
+    "ro": "Violet Evergarden",
+    "jp": "\u30f4\u30a1\u30a4\u30aa\u30ec\u30c3\u30c8\u30fb\u30a8\u30f4\u30a1\u30fc\u30ac\u30fc\u30c7\u30f3",
+    "parts": [
+     {
+      "id": 21827,
+      "episodes": 13
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21827-ubzq619ZA2E9.png",
+    "episodes": 13,
+    "airing": false
+   }
+  ],
+  "rel": [
+   101432,
+   109190
+  ]
+ },
+ "ONE PIECE": {
+  "at": 1797082718.2833042,
+  "v": 4,
+  "seasons": [
+   {
+    "n": 1,
+    "title": "ONE PIECE",
+    "ro": "ONE PIECE",
+    "jp": "ONE PIECE",
+    "parts": [
+     {
+      "id": 21,
+      "episodes": 1180
+     }
+    ],
+    "next": {
+     "episode": 1181,
+     "at": 1798985760
+    },
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21-ELSYx3yMPcKM.jpg",
+    "episodes": 1180,
+    "airing": true
+   }
+  ],
+  "rel": [
+   466,
+   1094,
+   1237,
+   1238,
+   2020,
+   2386,
+   2490,
+   12001,
+   16239,
+   16468,
+   15323,
+   19123,
+   20835,
+   21230,
+   21485,
+   21831,
+   99302,
+   459,
+   460,
+   461,
+   462,
+   463,
+   464,
+   465,
+   2107,
+   3848,
+   4155,
+   9999,
+   12859,
+   21335,
+   101918,
+   8740,
+   105143,
+   106572,
+   2385,
+   21880,
+   126649,
+   141902,
+   182469,
+   183423,
+   188668,
+   197178,
+   187380,
+   215855,
+   215856
+  ]
+ },
+ "Ascendance of a Bookworm": {
+  "at": 1797082718.2837899,
+  "v": 4,
+  "seasons": [
+   {
+    "n": 1,
+    "title": "Ascendance of a Bookworm",
+    "ro": "Honzuki no Gekokujou: Shisho ni Naru Tame ni wa Shudan wo Erandeiraremasen",
+    "jp": "\u672c\u597d\u304d\u306e\u4e0b\u524b\u4e0a \u53f8\u66f8\u306b\u306a\u308b\u305f\u3081\u306b\u306f\u624b\u6bb5\u3092\u9078\u3093\u3067\u3044\u3089\u308c\u307e\u305b\u3093",
+    "parts": [
+     {
+      "id": 108268,
+      "episodes": 14
+     },
+     {
+      "id": 113693,
+      "episodes": 12
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx108268-Dtt82uOi3vq5.jpg",
+    "episodes": 26,
+    "airing": false
+   },
+   {
+    "n": 2,
+    "title": "Ascendance of a Bookworm Season 3",
+    "ro": "Honzuki no Gekokujou: Shisho ni Naru Tame ni wa Shudan wo Erandeiraremasen 3rd Season",
+    "jp": "\u672c\u597d\u304d\u306e\u4e0b\u524b\u4e0a \u53f8\u66f8\u306b\u306a\u308b\u305f\u3081\u306b\u306f\u624b\u6bb5\u3092\u9078\u3093\u3067\u3044\u3089\u308c\u307e\u305b\u3093 \u7b2c3\u671f",
+    "parts": [
+     {
+      "id": 121176,
+      "episodes": 10
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx121176-qWobMmSf761W.jpg",
+    "episodes": 10,
+    "airing": false
+   },
+   {
+    "n": 3,
+    "title": "Ascendance of a Bookworm: Adopted Daughter of an Archduke",
+    "ro": "Honzuki no Gekokujou: Ryoushu no Youjo",
+    "jp": "\u672c\u597d\u304d\u306e\u4e0b\u524b\u4e0a \u9818\u4e3b\u306e\u990a\u5973",
+    "parts": [
+     {
+      "id": 171110,
+      "episodes": 24
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx171110-7zOdInS6DQNL.jpg",
+    "episodes": 24,
+    "airing": false
+   },
+   {
+    "n": 4,
+    "title": "Honzuki no Gekokujou: Kizoku-in no Jishou Tosho Iin",
+    "ro": "Honzuki no Gekokujou: Kizoku-in no Jishou Tosho Iin",
+    "jp": "\u672c\u597d\u304d\u306e\u4e0b\u524b\u4e0a \u8cb4\u65cf\u9662\u306e\u81ea\u79f0\u56f3\u66f8\u59d4\u54e1",
+    "parts": [
+     {
+      "id": 217712,
+      "episodes": null
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx217712-dnqVxq7dslWJ.jpg",
+    "episodes": null,
+    "airing": false
+   }
+  ],
+  "rel": [
+   113693,
+   113811
+  ]
+ },
+ "Your Name.": {
+  "at": 1797082718.282872,
+  "v": 4,
+  "seasons": [
+   {
+    "n": 1,
+    "title": "Your Name.",
+    "ro": "Kimi no Na wa.",
+    "jp": "\u541b\u306e\u540d\u306f\u3002",
+    "parts": [
+     {
+      "id": 21519,
+      "episodes": 1
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21519-SUo3ZQuCbYhJ.png",
+    "episodes": 1,
+    "airing": false
+   }
+  ],
+  "rel": [
+   97789
+  ]
+ },
+ "MF GHOST": {
+  "at": 1797082718.2838938,
+  "v": 4,
+  "seasons": [
+   {
+    "n": 1,
+    "title": "MF GHOST",
+    "ro": "MF Ghost",
+    "jp": "MF\u30b4\u30fc\u30b9\u30c8",
+    "parts": [
+     {
+      "id": 143327,
+      "episodes": 12
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx143327-6gv1QzquNg2o.png",
+    "episodes": 12,
+    "airing": false
+   },
+   {
+    "n": 2,
+    "title": "MF GHOST Season 2",
+    "ro": "MF Ghost 2nd Season",
+    "jp": "MF\u30b4\u30fc\u30b9\u30c8 2nd Season",
+    "parts": [
+     {
+      "id": 171642,
+      "episodes": 12
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx171642-Tj5KCJPILuUN.jpg",
+    "episodes": 12,
+    "airing": false
+   },
+   {
+    "n": 3,
+    "title": "MF GHOST Season 3",
+    "ro": "MF Ghost 3rd Season",
+    "jp": "MF\u30b4\u30fc\u30b9\u30c8 3rd Season",
+    "parts": [
+     {
+      "id": 185753,
+      "episodes": 13
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185753-fKim5yXjaE9I.png",
+    "episodes": 13,
+    "airing": false
+   },
+   {
+    "n": 4,
+    "title": "MF Ghost Final Season",
+    "ro": "MF Ghost Final Season",
+    "jp": "MF\u30b4\u30fc\u30b9\u30c8 Final Season",
+    "parts": [
+     {
+      "id": 209876,
+      "episodes": null
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209876-VbbzBZf6HfE7.png",
+    "episodes": null,
+    "airing": false
+   }
+  ],
+  "rel": [
+   171642
+  ]
+ },
+ "Initial D 1st Stage": {
+  "at": 1797082718.2839499,
+  "v": 4,
+  "seasons": [
+   {
+    "n": 1,
+    "title": "Initial D 1st Stage",
+    "ro": "Initial D",
+    "jp": "\u982d\u6587\u5b57[\u30a4\u30cb\u30b7\u30e3\u30eb]D",
+    "parts": [
+     {
+      "id": 185,
+      "episodes": 26
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b185-GvXiR8AKTmdn.jpg",
+    "episodes": 26,
+    "airing": false
+   },
+   {
+    "n": 2,
+    "title": "Initial D 2nd Stage",
+    "ro": "Initial D SECOND STAGE",
+    "jp": "\u982d\u6587\u5b57[\u30a4\u30cb\u30b7\u30e3\u30eb]D SECOND STAGE",
+    "parts": [
+     {
+      "id": 186,
+      "episodes": 13
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b186-eygBSoYwLCYt.jpg",
+    "episodes": 13,
+    "airing": false
+   },
+   {
+    "n": 3,
+    "title": "Initial D 4th Stage",
+    "ro": "Initial D FOURTH STAGE",
+    "jp": "\u982d\u6587\u5b57[\u30a4\u30cb\u30b7\u30e3\u30eb]D FOURTH STAGE",
+    "parts": [
+     {
+      "id": 18,
+      "episodes": 24
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b18-r7IirVmwP89u.jpg",
+    "episodes": 24,
+    "airing": false
+   },
+   {
+    "n": 4,
+    "title": "Initial D Fifth Stage",
+    "ro": "Initial D Fifth Stage",
+    "jp": "\u982d\u6587\u5b57[\u30a4\u30cb\u30b7\u30e3\u30eb]D Fifth Stage",
+    "parts": [
+     {
+      "id": 15059,
+      "episodes": 14
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/15059.jpg",
+    "episodes": 14,
+    "airing": false
+   },
+   {
+    "n": 5,
+    "title": "Initial D Final Stage",
+    "ro": "Initial D Final Stage",
+    "jp": "\u982d\u6587\u5b57[\u30a4\u30cb\u30b7\u30e3\u30eb]D Final Stage",
+    "parts": [
+     {
+      "id": 19613,
+      "episodes": 4
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx19613-5vb40lsFXudd.png",
+    "episodes": 4,
+    "airing": false
+   }
+  ],
+  "rel": [
+   186,
+   821,
+   12725
+  ]
+ },
+ "Frieren": {
+  "at": 1797082718.2840483,
+  "v": 4,
+  "seasons": [
+   {
+    "n": 1,
+    "title": "Frieren: Beyond Journey\u2019s End",
+    "ro": "Sousou no Frieren",
+    "jp": "\u846c\u9001\u306e\u30d5\u30ea\u30fc\u30ec\u30f3",
+    "parts": [
+     {
+      "id": 154587,
+      "episodes": 28
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx154587-qQTzQnEJJ3oB.jpg",
+    "episodes": 28,
+    "airing": false
+   },
+   {
+    "n": 2,
+    "title": "Frieren: Beyond Journey\u2019s End Season 2",
+    "ro": "Sousou no Frieren 2nd Season",
+    "jp": "\u846c\u9001\u306e\u30d5\u30ea\u30fc\u30ec\u30f3 \u7b2c2\u671f",
+    "parts": [
+     {
+      "id": 182255,
+      "episodes": 10
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx182255-butzrqd4I0aC.jpg",
+    "episodes": 10,
+    "airing": false
+   },
+   {
+    "n": 3,
+    "title": "Sousou no Frieren 3rd Season",
+    "ro": "Sousou no Frieren 3rd Season",
+    "jp": "\u846c\u9001\u306e\u30d5\u30ea\u30fc\u30ec\u30f3 \u7b2c3\u671f",
+    "parts": [
+     {
+      "id": 209939,
+      "episodes": null
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209939-g2Njkml1rheG.jpg",
+    "episodes": null,
+    "airing": false
+   }
+  ],
+  "rel": [
+   170068,
+   182255,
+   189513
+  ]
+ },
+ "Frieren: Beyond Journey's End": {
+  "at": 1797082718.2827773,
+  "v": 4,
+  "seasons": [
+   {
+    "n": 1,
+    "title": "Frieren: Beyond Journey\u2019s End",
+    "ro": "Sousou no Frieren",
+    "jp": "\u846c\u9001\u306e\u30d5\u30ea\u30fc\u30ec\u30f3",
+    "parts": [
+     {
+      "id": 154587,
+      "episodes": 28
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx154587-qQTzQnEJJ3oB.jpg",
+    "episodes": 28,
+    "airing": false
+   },
+   {
+    "n": 2,
+    "title": "Frieren: Beyond Journey\u2019s End Season 2",
+    "ro": "Sousou no Frieren 2nd Season",
+    "jp": "\u846c\u9001\u306e\u30d5\u30ea\u30fc\u30ec\u30f3 \u7b2c2\u671f",
+    "parts": [
+     {
+      "id": 182255,
+      "episodes": 10
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx182255-butzrqd4I0aC.jpg",
+    "episodes": 10,
+    "airing": false
+   },
+   {
+    "n": 3,
+    "title": "Sousou no Frieren 3rd Season",
+    "ro": "Sousou no Frieren 3rd Season",
+    "jp": "\u846c\u9001\u306e\u30d5\u30ea\u30fc\u30ec\u30f3 \u7b2c3\u671f",
+    "parts": [
+     {
+      "id": 209939,
+      "episodes": null
+     }
+    ],
+    "next": null,
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209939-g2Njkml1rheG.jpg",
+    "episodes": null,
+    "airing": false
+   }
+  ],
+  "rel": [
+   170068,
+   182255,
+   189513
+  ]
+ }
+}

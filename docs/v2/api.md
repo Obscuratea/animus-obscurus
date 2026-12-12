@@ -230,6 +230,7 @@ Library (new):
 | GET | `/api/media/<id>` | `info=1` fetches info now if stale | `Media` |
 | POST | `/api/import` | `{"format": "mal"\|"animeplanet", "text"}` (MAL `.gz` is unzipped by the page) | `{"added", "merged", "skipped", "wont", "events", "note"}` |
 | GET | `/api/export.xlsx` | `type=anime\|manga` | xlsx download, 1.x sheet columns |
+| POST | `/api/update/rollback` | | `{ok}` then restart; 409 `{error}` when there is no `.update-backup` |
 | POST | `/api/migrate` | `{"folder"}` (bring in an older Animus folder) | `MigrationReport` |
 
 Kept from 1.x (same shapes unless noted): `GET /api/settings`, `PUT /api/settings` (same keys and validation; also `layout`, `titleLang` are now saved server-side too), `GET /api/random`, `GET /api/discover`, `GET /api/calendar`, `GET /api/find`, `GET /api/img?url=`, `GET /api/cover?media=<id>` (was `?name=`), `GET /api/mascots`, `GET /assets/<file>`, `GET /api/about`, `GET /api/update`, `POST /api/update/check`, `POST /api/update/apply`, `GET /api/changelog`, `GET /api/friends`, `POST /api/friends/remove`, `GET /api/relay`, `POST /api/relay/share|follow|sync`, `GET /api/recs/export`, `POST /api/recs/import`, `GET /api/backup` (zip now holds `animus.db` + `about.txt`), `POST /api/restore` (accepts a 2.0 or a 1.x backup), `GET /api/manga/browse`, `GET /api/manga/random`.

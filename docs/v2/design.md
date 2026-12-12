@@ -58,7 +58,7 @@ For a show, over its entries in `position` order, using `counted` entries only:
 - `released(e)`: anime: the media's `released` (episodes out so far; null if unknown or not out). Manga: `chapters` if the media status is FINISHED, else null. Unmatched entries: null.
 - `done(e)`: `released(e) != null and watched >= released(e)`.
 - `cur`: first counted entry with `released != null` and not done.
-- Status, first match wins: `override` if set (`hold`, `dropped`, `finished`); `upcoming` if nothing watched and no counted entry is released; `plan` if nothing watched; `watching` if `cur` exists, or if any counted entry has `released == null` and `watched > 0` (unknown length); `caught` if any counted entry is airing (`next` set) or not out yet; else `finished`.
+- Status, first match wins: `override` if set (`hold`, `dropped`, `finished`); `upcoming` if nothing watched and every counted entry is matched and its media status is NOT_YET_RELEASED; `plan` if nothing watched; `watching` if `cur` exists, or if any counted entry has `released == null` and `watched > 0` (unknown length); `caught` if any counted entry is airing (`next` set) or not out yet; else `finished`.
 - A show with no counted entries is `plan`.
 Page tabs: Watching (watching + caught), On hold, Plan to watch, Upcoming, Finished, Dropped, Recommended (rec), All, Airing (any entry airing, any status except upcoming). Manga labels: Reading, Caught up, Plan to read, Upcoming, On hold, Finished, Dropped.
 
@@ -81,6 +81,7 @@ Trigger: no `animus.db` in the data folder and a 1.x folder found (`<app>/data/A
 ## Updates
 
 - **1.x → 2.0 (bootstrap):** the 1.x updater installs 2.0's `server.py` and a stub `index.html`. 2.0's `server.py` sees the `animus/` package is missing, serves a "Finishing the update…" page on the port (and 503 on `/api/about` so the 1.x page keeps polling), downloads the 2.0 Update zip with its `.sha256`, verifies it, extracts the app into place, then starts the real app in the same process.
+- **Going back:** `POST /api/update/rollback` puts the app files in `.update-backup/` back and restarts (used by the migration-error screen's "Go back to the old version" button). It answers 409 when there is no backup.
 - **2.0 → later:** download, verify sha256, extract to `<app>/.update-new/`, compile-check every `.py`, check VERSION is newer, move the current app files to `.update-backup/` and the new ones in (roll back on any error), restart. App files = `server.py`, `index.html`, `animus/`, `web/`, `template/`, `CHANGELOG.txt`. The data folder is never touched. A git working copy is still refused.
 
 ## Page

@@ -177,7 +177,8 @@ def all_ids():
                        "(SELECT e.media_id FROM entries e JOIN shows s ON s.id = e.show_id "
                        "WHERE e.kind = 'season' AND e.media_id IS NOT NULL AND s.type = 'anime')"):
         for rel in jget(r[0], []):
-            out.setdefault(rel["id"])
+            if rel.get("format") not in ("MANGA", "NOVEL", "ONE_SHOT"):   # manga-side relations are another id space
+                out.setdefault(rel["id"])
     return list(out)
 
 

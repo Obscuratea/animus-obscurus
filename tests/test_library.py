@@ -310,9 +310,12 @@ class Create(Base):
         self.assertEqual(sorted(library.all_ids()), [1, 5, 99])
 
     def test_ids_leave_out_manga(self):
+        h.media(1, relations=[{"id": 20, "rel": "ADAPTATION", "format": "MANGA", "en": None, "ro": "m"},
+                              {"id": 21, "rel": "ADAPTATION", "format": "NOVEL", "en": None, "ro": "n"},
+                              {"id": 22, "rel": "SEQUEL", "format": "TV", "en": None, "ro": "s"}])
         h.show("A", entries=[{"media_id": 1}])
         h.show("M", type="manga", entries=[{"media_id": 7}])
-        self.assertEqual(library.all_ids(), [1])
+        self.assertEqual(sorted(library.all_ids()), [1, 22])
 
 
 if __name__ == "__main__":

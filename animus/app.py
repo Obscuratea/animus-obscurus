@@ -42,6 +42,9 @@ def optional(name):
 
 def main(argv):
     global SERVER
+    if "--migrate-dry-run" in argv:   # print what a 1.x migration would create, then exit (changes nothing)
+        from . import migrate
+        return migrate.cli(argv)
     port = port_arg(argv)
     data = paths.data_dir(argv, os.environ, paths.APP_ROOT)
     os.makedirs(data, exist_ok=True)

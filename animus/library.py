@@ -250,9 +250,33 @@ def _restore(c, snap):
             if row["media_id"] is not None:   # an entry added since (the resolver) would clash with the one coming back
                 c.execute("DELETE FROM entries WHERE show_id = ? AND media_id = ? AND id != ?", (row["show_id"], row["media_id"], eid))
             _put(c, "entries", row)
+    rescued = []
     for sid, row in shows.items():
         if row is None:
+            new = _rescue(c, sid, entries)
+            if new is not None:
+                rescued.append(new)
             c.execute("DELETE FROM shows WHERE id = ?", (sid,))
+    return rescued
+
+
+def _rescue(c, show_id, snap_entries):
+    """Before undo deletes a show the change created, entries that came into it later (the resolver gathered another
+    show into it) move to a show of their own, with their progress, links and notes. Returns that show's id or None."""
+    others = [e for e in _entries(c, show_id) if e["id"] not in snap_entries]
+    listed = [e for e in others if e["on_list"]]
+    if not listed:
+        return None
+    show = c.execute("SELECT * FROM shows WHERE id = ?", (show_id,)).fetchone()
+    m = get_media(c, [listed[0]["media_id"]]).get(listed[0]["media_id"])
+    title = media_title(m) or listed[0]["query"] or show["title"]
+    cols = {k: show[k] for k in show.keys() if k not in ("id", "title", "chain_at")}
+    cols.update(title=title, root_media=listed[0]["media_id"], updated_at=now())
+    new = c.execute(f"INSERT INTO shows({', '.join(cols)}) VALUES({', '.join('?' * len(cols))})", list(cols.values())).lastrowid
+    for e in others:
+        c.execute("UPDATE entries SET show_id = ? WHERE id = ?", (new, e["id"]))
+    _renumber(c, new)
+    return new
 
 
 # ---- Events
@@ -865,9 +889,9 @@ def undo(event_id=None):
         if event_id is not None and _int(event_id, "The event id") != latest["id"]:
             raise ApiError(409, "Only the latest change can be undone.")
         before = jget(latest["before"], {})
-        _restore(c, before)
+        rescued = _restore(c, before)
         c.execute("UPDATE events SET undone = 1 WHERE id = ?", (latest["id"],))
-        ids = [int(k) for k in (before.get("shows") or {})]
+        ids = [int(k) for k in (before.get("shows") or {})] + rescued
         ids += [r["show_id"] for r in (before.get("entries") or {}).values() if r]
         ids = list(dict.fromkeys(ids))
         here = [i for i in ids if c.execute("SELECT 1 FROM shows WHERE id = ?", (i,)).fetchone()]

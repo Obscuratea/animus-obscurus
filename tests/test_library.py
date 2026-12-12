@@ -127,6 +127,66 @@ class Undo(Base):
         self.assertEqual(ch["shows"][0]["rating"], 9)
 
 
+class UndoAfterResolver(Base):
+    """Undo must never delete what the resolver gathered into a show after the change."""
+
+    def setUp(self):
+        super().setUp()
+        h.media(1, title="Show A")
+        h.media(14, format="MOVIE", episodes=1, title="Show A Movie")
+        self.movie, (self.me,) = h.show("Movie", entries=[{"media_id": 14, "kind": "movie", "watched": 1,
+                                                           "notes": "loved it", "rating": 9}])
+
+    def gather(self, sid):
+        library.sync_chain(sid, [{"media_id": 1, "season": 1, "part": 1, "title": "S1"}], [14])
+        self.assertIsNone(db.conn().execute("SELECT id FROM shows WHERE id = ?", (self.movie,)).fetchone())
+        self.assertIn(self.me, [e["id"] for e in h.entries(sid)])
+
+    def check_movie_kept(self, ch):
+        row = db.conn().execute("SELECT * FROM entries WHERE id = ?", (self.me,)).fetchone()
+        self.assertIsNotNone(row)
+        self.assertEqual((row["watched"], row["notes"], row["rating"]), (1, "loved it", 9))
+        self.assertIn(row["show_id"], [s["id"] for s in ch["shows"]])
+        self.assertEqual(db.conn().execute("SELECT title FROM shows WHERE id = ?", (row["show_id"],)).fetchone()[0],
+                         "Show A Movie")
+
+    def test_undo_add_after_gather(self):
+        ch = library.create_show("anime", media_id=1)
+        sid = ch["shows"][0]["id"]
+        self.gather(sid)
+        ch = library.undo()
+        self.assertIn(sid, ch["removed"])
+        self.assertIsNone(db.conn().execute("SELECT id FROM entries WHERE media_id = 1").fetchone())
+        self.check_movie_kept(ch)
+
+    def test_undo_move_new_after_gather(self):
+        h.media(2)
+        a, (ea,) = h.show("Pair", entries=[{"media_id": 1}])
+        b, (eb,) = h.show("Other", entries=[{"media_id": 2}])
+        library.merge_shows(b, a)                 # entry 1 now in b, placed by hand
+        ch = library.move_entry(ea, "new")        # ...and onto its own card
+        new = [s["id"] for s in ch["shows"] if s["id"] != b][0]
+        with db.tx() as c:                         # the new card isn't hand-arranged as far as gathering goes
+            c.execute("UPDATE entries SET user_placed = 0 WHERE id = ?", (ea,))
+        self.gather(new)
+        ch = library.undo()
+        self.assertEqual(db.conn().execute("SELECT show_id FROM entries WHERE id = ?", (ea,)).fetchone()[0], b)
+        self.check_movie_kept(ch)
+
+    def test_undo_merge_after_gather(self):
+        h.media(2)
+        a, (ea,) = h.show("A", entries=[{"media_id": 1}])
+        b, (eb,) = h.show("B", entries=[{"media_id": 2}])
+        library.merge_shows(a, b)
+        with db.tx() as c:
+            c.execute("UPDATE entries SET user_placed = 0 WHERE show_id = ?", (a,))
+        self.gather(a)
+        ch = library.undo()
+        self.assertEqual(db.conn().execute("SELECT show_id FROM entries WHERE id = ?", (eb,)).fetchone()[0], b)
+        row = db.conn().execute("SELECT * FROM entries WHERE id = ?", (self.me,)).fetchone()
+        self.assertEqual((row["show_id"], row["watched"], row["notes"]), (a, 1, "loved it"))
+
+
 class Moves(Base):
     def test_move_new_and_back(self):
         h.media(1)

@@ -81,12 +81,54 @@ class BootstrapTest(unittest.TestCase):
             get(port, "/")
 
     def test_present_app_starts_without_download(self):
-        tu.write(self.root, "animus/__init__.py", "")
+        tu.write(self.root, "animus/__init__.py", 'VERSION = "2.0.0"\n')
         tu.write(self.root, "web/index.html", "")
+        self.assertTrue(self.server.have_app(self.root))
         with mock.patch.dict(os.environ, {"ANIMUS_UPDATE_API": "http://127.0.0.1:9/none"}), \
                 mock.patch.object(self.server, "Bootstrap") as boot:
             self.assertTrue(self.server.ensure_app_files(self.root, []))
         boot.assert_not_called()
+
+    def test_mismatched_package_triggers_bootstrap(self):
+        # an update cut off halfway: the new server.py, the old package
+        tu.write(self.root, "animus/__init__.py", 'VERSION = "1.9.0"\n')
+        tu.write(self.root, "web/index.html", "old page")
+        self.assertFalse(self.server.have_app(self.root))
+        tu.write(self.root, "animus/__init__.py", "")   # no VERSION line at all
+        self.assertFalse(self.server.have_app(self.root))
+        self.release = tu.FakeRelease(tu.make_zip("2.0.0"), version="2.0.0")
+        with mock.patch.dict(os.environ, {"ANIMUS_UPDATE_API": self.release.api}), \
+                mock.patch("animus.app.main") as app_main:
+            self.server.main([str(free_port())], root=self.root)
+        app_main.assert_called_once()
+        self.assertEqual(tu.read(self.root, "animus/__init__.py"), 'VERSION = "2.0.0"\n')
+        self.assertTrue(self.server.have_app(self.root))
+
+    def test_rollback_to_1x_then_update_again(self):
+        from animus import updater
+        # 2.0.0 installed over 1.x, then the user went back to 1.x: animus/ and web/ of 2.0.0 stay behind
+        tu.write(self.root, "animus/__init__.py", 'VERSION = "2.0.0"\n')
+        tu.write(self.root, "animus/app.py", "def main(argv):\n    pass\n")
+        tu.write(self.root, "web/index.html", "2.0.0 page")
+        self.assertTrue(self.server.have_app(self.root))
+        updater.rollback(self.root, data_dir=os.path.join(self.root, "data"))
+        self.assertEqual(tu.read(self.root, "server.py"), 'VERSION = "1.6.1"\n')
+        self.assertEqual(tu.read(self.root, "web/index.html"), "2.0.0 page")
+        # 1.x's updater installs 2.0.1's server.py and stub page (and nothing else)
+        with open(os.path.join(HERE, "server.py"), encoding="utf-8") as f:
+            src = f.read().replace('VERSION = "2.0.0"', 'VERSION = "2.0.1"', 1)
+        tu.write(self.root, "server.py", src)
+        shutil.copy(os.path.join(HERE, "index.html"), os.path.join(self.root, "index.html"))
+        self.assertFalse(self.server.have_app(self.root))   # the leftover 2.0.0 package must not run
+        self.release = tu.FakeRelease(tu.make_zip("2.0.1"), version="2.0.1")
+        with mock.patch.dict(os.environ, {"ANIMUS_UPDATE_API": self.release.api}), \
+                mock.patch("animus.app.main") as app_main:
+            self.server.main([str(free_port())], root=self.root)
+        app_main.assert_called_once()
+        self.assertEqual(tu.read(self.root, "animus/__init__.py"), 'VERSION = "2.0.1"\n')
+        self.assertEqual(tu.read(self.root, "web/index.html"), "<!DOCTYPE html><title>new page</title>")
+        self.assertTrue(self.server.have_app(self.root))
+        self.assertEqual(tu.read(self.root, "data/Anime Watch List.xlsx"), "my 1.x list")
 
     def test_unreachable_release_shows_reason(self):
         port = free_port()

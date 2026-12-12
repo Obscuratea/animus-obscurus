@@ -135,12 +135,7 @@ def unpack(blob, dest):
 
 def staged_version(folder):
     """VERSION from the server.py in `folder`, or None."""
-    try:
-        with open(os.path.join(folder, "server.py"), "rb") as f:
-            m = re.search(rb'^VERSION = "([^"]+)"', f.read(), re.M)
-    except OSError:
-        return None
-    return m.group(1).decode() if m else None
+    return file_version(os.path.join(folder, "server.py"))
 
 
 def remove(path):
@@ -152,9 +147,24 @@ def remove(path):
 
 # ---- Bootstrap: finish a 1.x -> 2.0 update. ----
 
+def file_version(path):
+    """VERSION = "..." from a file, read as text (never imported), or None."""
+    try:
+        with open(path, "rb") as f:
+            m = re.search(rb'^VERSION = "([^"]+)"', f.read(), re.M)
+    except OSError:
+        return None
+    return m.group(1).decode() if m else None
+
+
 def have_app(root=ROOT):
-    return (os.path.isfile(os.path.join(root, "animus", "__init__.py"))
-            and os.path.isfile(os.path.join(root, "web", "index.html")))
+    """Whether the app is in place and matches this server.py. A package left from another version (a rollback to
+    1.x followed by a new update, or an update cut off halfway) counts as missing, so the bootstrap installs a whole
+    matching app."""
+    if not os.path.isfile(os.path.join(root, "web", "index.html")):
+        return False
+    pkg = file_version(os.path.join(root, "animus", "__init__.py"))
+    return pkg is not None and pkg == (file_version(os.path.join(root, "server.py")) or VERSION)
 
 
 def port_arg(argv):

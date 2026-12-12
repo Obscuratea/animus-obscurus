@@ -1,0 +1,2942 @@
+{
+ "18": {
+  "id": 18,
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 24,
+  "title": {
+   "romaji": "Initial D FOURTH STAGE",
+   "english": "Initial D 4th Stage",
+   "native": "頭文字[イニシャル]D FOURTH STAGE"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b18-r7IirVmwP89u.jpg"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 187,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "Initial D THIRD STAGE",
+       "english": "Initial D 3rd Stage"
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 15059,
+      "format": "TV",
+      "title": {
+       "romaji": "Initial D Fifth Stage",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 30375,
+      "format": "MANGA",
+      "title": {
+       "romaji": "Initial D",
+       "english": "Initial D"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 5228,
+      "format": "OVA",
+      "title": {
+       "romaji": "Initial D EXTRA STAGE 2",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SUMMARY",
+     "node": {
+      "id": 3931,
+      "format": "OVA",
+      "title": {
+       "romaji": "Initial D BATTLE STAGE 2",
+       "english": null
+      }
+     }
+    }
+   ]
+  }
+ },
+ "21": {
+  "id": 21,
+  "format": "TV",
+  "status": "RELEASING",
+  "episodes": null,
+  "title": {
+   "romaji": "ONE PIECE",
+   "english": "ONE PIECE",
+   "native": "ONE PIECE"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21-ELSYx3yMPcKM.jpg"
+  },
+  "nextAiringEpisode": {
+   "episode": 1181,
+   "airingAt": 1798985760
+  },
+  "relations": {
+   "edges": [
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 466,
+      "format": "OVA",
+      "title": {
+       "romaji": "ONE PIECE: Taose! Kaizoku Ganzack",
+       "english": "One Piece: Defeat the Pirate Ganzack!"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 1094,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "ONE PIECE TV Special: Umi no Heso no Daibouken-hen",
+       "english": "One Piece: Umi no Heso no Daibouken-hen"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 1237,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "ONE PIECE: Oounabara ni Hirake! Dekkai Dekkai Chichi no Yume!",
+       "english": "One Piece Special: Open Upon the Great Sea! A Father's Huge, HUGE Dream!"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 1238,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "ONE PIECE: Mamore! Saigo no Oobutai",
+       "english": "One Piece Special: Protect! The Last Great Performance"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 2020,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "ONE PIECE: Nenmatsu Tokubetsu Kikaku! Mugiwara no Luffy Oyabun Torimonochou",
+       "english": "One Piece Special: The Detective Memoirs of Chief Straw Hat Luffy"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 2386,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "ONE PIECE: Yume no Soccer Ou!",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 2490,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "ONE PIECE: Mezase! Kaizoku Yakyuu Ou",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 12001,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "ONE PIECE 3D: Gekisou! Trap Coaster",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 16239,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "ONE PIECE: Episode of Luffy - Hand Island no Bouken",
+       "english": "One Piece: Episode of Luffy - Hand Island Adventure"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 16468,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "ONE PIECE FILM: Z - GLORIOUS ISLAND",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SUMMARY",
+     "node": {
+      "id": 15323,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "ONE PIECE: Episode of Nami - Koukaishi no Namida to Nakama no Kizuna",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SUMMARY",
+     "node": {
+      "id": 19123,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "ONE PIECE: Episode of Merry - Mou Hitori no Nakama no Monogatari",
+       "english": "One Piece: Episode of Merry - The Tale of One More Friend"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 20835,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "ONE PIECE \"3D2Y\": Ace no shi wo Koete! Luffy Nakama to no Chikai",
+       "english": "One Piece 3D2Y: Overcome Ace’s Death! Luffy’s Vow to his Friends"
+      }
+     }
+    },
+    {
+     "relationType": "SUMMARY",
+     "node": {
+      "id": 21230,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "ONE PIECE: Episode of Sabo - 3-Kyoudai no Kizuna Kiseki no Saikai to Uketsugareru Ishi",
+       "english": "One Piece - Episode of Sabo: Bond of Three Brothers - A Miraculous Reunion and an Inherited Will"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 21485,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "ONE PIECE: Adventure of Nebulandia",
+       "english": "One Piece: Adventure of Nebulandia"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 21831,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "ONE PIECE: Heart of Gold",
+       "english": "One Piece: Heart of Gold"
+      }
+     }
+    },
+    {
+     "relationType": "SUMMARY",
+     "node": {
+      "id": 99302,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "ONE PIECE: Episode of East Blue - Luffy to 4-nin no Nakama no Daibouken",
+       "english": "One Piece: Episode of East Blue"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 459,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "ONE PIECE (Movie)",
+       "english": "ONE PIECE: The Movie"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 460,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "ONE PIECE: Nejimaki-jima no Bouken",
+       "english": "One Piece: Clockwork Island Adventure"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 461,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "ONE PIECE: Chinjuu-jima no Chopper Oukoku",
+       "english": "One Piece: Chopper’s Kingdom on the Island of Strange Animals"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 462,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "ONE PIECE THE MOVIE: Dead End no Bouken",
+       "english": "One Piece The Movie: The Dead End Adventure"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 463,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "ONE PIECE: Norowareta Seiken",
+       "english": "One Piece: The Curse of the Sacred Sword"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 464,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "ONE PIECE THE MOVIE: Omatsuri Danshaku to Himitsu no Shima",
+       "english": "One Piece: Baron Omatsuri and the Secret Island"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 465,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "ONE PIECE THE MOVIE: Karakuri-jou no Mecha Kyohei",
+       "english": "One Piece: Mega Mecha Soldier of Karakuri Castle"
+      }
+     }
+    },
+    {
+     "relationType": "SUMMARY",
+     "node": {
+      "id": 2107,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "ONE PIECE: Episode of Alabasta - Sabaku no Oujo to Kaizoku-tachi",
+       "english": "One Piece: The Desert Princess and the Pirates, Adventures in Alabasta"
+      }
+     }
+    },
+    {
+     "relationType": "SUMMARY",
+     "node": {
+      "id": 3848,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "ONE PIECE THE MOVIE: Episode of Chopper Plus - Fuyu ni Saku, Kiseki no Sakura",
+       "english": "One Piece: Episode Of Chopper +: The Miracle Winter Cherry Blossom"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 4155,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "ONE PIECE FILM: STRONG WORLD",
+       "english": "One Piece Film: Strong World"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 9999,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "ONE PIECE 3D: Mugiwara Chase",
+       "english": "One Piece 3D: Mugiwara Chase"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 12859,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "ONE PIECE FILM: Z",
+       "english": "One Piece Film: Z"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 21335,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "ONE PIECE FILM: GOLD",
+       "english": "One Piece Film: Gold"
+      }
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 96427,
+      "format": "NOVEL",
+      "title": {
+       "romaji": "ONE PIECE: Loguetown-hen",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 30013,
+      "format": "MANGA",
+      "title": {
+       "romaji": "ONE PIECE",
+       "english": "One Piece"
+      }
+     }
+    },
+    {
+     "relationType": "SUMMARY",
+     "node": {
+      "id": 101918,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "ONE PIECE: Episode of Sorajima",
+       "english": "One Piece: Episode of Skypiea"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 8740,
+      "format": "OVA",
+      "title": {
+       "romaji": "ONE PIECE FILM: STRONG WORLD - EPISODE:0",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 105143,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "ONE PIECE STAMPEDE",
+       "english": "One Piece: Stampede"
+      }
+     }
+    },
+    {
+     "relationType": "CHARACTER",
+     "node": {
+      "id": 102639,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "Nissan SERENA × One Piece: Sennyuu Sauzando Sanii-gou",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "CHARACTER",
+     "node": {
+      "id": 106492,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "Kyutai Panic Adventure!",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SUMMARY",
+     "node": {
+      "id": 106572,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "ONE PIECE: Episode of Alabasta - Sabaku no Oujo to Kaizoku-tachi",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "OTHER",
+     "node": {
+      "id": 107110,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "ONE PIECE: Cry heart",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "CHARACTER",
+     "node": {
+      "id": 107256,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "Kyutai Panic Adventure Returns!!!",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 2385,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "ONE PIECE: Nejimaki-jima no Bouken - Jango no Dance Carnival",
+       "english": "One Piece: Django's Dance Carnival"
+      }
+     }
+    },
+    {
+     "relationType": "CHARACTER",
+     "node": {
+      "id": 101099,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "HUNGRY DAYS: Aoharu ka yo.",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 21880,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "ONE PIECE FILM: GOLD - episode 0 711ver.",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "ALTERNATIVE",
+     "node": {
+      "id": 5252,
+      "format": "OVA",
+      "title": {
+       "romaji": "ONE PIECE: ROMANCE DAWN STORY",
+       "english": "One Piece: Romance Dawn Story"
+      }
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 30793,
+      "format": "MANGA",
+      "title": {
+       "romaji": "WANTED! Oda Eiichiro Tanpenshuu",
+       "english": "Wanted! Eiichiro Oda Before One Piece"
+      }
+     }
+    },
+    {
+     "relationType": "CHARACTER",
+     "node": {
+      "id": 113308,
+      "format": "MUSIC",
+      "title": {
+       "romaji": "Kinen Satsuei",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "CHARACTER",
+     "node": {
+      "id": 114761,
+      "format": "MUSIC",
+      "title": {
+       "romaji": "A-RA-SHI : Reborn",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "CHARACTER",
+     "node": {
+      "id": 10033,
+      "format": "TV",
+      "title": {
+       "romaji": "Toriko",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "CHARACTER",
+     "node": {
+      "id": 813,
+      "format": "TV",
+      "title": {
+       "romaji": "Dragon Ball Z",
+       "english": "Dragon Ball Z"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 126649,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "Tokyo One Piece Tower: Tongari Shima no Dai Hihou",
+       "english": "The Great Tongari Island Treasure Hunting Adventure"
+      }
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 134184,
+      "format": "ONE_SHOT",
+      "title": {
+       "romaji": "Romance Dawn",
+       "english": "Romance Dawn"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 141902,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "ONE PIECE FILM: RED",
+       "english": "One Piece Film: Red"
+      }
+     }
+    },
+    {
+     "relationType": "OTHER",
+     "node": {
+      "id": 143293,
+      "format": "ONA",
+      "title": {
+       "romaji": "One Piece: Annecy Festival 60th Anniversary",
+       "english": "One Piece: Annecy Festival 60th Anniversary"
+      }
+     }
+    },
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 167404,
+      "format": "ONA",
+      "title": {
+       "romaji": "MONSTERS: Ippaku Sanjou Hiryuu Jigoku",
+       "english": "MONSTERS: 103 Mercies Dragon Damnation"
+      }
+     }
+    },
+    {
+     "relationType": "ALTERNATIVE",
+     "node": {
+      "id": 171630,
+      "format": "ONA",
+      "title": {
+       "romaji": "THE ONE PIECE",
+       "english": "THE ONE PIECE"
+      }
+     }
+    },
+    {
+     "relationType": "OTHER",
+     "node": {
+      "id": 177475,
+      "format": "ONA",
+      "title": {
+       "romaji": "ONE PIECE×KAWAISOUNI! Kono Boushi wo Omae ni Azukeru",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 182469,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "ONE PIECE FAN LETTER",
+       "english": "ONE PIECE FAN LETTER"
+      }
+     }
+    },
+    {
+     "relationType": "SUMMARY",
+     "node": {
+      "id": 183423,
+      "format": "TV",
+      "title": {
+       "romaji": "ONE PIECE: Gyojin Tou-hen",
+       "english": "One Piece Log: Fish-Man Island Saga"
+      }
+     }
+    },
+    {
+     "relationType": "CHARACTER",
+     "node": {
+      "id": 187225,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "LOS ANGELES LAKERS x ONE PIECE",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 188668,
+      "format": "ONA",
+      "title": {
+       "romaji": "Koisuru ONE PIECE",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 197178,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "ONE PIECE HEROINES",
+       "english": "ONE PIECE HEROINES"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 187380,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "ONE PIECE: Original Episode/Luffy, Law",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SPIN_OFF",
+     "node": {
+      "id": 204432,
+      "format": "TV_SHORT",
+      "title": {
+       "romaji": "CHOPPER's",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 215855,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "ONE PIECE FILM: GOD VALLEY",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 215856,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "ONE PIECE FILM: BAAD",
+       "english": null
+      }
+     }
+    }
+   ]
+  }
+ },
+ "185": {
+  "id": 185,
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 26,
+  "title": {
+   "romaji": "Initial D",
+   "english": "Initial D 1st Stage",
+   "native": "頭文字[イニシャル]D"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b185-GvXiR8AKTmdn.jpg"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 186,
+      "format": "TV",
+      "title": {
+       "romaji": "Initial D SECOND STAGE",
+       "english": "Initial D 2nd Stage"
+      }
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 30375,
+      "format": "MANGA",
+      "title": {
+       "romaji": "Initial D",
+       "english": "Initial D"
+      }
+     }
+    },
+    {
+     "relationType": "SUMMARY",
+     "node": {
+      "id": 821,
+      "format": "OVA",
+      "title": {
+       "romaji": "Initial D BATTLE STAGE",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SUMMARY",
+     "node": {
+      "id": 12725,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "Initial D to the Next Stage: Project D e Mukete",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "ALTERNATIVE",
+     "node": {
+      "id": 20842,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "New Initial D Movie: Legend 1 - Kakusei",
+       "english": "Initial D Legend 1: Awakening"
+      }
+     }
+    },
+    {
+     "relationType": "ALTERNATIVE",
+     "node": {
+      "id": 21289,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "New Initial D Movie: Legend 3 - Mugen",
+       "english": "Initial D Legend 3: Dream"
+      }
+     }
+    },
+    {
+     "relationType": "ALTERNATIVE",
+     "node": {
+      "id": 20990,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "New Initial D Movie: Legend 2 - Dokusou",
+       "english": "Initial D Legend 2: Racer"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "186": {
+  "id": 186,
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 13,
+  "title": {
+   "romaji": "Initial D SECOND STAGE",
+   "english": "Initial D 2nd Stage",
+   "native": "頭文字[イニシャル]D SECOND STAGE"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b186-eygBSoYwLCYt.jpg"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 185,
+      "format": "TV",
+      "title": {
+       "romaji": "Initial D",
+       "english": "Initial D 1st Stage"
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 187,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "Initial D THIRD STAGE",
+       "english": "Initial D 3rd Stage"
+      }
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 30375,
+      "format": "MANGA",
+      "title": {
+       "romaji": "Initial D",
+       "english": "Initial D"
+      }
+     }
+    },
+    {
+     "relationType": "SUMMARY",
+     "node": {
+      "id": 821,
+      "format": "OVA",
+      "title": {
+       "romaji": "Initial D BATTLE STAGE",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SUMMARY",
+     "node": {
+      "id": 12725,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "Initial D to the Next Stage: Project D e Mukete",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 822,
+      "format": "OVA",
+      "title": {
+       "romaji": "Initial D EXTRA STAGE",
+       "english": "Initial D Extra Stage"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "187": {
+  "id": 187,
+  "format": "MOVIE",
+  "status": "FINISHED",
+  "episodes": 1,
+  "title": {
+   "romaji": "Initial D THIRD STAGE",
+   "english": "Initial D 3rd Stage",
+   "native": "頭文字[イニシャル]D THIRD STAGE"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx187-QyCAlBGY3EWw.jpg"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 186,
+      "format": "TV",
+      "title": {
+       "romaji": "Initial D SECOND STAGE",
+       "english": "Initial D 2nd Stage"
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 18,
+      "format": "TV",
+      "title": {
+       "romaji": "Initial D FOURTH STAGE",
+       "english": "Initial D 4th Stage"
+      }
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 30375,
+      "format": "MANGA",
+      "title": {
+       "romaji": "Initial D",
+       "english": "Initial D"
+      }
+     }
+    },
+    {
+     "relationType": "SUMMARY",
+     "node": {
+      "id": 12725,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "Initial D to the Next Stage: Project D e Mukete",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SUMMARY",
+     "node": {
+      "id": 821,
+      "format": "OVA",
+      "title": {
+       "romaji": "Initial D BATTLE STAGE",
+       "english": null
+      }
+     }
+    }
+   ]
+  }
+ },
+ "4224": {
+  "id": 4224,
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 25,
+  "title": {
+   "romaji": "Toradora!",
+   "english": "Toradora!",
+   "native": "とらドラ！"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx4224-PXVMBLNwy2aF.jpg"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 37149,
+      "format": "NOVEL",
+      "title": {
+       "romaji": "Toradora!",
+       "english": "Toradora!"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 6127,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "Toradora!: SOS!",
+       "english": "Toradora!: SOS! Hurray for Foodies"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 11553,
+      "format": "OVA",
+      "title": {
+       "romaji": "Toradora!: Bentou no Gokui",
+       "english": "Toradora!: Bento Battle"
+      }
+     }
+    },
+    {
+     "relationType": "ALTERNATIVE",
+     "node": {
+      "id": 34368,
+      "format": "MANGA",
+      "title": {
+       "romaji": "Toradora!",
+       "english": "Toradora!"
+      }
+     }
+    },
+    {
+     "relationType": "CHARACTER",
+     "node": {
+      "id": 7769,
+      "format": "TV",
+      "title": {
+       "romaji": "Ookami-san to Shichinin no Nakama-tachi",
+       "english": "Okami-san and Her Seven Companions"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 206729,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "Toradora!: Ami no Monomane 150 Renpatsu!!",
+       "english": null
+      }
+     }
+    }
+   ]
+  }
+ },
+ "14719": {
+  "id": 14719,
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 26,
+  "title": {
+   "romaji": "JoJo no Kimyou na Bouken (TV)",
+   "english": "JoJo's Bizarre Adventure (TV)",
+   "native": "ジョジョの奇妙な冒険 (TV)"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx14719-VT5dRzTBSZ0w.jpg"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 31517,
+      "format": "MANGA",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Phantom Blood",
+       "english": "JoJo's Bizarre Adventure Part 1: Phantom Blood"
+      }
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 31630,
+      "format": "MANGA",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Sentou Chouryuu",
+       "english": "JoJo's Bizarre Adventure Part 2: Battle Tendency"
+      }
+     }
+    },
+    {
+     "relationType": "ALTERNATIVE",
+     "node": {
+      "id": 3603,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Phantom Blood",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 20474,
+      "format": "TV",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Stardust Crusaders",
+       "english": "JoJo's Bizarre Adventure: Stardust Crusaders"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "15059": {
+  "id": 15059,
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 14,
+  "title": {
+   "romaji": "Initial D Fifth Stage",
+   "english": null,
+   "native": "頭文字[イニシャル]D Fifth Stage"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/15059.jpg"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 18,
+      "format": "TV",
+      "title": {
+       "romaji": "Initial D FOURTH STAGE",
+       "english": "Initial D 4th Stage"
+      }
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 30375,
+      "format": "MANGA",
+      "title": {
+       "romaji": "Initial D",
+       "english": "Initial D"
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 19613,
+      "format": "TV",
+      "title": {
+       "romaji": "Initial D Final Stage",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SUMMARY",
+     "node": {
+      "id": 132634,
+      "format": "OVA",
+      "title": {
+       "romaji": "Initial D BATTLE STAGE 3",
+       "english": null
+      }
+     }
+    }
+   ]
+  }
+ },
+ "19613": {
+  "id": 19613,
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 4,
+  "title": {
+   "romaji": "Initial D Final Stage",
+   "english": null,
+   "native": "頭文字[イニシャル]D Final Stage"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx19613-5vb40lsFXudd.png"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 30375,
+      "format": "MANGA",
+      "title": {
+       "romaji": "Initial D",
+       "english": "Initial D"
+      }
+     }
+    },
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 15059,
+      "format": "TV",
+      "title": {
+       "romaji": "Initial D Fifth Stage",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SUMMARY",
+     "node": {
+      "id": 132634,
+      "format": "OVA",
+      "title": {
+       "romaji": "Initial D BATTLE STAGE 3",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 143327,
+      "format": "TV",
+      "title": {
+       "romaji": "MF Ghost",
+       "english": "MF GHOST"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "20474": {
+  "id": 20474,
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 24,
+  "title": {
+   "romaji": "JoJo no Kimyou na Bouken: Stardust Crusaders",
+   "english": "JoJo's Bizarre Adventure: Stardust Crusaders",
+   "native": "ジョジョの奇妙な冒険 スターダストクルセイダース"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20474-xuqem5GBlBtb.jpg"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 30872,
+      "format": "MANGA",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Stardust Crusaders",
+       "english": "JoJo's Bizarre Adventure Part 3: Stardust Crusaders"
+      }
+     }
+    },
+    {
+     "relationType": "ALTERNATIVE",
+     "node": {
+      "id": 666,
+      "format": "OVA",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken",
+       "english": "JoJo's Bizarre Adventure"
+      }
+     }
+    },
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 14719,
+      "format": "TV",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken (TV)",
+       "english": "JoJo's Bizarre Adventure (TV)"
+      }
+     }
+    },
+    {
+     "relationType": "ALTERNATIVE",
+     "node": {
+      "id": 665,
+      "format": "OVA",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken (2000)",
+       "english": "JoJo's Bizarre Adventure (2000)"
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 20799,
+      "format": "TV",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Stardust Crusaders - Egypt-hen",
+       "english": "JoJo's Bizarre Adventure: Stardust Crusaders - Battle in Egypt"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "20799": {
+  "id": 20799,
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 24,
+  "title": {
+   "romaji": "JoJo no Kimyou na Bouken: Stardust Crusaders - Egypt-hen",
+   "english": "JoJo's Bizarre Adventure: Stardust Crusaders - Battle in Egypt",
+   "native": "ジョジョの奇妙な冒険 スターダストクルセイダース エジプト編"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20799-S1eyqBDlx51E.jpg"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 20474,
+      "format": "TV",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Stardust Crusaders",
+       "english": "JoJo's Bizarre Adventure: Stardust Crusaders"
+      }
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 30872,
+      "format": "MANGA",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Stardust Crusaders",
+       "english": "JoJo's Bizarre Adventure Part 3: Stardust Crusaders"
+      }
+     }
+    },
+    {
+     "relationType": "ALTERNATIVE",
+     "node": {
+      "id": 666,
+      "format": "OVA",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken",
+       "english": "JoJo's Bizarre Adventure"
+      }
+     }
+    },
+    {
+     "relationType": "ALTERNATIVE",
+     "node": {
+      "id": 665,
+      "format": "OVA",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken (2000)",
+       "english": "JoJo's Bizarre Adventure (2000)"
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 21450,
+      "format": "TV",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Diamond wa Kudakenai",
+       "english": "JoJo's Bizarre Adventure: Diamond is Unbreakable"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "21450": {
+  "id": 21450,
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 39,
+  "title": {
+   "romaji": "JoJo no Kimyou na Bouken: Diamond wa Kudakenai",
+   "english": "JoJo's Bizarre Adventure: Diamond is Unbreakable",
+   "native": "ジョジョの奇妙な冒険 ダイヤモンドは砕けない"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21450-D7XFwEQjZ5GA.jpg"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 20799,
+      "format": "TV",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Stardust Crusaders - Egypt-hen",
+       "english": "JoJo's Bizarre Adventure: Stardust Crusaders - Battle in Egypt"
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 102883,
+      "format": "TV",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Ougon no Kaze",
+       "english": "JoJo's Bizarre Adventure: Golden Wind"
+      }
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 33006,
+      "format": "MANGA",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Diamond wa Kudakenai",
+       "english": "JoJo's Bizarre Adventure Part 4: Diamond is Unbreakable"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 21778,
+      "format": "OVA",
+      "title": {
+       "romaji": "Kishibe Rohan wa Ugokanai",
+       "english": "Thus Spoke Rohan Kishibe"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "97940": {
+  "id": 97940,
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 170,
+  "title": {
+   "romaji": "Black Clover",
+   "english": "Black Clover",
+   "native": "ブラッククローバー"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx97940-fyh8o7gNbha0.png"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 86123,
+      "format": "MANGA",
+      "title": {
+       "romaji": "Black Clover",
+       "english": "Black Clover"
+      }
+     }
+    },
+    {
+     "relationType": "SPIN_OFF",
+     "node": {
+      "id": 110318,
+      "format": "ONA",
+      "title": {
+       "romaji": "Mugyutto! Black Clover",
+       "english": "Squishy! Black Clover"
+      }
+     }
+    },
+    {
+     "relationType": "OTHER",
+     "node": {
+      "id": 106223,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "Black Clover: All Mahou Kishi Kanshasai",
+       "english": "Black Clover: The All Magic Knights Thanksgiving Festa"
+      }
+     }
+    },
+    {
+     "relationType": "ALTERNATIVE",
+     "node": {
+      "id": 87528,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "Black Clover: Jump Festa 2016 Special",
+       "english": "Black Clover: Jump Festa 2016 Special"
+      }
+     }
+    },
+    {
+     "relationType": "OTHER",
+     "node": {
+      "id": 155017,
+      "format": "SPECIAL",
+      "title": {
+       "romaji": "Petit Clover Advance",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 131680,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "Black Clover: Mahou Tei no Ken",
+       "english": "Black Clover: Sword of the Wizard King"
+      }
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 100088,
+      "format": "NOVEL",
+      "title": {
+       "romaji": "Black Clover: Abareushi no Sho",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 195604,
+      "format": "TV",
+      "title": {
+       "romaji": "Black Clover 2nd Season",
+       "english": "Black Clover Season 2"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "102883": {
+  "id": 102883,
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 39,
+  "title": {
+   "romaji": "JoJo no Kimyou na Bouken: Ougon no Kaze",
+   "english": "JoJo's Bizarre Adventure: Golden Wind",
+   "native": "ジョジョの奇妙な冒険 黄金の風"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx102883-S9KzdMJhDswJ.png"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 21450,
+      "format": "TV",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Diamond wa Kudakenai",
+       "english": "JoJo's Bizarre Adventure: Diamond is Unbreakable"
+      }
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 33008,
+      "format": "MANGA",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Ougon no Kaze",
+       "english": "JoJo's Bizarre Adventure Part 5: Golden Wind"
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 131942,
+      "format": "ONA",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Stone Ocean",
+       "english": "JoJo's Bizarre Adventure: STONE OCEAN"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "131942": {
+  "id": 131942,
+  "format": "ONA",
+  "status": "FINISHED",
+  "episodes": 12,
+  "title": {
+   "romaji": "JoJo no Kimyou na Bouken: Stone Ocean",
+   "english": "JoJo's Bizarre Adventure: STONE OCEAN",
+   "native": "ジョジョの奇妙な冒険 ストーンオーシャン"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx131942-rermlZ9lplHX.png"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 102883,
+      "format": "TV",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Ougon no Kaze",
+       "english": "JoJo's Bizarre Adventure: Golden Wind"
+      }
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 33009,
+      "format": "MANGA",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Stone Ocean",
+       "english": "JoJo's Bizarre Adventure Part 6: Stone Ocean"
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 146722,
+      "format": "ONA",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Stone Ocean Part 2",
+       "english": "JoJo's Bizarre Adventure: STONE OCEAN Part 2"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "140960": {
+  "id": 140960,
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 12,
+  "title": {
+   "romaji": "SPY×FAMILY",
+   "english": "SPY x FAMILY",
+   "native": "SPY×FAMILY"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx140960-Kb6R5nYQfjmP.jpg"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 108556,
+      "format": "MANGA",
+      "title": {
+       "romaji": "SPY×FAMILY",
+       "english": "SPY x FAMILY"
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 142838,
+      "format": "TV",
+      "title": {
+       "romaji": "SPY×FAMILY Part 2",
+       "english": "SPY x FAMILY Cour 2"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "142838": {
+  "id": 142838,
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 13,
+  "title": {
+   "romaji": "SPY×FAMILY Part 2",
+   "english": "SPY x FAMILY Cour 2",
+   "native": "SPY×FAMILY 第2クール"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx142838-26JrqcFU1ljB.jpg"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 108556,
+      "format": "MANGA",
+      "title": {
+       "romaji": "SPY×FAMILY",
+       "english": "SPY x FAMILY"
+      }
+     }
+    },
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 140960,
+      "format": "TV",
+      "title": {
+       "romaji": "SPY×FAMILY",
+       "english": "SPY x FAMILY"
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 158927,
+      "format": "TV",
+      "title": {
+       "romaji": "SPY×FAMILY Season 2",
+       "english": "SPY x FAMILY Season 2"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "143327": {
+  "id": 143327,
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 12,
+  "title": {
+   "romaji": "MF Ghost",
+   "english": "MF GHOST",
+   "native": "MFゴースト"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx143327-6gv1QzquNg2o.png"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 100238,
+      "format": "MANGA",
+      "title": {
+       "romaji": "MF Ghost",
+       "english": "MF Ghost"
+      }
+     }
+    },
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 19613,
+      "format": "TV",
+      "title": {
+       "romaji": "Initial D Final Stage",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 171642,
+      "format": "TV",
+      "title": {
+       "romaji": "MF Ghost 2nd Season",
+       "english": "MF GHOST Season 2"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "146722": {
+  "id": 146722,
+  "format": "ONA",
+  "status": "FINISHED",
+  "episodes": 26,
+  "title": {
+   "romaji": "JoJo no Kimyou na Bouken: Stone Ocean Part 2",
+   "english": "JoJo's Bizarre Adventure: STONE OCEAN Part 2",
+   "native": "ジョジョの奇妙な冒険 ストーンオーシャン 2クール"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx146722-hiZU7M33fBhn.jpg"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 33009,
+      "format": "MANGA",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Stone Ocean",
+       "english": "JoJo's Bizarre Adventure Part 6: Stone Ocean"
+      }
+     }
+    },
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 131942,
+      "format": "ONA",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Stone Ocean",
+       "english": "JoJo's Bizarre Adventure: STONE OCEAN"
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 190327,
+      "format": "ONA",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Steel Ball Run - 1st STAGE",
+       "english": "STEEL BALL RUN JoJo's Bizarre Adventure 1st STAGE"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "154587": {
+  "id": 154587,
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 28,
+  "title": {
+   "romaji": "Sousou no Frieren",
+   "english": "Frieren: Beyond Journey’s End",
+   "native": "葬送のフリーレン"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx154587-qQTzQnEJJ3oB.jpg"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 118586,
+      "format": "MANGA",
+      "title": {
+       "romaji": "Sousou no Frieren",
+       "english": "Frieren: Beyond Journey’s End"
+      }
+     }
+    },
+    {
+     "relationType": "CHARACTER",
+     "node": {
+      "id": 169811,
+      "format": "MUSIC",
+      "title": {
+       "romaji": "Yuusha",
+       "english": "The Brave"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 170068,
+      "format": "ONA",
+      "title": {
+       "romaji": "Sousou no Frieren: ●● no Mahou",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "OTHER",
+     "node": {
+      "id": 175691,
+      "format": "MUSIC",
+      "title": {
+       "romaji": "Haru",
+       "english": "Sunny"
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 182255,
+      "format": "TV",
+      "title": {
+       "romaji": "Sousou no Frieren 2nd Season",
+       "english": "Frieren: Beyond Journey’s End Season 2"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 189513,
+      "format": "ONA",
+      "title": {
+       "romaji": "Sousou no Frieren: ●● no Mahou Part 2",
+       "english": null
+      }
+     }
+    }
+   ]
+  }
+ },
+ "158927": {
+  "id": 158927,
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 12,
+  "title": {
+   "romaji": "SPY×FAMILY Season 2",
+   "english": "SPY x FAMILY Season 2",
+   "native": "SPY×FAMILY Season 2"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b158927-lfO85WVguYgc.png"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 142838,
+      "format": "TV",
+      "title": {
+       "romaji": "SPY×FAMILY Part 2",
+       "english": "SPY x FAMILY Cour 2"
+      }
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 108556,
+      "format": "MANGA",
+      "title": {
+       "romaji": "SPY×FAMILY",
+       "english": "SPY x FAMILY"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 158928,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "SPY×FAMILY CODE: White",
+       "english": "SPY x FAMILY CODE: White"
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 177937,
+      "format": "TV",
+      "title": {
+       "romaji": "SPY×FAMILY Season 3",
+       "english": "SPY x FAMILY Season 3"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "161645": {
+  "id": 161645,
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 24,
+  "title": {
+   "romaji": "Kusuriya no Hitorigoto",
+   "english": "The Apothecary Diaries",
+   "native": "薬屋のひとりごと"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx161645-QLbzHXiYRgV2.jpg"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 99026,
+      "format": "NOVEL",
+      "title": {
+       "romaji": "Kusuriya no Hitorigoto",
+       "english": "The Apothecary Diaries"
+      }
+     }
+    },
+    {
+     "relationType": "ALTERNATIVE",
+     "node": {
+      "id": 99022,
+      "format": "MANGA",
+      "title": {
+       "romaji": "Kusuriya no Hitorigoto",
+       "english": "The Apothecary Diaries"
+      }
+     }
+    },
+    {
+     "relationType": "ALTERNATIVE",
+     "node": {
+      "id": 113322,
+      "format": "MANGA",
+      "title": {
+       "romaji": "Kusuriya no Hitorigoto: Maomao no Koukyuu Nazotoki Techou",
+       "english": "The Apothecary Diaries: Maomao's Notes from the Inner Palace"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 170508,
+      "format": "ONA",
+      "title": {
+       "romaji": "Maomao no Hitorigoto",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 176301,
+      "format": "TV",
+      "title": {
+       "romaji": "Kusuriya no Hitorigoto 2nd Season",
+       "english": "The Apothecary Diaries Season 2"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "171642": {
+  "id": 171642,
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 12,
+  "title": {
+   "romaji": "MF Ghost 2nd Season",
+   "english": "MF GHOST Season 2",
+   "native": "MFゴースト 2nd Season"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx171642-Tj5KCJPILuUN.jpg"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 100238,
+      "format": "MANGA",
+      "title": {
+       "romaji": "MF Ghost",
+       "english": "MF Ghost"
+      }
+     }
+    },
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 143327,
+      "format": "TV",
+      "title": {
+       "romaji": "MF Ghost",
+       "english": "MF GHOST"
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 185753,
+      "format": "ONA",
+      "title": {
+       "romaji": "MF Ghost 3rd Season",
+       "english": "MF GHOST Season 3"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "176301": {
+  "id": 176301,
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 24,
+  "title": {
+   "romaji": "Kusuriya no Hitorigoto 2nd Season",
+   "english": "The Apothecary Diaries Season 2",
+   "native": "薬屋のひとりごと 第2期"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx176301-TIGmldLffQGX.jpg"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 99026,
+      "format": "NOVEL",
+      "title": {
+       "romaji": "Kusuriya no Hitorigoto",
+       "english": "The Apothecary Diaries"
+      }
+     }
+    },
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 161645,
+      "format": "TV",
+      "title": {
+       "romaji": "Kusuriya no Hitorigoto",
+       "english": "The Apothecary Diaries"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 186148,
+      "format": "ONA",
+      "title": {
+       "romaji": "Maomao no Hitorigoto 2nd Season",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 195516,
+      "format": "TV",
+      "title": {
+       "romaji": "Kusuriya no Hitorigoto 3rd Season",
+       "english": "The Apothecary Diaries Season 3"
+      }
+     }
+    },
+    {
+     "relationType": "ALTERNATIVE",
+     "node": {
+      "id": 99022,
+      "format": "MANGA",
+      "title": {
+       "romaji": "Kusuriya no Hitorigoto",
+       "english": "The Apothecary Diaries"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "177937": {
+  "id": 177937,
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 13,
+  "title": {
+   "romaji": "SPY×FAMILY Season 3",
+   "english": "SPY x FAMILY Season 3",
+   "native": "SPY×FAMILY Season 3"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177937-Tzgg6rAdhCoH.jpg"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 108556,
+      "format": "MANGA",
+      "title": {
+       "romaji": "SPY×FAMILY",
+       "english": "SPY x FAMILY"
+      }
+     }
+    },
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 158927,
+      "format": "TV",
+      "title": {
+       "romaji": "SPY×FAMILY Season 2",
+       "english": "SPY x FAMILY Season 2"
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 219714,
+      "format": "TV",
+      "title": {
+       "romaji": "SPY×FAMILY Season 4",
+       "english": "SPY x FAMILY Season 4"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "182255": {
+  "id": 182255,
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 10,
+  "title": {
+   "romaji": "Sousou no Frieren 2nd Season",
+   "english": "Frieren: Beyond Journey’s End Season 2",
+   "native": "葬送のフリーレン 第2期"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx182255-butzrqd4I0aC.jpg"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 118586,
+      "format": "MANGA",
+      "title": {
+       "romaji": "Sousou no Frieren",
+       "english": "Frieren: Beyond Journey’s End"
+      }
+     }
+    },
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 154587,
+      "format": "TV",
+      "title": {
+       "romaji": "Sousou no Frieren",
+       "english": "Frieren: Beyond Journey’s End"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 206425,
+      "format": "ONA",
+      "title": {
+       "romaji": "Sousou no Frieren: ●● no Mahou Part 3",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 209939,
+      "format": "TV",
+      "title": {
+       "romaji": "Sousou no Frieren 3rd Season",
+       "english": null
+      }
+     }
+    }
+   ]
+  }
+ },
+ "185753": {
+  "id": 185753,
+  "format": "ONA",
+  "status": "FINISHED",
+  "episodes": 13,
+  "title": {
+   "romaji": "MF Ghost 3rd Season",
+   "english": "MF GHOST Season 3",
+   "native": "MFゴースト 3rd Season"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185753-fKim5yXjaE9I.png"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 171642,
+      "format": "TV",
+      "title": {
+       "romaji": "MF Ghost 2nd Season",
+       "english": "MF GHOST Season 2"
+      }
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 100238,
+      "format": "MANGA",
+      "title": {
+       "romaji": "MF Ghost",
+       "english": "MF Ghost"
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 209876,
+      "format": "TV",
+      "title": {
+       "romaji": "MF Ghost Final Season",
+       "english": null
+      }
+     }
+    }
+   ]
+  }
+ },
+ "190327": {
+  "id": 190327,
+  "format": "ONA",
+  "status": "FINISHED",
+  "episodes": 1,
+  "title": {
+   "romaji": "JoJo no Kimyou na Bouken: Steel Ball Run - 1st STAGE",
+   "english": "STEEL BALL RUN JoJo's Bizarre Adventure 1st STAGE",
+   "native": "ジョジョの奇妙な冒険 スティール・ボール・ラン 1st STAGE"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx190327-riJNCFL7w9y4.jpg"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 31706,
+      "format": "MANGA",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Steel Ball Run",
+       "english": "JoJo's Bizarre Adventure: Part 7–Steel Ball Run"
+      }
+     }
+    },
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 146722,
+      "format": "ONA",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Stone Ocean Part 2",
+       "english": "JoJo's Bizarre Adventure: STONE OCEAN Part 2"
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 210482,
+      "format": "ONA",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Steel Ball Run - 2nd & 3rd STAGE",
+       "english": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "195516": {
+  "id": 195516,
+  "format": "TV",
+  "status": "RELEASING",
+  "episodes": 12,
+  "title": {
+   "romaji": "Kusuriya no Hitorigoto 3rd Season",
+   "english": "The Apothecary Diaries Season 3",
+   "native": "薬屋のひとりごと 第3期"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx195516-MJpUZlOberqH.jpg"
+  },
+  "nextAiringEpisode": {
+   "episode": 12,
+   "airingAt": 1797602400
+  },
+  "relations": {
+   "edges": [
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 99026,
+      "format": "NOVEL",
+      "title": {
+       "romaji": "Kusuriya no Hitorigoto",
+       "english": "The Apothecary Diaries"
+      }
+     }
+    },
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 176301,
+      "format": "TV",
+      "title": {
+       "romaji": "Kusuriya no Hitorigoto 2nd Season",
+       "english": "The Apothecary Diaries Season 2"
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 200927,
+      "format": "TV",
+      "title": {
+       "romaji": "Kusuriya no Hitorigoto 3rd Season Part 2",
+       "english": null
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 200929,
+      "format": "MOVIE",
+      "title": {
+       "romaji": "Kusuriya no Hitorigoto: Bouhi no Hihou",
+       "english": "The Apothecary Diaries: The Late Lady’s Treasure"
+      }
+     }
+    },
+    {
+     "relationType": "ALTERNATIVE",
+     "node": {
+      "id": 99022,
+      "format": "MANGA",
+      "title": {
+       "romaji": "Kusuriya no Hitorigoto",
+       "english": "The Apothecary Diaries"
+      }
+     }
+    },
+    {
+     "relationType": "OTHER",
+     "node": {
+      "id": 218387,
+      "format": "MUSIC",
+      "title": {
+       "romaji": "AIYOU",
+       "english": "AIYOU"
+      }
+     }
+    },
+    {
+     "relationType": "OTHER",
+     "node": {
+      "id": 218390,
+      "format": "MUSIC",
+      "title": {
+       "romaji": "Kumo wo Nuke Kazashimo e Watashi dake",
+       "english": "Beyond the Clouds, Only Me Downwind"
+      }
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 218532,
+      "format": "ONA",
+      "title": {
+       "romaji": "Maomao no Hitorigoto 3rd Season",
+       "english": null
+      }
+     }
+    }
+   ]
+  }
+ },
+ "195604": {
+  "id": 195604,
+  "format": "TV",
+  "status": "RELEASING",
+  "episodes": null,
+  "title": {
+   "romaji": "Black Clover 2nd Season",
+   "english": "Black Clover Season 2",
+   "native": "ブラッククローバー 第2期"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx195604-tSZcfKbVqSEG.jpg"
+  },
+  "nextAiringEpisode": {
+   "episode": 12,
+   "airingAt": 1797688800
+  },
+  "relations": {
+   "edges": [
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 97940,
+      "format": "TV",
+      "title": {
+       "romaji": "Black Clover",
+       "english": "Black Clover"
+      }
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 86123,
+      "format": "MANGA",
+      "title": {
+       "romaji": "Black Clover",
+       "english": "Black Clover"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "200927": {
+  "id": 200927,
+  "format": "TV",
+  "status": "NOT_YET_RELEASED",
+  "episodes": 12,
+  "title": {
+   "romaji": "Kusuriya no Hitorigoto 3rd Season Part 2",
+   "english": null,
+   "native": "薬屋のひとりごと 第3期 第2クール"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx200927-IXFYyIb728bM.png"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 195516,
+      "format": "TV",
+      "title": {
+       "romaji": "Kusuriya no Hitorigoto 3rd Season",
+       "english": "The Apothecary Diaries Season 3"
+      }
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 99026,
+      "format": "NOVEL",
+      "title": {
+       "romaji": "Kusuriya no Hitorigoto",
+       "english": "The Apothecary Diaries"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "209876": {
+  "id": 209876,
+  "format": "TV",
+  "status": "NOT_YET_RELEASED",
+  "episodes": null,
+  "title": {
+   "romaji": "MF Ghost Final Season",
+   "english": null,
+   "native": "MFゴースト Final Season"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209876-VbbzBZf6HfE7.png"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 100238,
+      "format": "MANGA",
+      "title": {
+       "romaji": "MF Ghost",
+       "english": "MF Ghost"
+      }
+     }
+    },
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 185753,
+      "format": "ONA",
+      "title": {
+       "romaji": "MF Ghost 3rd Season",
+       "english": "MF GHOST Season 3"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "209939": {
+  "id": 209939,
+  "format": "TV",
+  "status": "NOT_YET_RELEASED",
+  "episodes": null,
+  "title": {
+   "romaji": "Sousou no Frieren 3rd Season",
+   "english": null,
+   "native": "葬送のフリーレン 第3期"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209939-g2Njkml1rheG.jpg"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 182255,
+      "format": "TV",
+      "title": {
+       "romaji": "Sousou no Frieren 2nd Season",
+       "english": "Frieren: Beyond Journey’s End Season 2"
+      }
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 118586,
+      "format": "MANGA",
+      "title": {
+       "romaji": "Sousou no Frieren",
+       "english": "Frieren: Beyond Journey’s End"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "210482": {
+  "id": 210482,
+  "format": "ONA",
+  "status": "FINISHED",
+  "episodes": 11,
+  "title": {
+   "romaji": "JoJo no Kimyou na Bouken: Steel Ball Run - 2nd & 3rd STAGE",
+   "english": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
+   "native": "ジョジョの奇妙な冒険 スティール・ボール・ラン 2nd＆3rd STAGE"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx210482-P1VNKbqdJ6Zj.jpg"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 190327,
+      "format": "ONA",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Steel Ball Run - 1st STAGE",
+       "english": "STEEL BALL RUN JoJo's Bizarre Adventure 1st STAGE"
+      }
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 31706,
+      "format": "MANGA",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Steel Ball Run",
+       "english": "JoJo's Bizarre Adventure: Part 7–Steel Ball Run"
+      }
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 220622,
+      "format": "ONA",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Steel Ball Run - 4th-6th STAGE",
+       "english": "STEEL BALL RUN JoJo's Bizarre Adventure 4th - 6th STAGE"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "219714": {
+  "id": 219714,
+  "format": "TV",
+  "status": "NOT_YET_RELEASED",
+  "episodes": null,
+  "title": {
+   "romaji": "SPY×FAMILY Season 4",
+   "english": "SPY x FAMILY Season 4",
+   "native": "SPY×FAMILY Season 4"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx219714-1qmlRk0eU1tb.jpg"
+  },
+  "nextAiringEpisode": null,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 177937,
+      "format": "TV",
+      "title": {
+       "romaji": "SPY×FAMILY Season 3",
+       "english": "SPY x FAMILY Season 3"
+      }
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 108556,
+      "format": "MANGA",
+      "title": {
+       "romaji": "SPY×FAMILY",
+       "english": "SPY x FAMILY"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "220622": {
+  "id": 220622,
+  "format": "ONA",
+  "status": "NOT_YET_RELEASED",
+  "episodes": 12,
+  "title": {
+   "romaji": "JoJo no Kimyou na Bouken: Steel Ball Run - 4th-6th STAGE",
+   "english": "STEEL BALL RUN JoJo's Bizarre Adventure 4th - 6th STAGE",
+   "native": "スティール・ボール・ラン ジョジョの奇妙な冒険 4th-6th STAGE"
+  },
+  "coverImage": {
+   "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx220622-hndO4F9uiIRV.jpg"
+  },
+  "nextAiringEpisode": {
+   "episode": 1,
+   "airingAt": 1813910400
+  },
+  "relations": {
+   "edges": [
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 210482,
+      "format": "ONA",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Steel Ball Run - 2nd & 3rd STAGE",
+       "english": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE"
+      }
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 31706,
+      "format": "MANGA",
+      "title": {
+       "romaji": "JoJo no Kimyou na Bouken: Steel Ball Run",
+       "english": "JoJo's Bizarre Adventure: Part 7–Steel Ball Run"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

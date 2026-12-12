@@ -214,7 +214,7 @@ def run(rows, fmt, nodes, unasked=0):
                 title = c.execute("SELECT title FROM shows WHERE id = ?", (sid,)).fetchone()["title"]
             elif mid in linked:   # AniList links it on a show already: put it on the list there
                 sid, eid = linked[mid]
-                c.execute("UPDATE entries SET on_list = 1, counted = 1, watched = ? WHERE id = ?", (prog, eid))
+                c.execute("UPDATE entries SET on_list = 1, counted = 1, watched = MAX(watched, ?) WHERE id = ?", (prog, eid))
                 s = c.execute("SELECT * FROM shows WHERE id = ?", (sid,)).fetchone()
                 if s["rating"] is None and 1 <= r["rating"] <= 10:
                     c.execute("UPDATE shows SET rating = ? WHERE id = ?", (r["rating"], sid))

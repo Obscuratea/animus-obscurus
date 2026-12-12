@@ -78,7 +78,8 @@ the GitHub Releases API, so the update zip and its `.sha256` must both be attach
   newer, move the current app files into `.update-backup/` and the new ones in (undone on any error), restart. One
   update or rollback runs at a time. The data folder is never touched.
 - Going back: gear → "Go back to the previous version" puts `.update-backup/` back. Going back to 1.x also gives the
-  `(before 2.0)` sheets their old names, so 1.x finds the list. `animus.db` stays, so updating again picks it up.
+  `(before 2.0)` sheets their old names, so 1.x finds the list, and moves `animus.db` aside to `animus.db.before-1.x`,
+  so updating again brings the list over again from the sheets (with what was done in 1.x meanwhile).
 - From 1.x: the 1.x updater only installs `server.py`, `index.html`, the template and `CHANGELOG.txt`. 2.0's
   `server.py` sees `animus/` is missing, shows a "Finishing the update" page on the port, downloads the Update zip,
   checks it, unpacks it and starts the app in the same process. If GitHub can't be reached, that page says why.
@@ -87,7 +88,8 @@ the GitHub Releases API, so the update zip and its `.sha256` must both be attach
 
 - AniList allows 30 calls a minute at the moment, so after the first start a long list takes a few minutes to link
   every season. The list shows at once; seasons and details fill in as they arrive.
-- Combining two shows that both have a rating or a "watch with" keeps only one of them (as in 1.x). Notes are joined.
+- Combining two shows (by hand, by the resolver, or by moving a show's last entry) keeps the first show's rating, notes
+  and cover; the other show's go on its first entry when they differ. "Watch with" names are joined.
 - A 1.x show split over several rows takes On hold or Dropped only from its main row.
 - Stats: a removed show still counts in Finished but not in the genres.
 - The opened card has no Remove for a single season or movie. Move it onto its own card, then remove that card.

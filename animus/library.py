@@ -751,6 +751,8 @@ def move_entry(entry_id, to):
                   (target, MAX_COUNT, entry_id))
         _renumber(c, target)
         c.execute("UPDATE shows SET chain_at = NULL, updated_at = ? WHERE id IN (?, ?)", (now(), target, src["id"]))
+        if not c.execute("SELECT 1 FROM entries WHERE show_id = ? AND on_list = 1", (src["id"],)).fetchone():
+            _carry(c, _show(c, target), src, entry_id)   # the old show goes: its rating, notes, people and pin come along
         removed = [src["id"]] if _emptied(c, src["id"]) else []
         if not removed:
             _renumber(c, src["id"])
@@ -766,28 +768,92 @@ def _join(a, b):
     return a if not b or b == a else b if not a else f"{a} · {b}"
 
 
+def _join_names(a, b):
+    """"Ann, Sam" + "sam, Bob" -> "Ann, Sam, Bob" (names compared without case)."""
+    out = []
+    for w in f"{a or ''},{b or ''}".split(","):
+        w = w.strip()
+        if w and w.lower() not in [x.lower() for x in out]:
+            out.append(w)
+    return ", ".join(out)
+
+
+def _add_line(text, line):
+    text, line = (text or "").strip(), (line or "").strip()
+    if not line or line in text.split("\n"):
+        return text
+    return f"{text}\n{line}".strip()
+
+
+def _carry(c, into, frm, entry_id):
+    """Show `frm` goes away and its entries are now in show `into` (gathered, merged, or its last entry moved): `into`
+    keeps its own rating, notes and cover; where frm's differ they go on `entry_id` (frm's first entry on the list),
+    as the migration does with a second row's. Watching-with names are joined; pinned, recommended and an override
+    carry over; frm's names become other names of into."""
+    e = c.execute("SELECT * FROM entries WHERE id = ?", (entry_id,)).fetchone() if entry_id is not None else None
+    e_rating, e_notes = (e["rating"], e["notes"]) if e is not None else (None, "")
+    extra = []
+    rating = into["rating"]
+    if frm["rating"] is not None and frm["rating"] != rating:
+        if rating is None:
+            rating = frm["rating"]
+        elif e is not None and e_rating is None:
+            e_rating = frm["rating"]
+        elif e is None or e_rating != frm["rating"]:
+            extra.append(f"Rating from {frm['title']}: {frm['rating']}")
+    notes, fn = into["notes"] or "", (frm["notes"] or "").strip()
+    if fn and fn != notes.strip():
+        if not notes.strip():
+            notes = frm["notes"]
+        else:
+            extra.insert(0, fn)
+    cover = into["cover_url"]
+    if frm["cover_url"] and frm["cover_url"] != cover:
+        if not cover:
+            cover = frm["cover_url"]
+        else:
+            extra.append(f"Cover from {frm['title']}: {frm['cover_url']}")
+    for line in extra:
+        if e is not None:
+            e_notes = _add_line(e_notes, line)
+        else:
+            notes = _add_line(notes, line)
+    if e is not None and (e_rating, e_notes) != (e["rating"], e["notes"]):
+        c.execute("UPDATE entries SET rating = ?, notes = ? WHERE id = ?", (e_rating, e_notes, e["id"]))
+    aliases = [a for a in dict.fromkeys(jget(into["aliases"], []) + [frm["title"]] + jget(frm["aliases"], []))
+               if a != into["title"]]
+    c.execute("UPDATE shows SET aliases = ?, pinned = ?, rec = ?, rating = ?, notes = ?, with_who = ?, override = ?, "
+              "cover_url = ?, added_at = ?, updated_at = ?, chain_at = NULL WHERE id = ?",
+              (jdump(aliases), max(into["pinned"], frm["pinned"]), max(into["rec"], frm["rec"]), rating, notes,
+               _join_names(into["with_who"], frm["with_who"]), into["override"] or frm["override"], cover,
+               min(into["added_at"], frm["added_at"]), now(), into["id"]))
+
+
 def absorb(c, into, frm, by_user):
-    """Move every entry of show `frm` into show `into` and delete `frm` (1.x merge rules for the show's fields)."""
+    """Move every entry of show `frm` into show `into` and delete `frm`. The show's fields follow _carry."""
     into, frm = _show(c, into), _show(c, frm)
-    for e in _entries(c, frm["id"]):
+    ents = _entries(c, frm["id"])
+    first = next((e for e in ents if e["on_list"]), ents[0] if ents else None)
+    landed = None
+    for e in ents:
         d = _show_entry_with(c, into["id"], e["media_id"])
         if d is not None:
             c.execute("UPDATE entries SET watched = ?, on_list = ?, counted = ?, link = ?, notes = ?, rating = ? WHERE id = ?",
                       (max(d["watched"], e["watched"]), max(d["on_list"], e["on_list"]), max(d["counted"], e["counted"]),
                        d["link"] or e["link"], _join(d["notes"], e["notes"]),
                        d["rating"] if d["rating"] is not None else e["rating"], d["id"]))
+            if d["rating"] is not None and e["rating"] is not None and d["rating"] != e["rating"]:
+                c.execute("UPDATE entries SET notes = ? WHERE id = ?",
+                          (_add_line(_join(d["notes"], e["notes"]), f"Rating from {frm['title']}: {e['rating']}"), d["id"]))
             c.execute("DELETE FROM entries WHERE id = ?", (e["id"],))
+            if first is not None and e["id"] == first["id"]:
+                landed = d["id"]
         else:
             c.execute("UPDATE entries SET show_id = ?, position = ?, user_placed = ? WHERE id = ?",
                       (into["id"], MAX_COUNT + e["position"], 1 if by_user else e["user_placed"], e["id"]))
-    aliases = [a for a in dict.fromkeys(jget(into["aliases"], []) + [frm["title"]] + jget(frm["aliases"], []))
-               if a != into["title"]]
-    c.execute("UPDATE shows SET aliases = ?, pinned = ?, rec = ?, rating = ?, notes = ?, with_who = ?, override = ?, "
-              "cover_url = ?, added_at = ?, updated_at = ?, chain_at = NULL WHERE id = ?",
-              (jdump(aliases), max(into["pinned"], frm["pinned"]), max(into["rec"], frm["rec"]),
-               into["rating"] if into["rating"] is not None else frm["rating"], _join(into["notes"], frm["notes"]),
-               into["with_who"] or frm["with_who"], into["override"] or frm["override"], into["cover_url"] or frm["cover_url"],
-               min(into["added_at"], frm["added_at"]), now(), into["id"]))
+            if first is not None and e["id"] == first["id"]:
+                landed = e["id"]
+    _carry(c, into, frm, landed)
     c.execute("DELETE FROM shows WHERE id = ?", (frm["id"],))
     _renumber(c, into["id"])
 

@@ -233,10 +233,77 @@ class Moves(Base):
         self.assertEqual(ch["removed"], [b])
         s = ch["shows"][0]
         self.assertEqual([e["id"] for e in s["entries"]], [ea, eb])
-        self.assertEqual((s["notes"], s["rating"], s["pinned"]), ("one · two", 7, True))
+        self.assertEqual((s["notes"], s["rating"], s["pinned"]), ("one", 7, True))
+        self.assertEqual(s["entries"][1]["notes"], "two")   # B's notes went with its entry, as the migration does
         self.assertIn("B", s["aliases"])
         with self.assertRaises(ApiError):
             library.merge_shows(a, a)
+
+    def fields(self, sid):
+        return dict(db.conn().execute("SELECT title, rating, notes, with_who, pinned, rec, override, cover_url, aliases "
+                                      "FROM shows WHERE id = ?", (sid,)).fetchone())
+
+    def test_moving_the_last_entry_keeps_the_shows_fields(self):
+        h.media(1)
+        h.media(2)
+        a, (ea,) = h.show("Alpha", entries=[{"media_id": 1, "watched": 3}], rating=9, notes="loved it", with_who="Sam",
+                          pinned=1, rec=1, cover_url="http://mine")
+        b, _ = h.show("Beta", entries=[{"media_id": 2}])
+        ch = library.move_entry(ea, b)
+        self.assertEqual(ch["removed"], [a])
+        f = self.fields(b)
+        self.assertEqual((f["rating"], f["notes"], f["with_who"], f["pinned"], f["rec"], f["cover_url"]),
+                         (9, "loved it", "Sam", 1, 1, "http://mine"))
+        self.assertIn("Alpha", json.loads(f["aliases"]))
+        library.undo()
+        self.assertEqual(self.fields(a)["rating"], 9)
+        self.assertIsNone(self.fields(b)["rating"])
+
+    def test_moving_the_last_entry_onto_its_own_card(self):
+        h.media(1)
+        a, (ea,) = h.show("Alpha", entries=[{"media_id": 1, "watched": 3}], rating=9, notes="loved it", with_who="Sam",
+                          pinned=1, override="hold")
+        ch = library.move_entry(ea, "new")
+        self.assertEqual(ch["removed"], [a])
+        new = ch["shows"][0]
+        self.assertEqual((new["rating"], new["notes"], new["with"], new["pinned"], new["override"]),
+                         (9, "loved it", "Sam", True, "hold"))
+
+    def test_moving_the_last_entry_to_a_show_with_its_own_fields(self):
+        h.media(1)
+        h.media(2)
+        a, (ea,) = h.show("Alpha", entries=[{"media_id": 1, "watched": 3}], rating=9, notes="loved it", with_who="Sam, Ann")
+        b, _ = h.show("Beta", entries=[{"media_id": 2}], rating=7, notes="fine", with_who="ann")
+        library.move_entry(ea, b)
+        f = self.fields(b)
+        self.assertEqual((f["rating"], f["notes"], f["with_who"]), (7, "fine", "ann, Sam"))
+        e = [x for x in h.entries(b) if x["id"] == ea][0]
+        self.assertEqual((e["rating"], e["notes"]), (9, "loved it"))
+
+    def test_gather_keeps_both_ratings_and_people(self):
+        h.media(10)
+        h.media(11)
+        x, (ex,) = h.show("X S1", entries=[{"media_id": 10, "watched": 12}], rating=8, with_who="Ann", cover_url="http://c1")
+        y, (ey,) = h.show("X S2", entries=[{"media_id": 11, "watched": 4, "notes": "ep 3 was great"}], rating=6,
+                          with_who="Bob", notes="s2 notes", cover_url="http://c2")
+        with db.tx() as c:
+            library.absorb(c, x, y, False)
+        f = self.fields(x)
+        self.assertEqual((f["rating"], f["with_who"], f["cover_url"], f["notes"]), (8, "Ann, Bob", "http://c1", "s2 notes"))
+        e = [r for r in h.entries(x) if r["id"] == ey][0]
+        self.assertEqual(e["rating"], 6)
+        for part in ("ep 3 was great", "Cover from X S2: http://c2"):
+            self.assertIn(part, e["notes"])
+
+    def test_gather_into_an_entry_that_has_its_own_rating(self):
+        h.media(10)
+        x, _ = h.show("X", entries=[{"media_id": 10, "watched": 12, "rating": 5}], rating=8)
+        y, _ = h.show("X again", entries=[{"media_id": 10, "watched": 4, "on_list": 1}], rating=6)
+        with db.tx() as c:
+            library.absorb(c, x, y, False)
+        (e,) = h.entries(x)
+        self.assertEqual((e["rating"], e["watched"]), (5, 12))
+        self.assertIn("Rating from X again: 6", e["notes"])
 
 
 class Sync(Base):

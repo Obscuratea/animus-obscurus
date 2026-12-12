@@ -220,10 +220,10 @@ Library (new):
 | POST | `/api/shows` | `{"type", "media_id"?, "title"?}` | Change (show created at once with one entry; chain filled in by the resolver) |
 | PATCH | `/api/shows/<id>` | any of `title, aliases, pinned, rec, rating, notes, with, override, cover_url` | Change |
 | DELETE | `/api/shows/<id>` | | Change (undoable) |
-| POST | `/api/shows/<id>/merge` | `{"from": id}` | Change |
+| POST | `/api/shows/<id>/merge` | `{"from": id}` | Change. The show keeps its rating, notes and cover; the other show's go on its first entry when they differ; "with" names are joined |
 | POST | `/api/progress` | `{"show_id", "set": [{"entry_id", "watched"}]}` | Change |
 | PATCH | `/api/entries/<id>` | any of `counted, link, rating, notes` | Change |
-| POST | `/api/entries/<id>/move` | `{"to": show_id \| "new"}` | Change |
+| POST | `/api/entries/<id>/move` | `{"to": show_id \| "new"}` | Change. Moving a show's last entry on the list carries that show's fields over, as merge does |
 | POST | `/api/entries/<id>/match` | `{"media_id"}` or `{"search"}` or `{"ok": true}` or `{"auto": true}` | Change |
 | POST | `/api/undo` | `{"event_id"?}` | Change (event = the undone one, `undoable: false`) |
 | GET | `/api/events` | `since=<t>&type=anime\|manga` | `[Event]` (all sources, newest last) |

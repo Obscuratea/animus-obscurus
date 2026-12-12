@@ -309,6 +309,11 @@ class Create(Base):
         h.show("A", entries=[{"media_id": 1}, {"media_id": 5, "kind": "movie"}])
         self.assertEqual(sorted(library.all_ids()), [1, 5, 99])
 
+    def test_ids_leave_out_manga(self):
+        h.show("A", entries=[{"media_id": 1}])
+        h.show("M", type="manga", entries=[{"media_id": 7}])
+        self.assertEqual(library.all_ids(), [1])
+
 
 if __name__ == "__main__":
     unittest.main()

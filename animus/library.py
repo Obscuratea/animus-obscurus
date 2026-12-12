@@ -167,12 +167,15 @@ def list_shows(type):
 
 
 def all_ids():
-    """Every media id on the list, plus everything their seasons link to (for "On your list" in Discover)."""
+    """Every anime media id on the list, plus everything their seasons link to (for "On your list" in Discover).
+    Manga ids are left out: anime and manga ids are separate id spaces."""
     c = db.conn()
-    ids = [r[0] for r in c.execute("SELECT DISTINCT media_id FROM entries WHERE media_id IS NOT NULL")]
+    ids = [r[0] for r in c.execute("SELECT DISTINCT e.media_id FROM entries e JOIN shows s ON s.id = e.show_id "
+                                   "WHERE e.media_id IS NOT NULL AND s.type = 'anime'")]
     out = dict.fromkeys(ids)
     for r in c.execute("SELECT m.relations FROM media m WHERE m.id IN "
-                       "(SELECT media_id FROM entries WHERE kind = 'season' AND media_id IS NOT NULL)"):
+                       "(SELECT e.media_id FROM entries e JOIN shows s ON s.id = e.show_id "
+                       "WHERE e.kind = 'season' AND e.media_id IS NOT NULL AND s.type = 'anime')"):
         for rel in jget(r[0], []):
             out.setdefault(rel["id"])
     return list(out)

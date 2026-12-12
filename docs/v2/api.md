@@ -216,7 +216,7 @@ Library (new):
 |---|---|---|---|
 | GET | `/api/library` | `type=anime\|manga` | `{"shows": [Show], "media": {id: Media}, "resolve": Resolve}` |
 | GET | `/api/status` | | `{"version", "resolve": Resolve, "migration": MigrationReport \| null, "data_dir"}` |
-| GET | `/api/ids` | | `[int]` every media id in any entry plus every relation id of season media (for "On your list") |
+| GET | `/api/ids` | | `[int]` every media id in any anime entry plus every relation id of season media (anime only; for "On your list") |
 | POST | `/api/shows` | `{"type", "media_id"?, "title"?}` | Change (show created at once with one entry; chain filled in by the resolver) |
 | PATCH | `/api/shows/<id>` | any of `title, aliases, pinned, rec, rating, notes, with, override, cover_url` | Change |
 | DELETE | `/api/shows/<id>` | | Change (undoable) |

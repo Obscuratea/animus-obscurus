@@ -116,7 +116,7 @@ def has_backup(root=None):
     return any(os.path.lexists(os.path.join(back, n)) for n in boot().APP_ITEMS)
 
 
-def rollback(root=None):
+def rollback(root=None, data_dir=None):
     """Put back the app files saved in .update-backup. Only what is there is restored, so going back to 1.x (whose
     backup has no animus/ or web/) leaves those folders alone; 1.x ignores them."""
     b = boot()
@@ -127,12 +127,29 @@ def rollback(root=None):
         raise NoBackup("There's no older version to go back to.")
     if os.path.exists(os.path.join(root, ".git")):
         raise ValueError("this is a git working copy; it is changed with git, not the updater")
+    ver = b.staged_version(back)
     old = os.path.join(root, ".update-new")
     shutil.rmtree(old, ignore_errors=True)
     os.makedirs(old)
     _swap(root, names, back, old)
     shutil.rmtree(old, ignore_errors=True)
     shutil.rmtree(back, ignore_errors=True)
+    if ver and b.vtuple(ver) < (2,):   # back to 1.x: it reads the sheets the migration renamed
+        restore_v1_sheets([os.path.join(root, "data"), paths.DATA_DIR if data_dir is None else data_dir])
+
+
+V1_SHEETS = (("Anime Watch List (before 2.0).xlsx", "Anime Watch List.xlsx"),
+             ("Manga List (before 2.0).xlsx", "Manga List.xlsx"))
+
+
+def restore_v1_sheets(dirs):
+    """Give the 1.x sheets their names back (only where the original name is free). animus.db stays, so updating
+    again re-uses it."""
+    for d in dict.fromkeys(os.path.abspath(x) for x in dirs if x):
+        for renamed, name in V1_SHEETS:
+            src, dst = os.path.join(d, renamed), os.path.join(d, name)
+            if os.path.isfile(src) and not os.path.exists(dst):
+                os.replace(src, dst)
 
 
 def update_loop():

@@ -247,6 +247,30 @@ class UpdaterTest(unittest.TestCase):
         self.assertEqual(read(self.root, "animus/old_module.py"), "x = 1\n")
         self.assertEqual(read(self.root, "data/animus.db"), "my list")
 
+    def test_rollback_to_1x_renames_sheets_back(self):
+        write(self.root, ".update-backup/server.py", 'VERSION = "1.6.1"\n')
+        write(self.root, "data/Anime Watch List (before 2.0).xlsx", "anime")
+        write(self.root, "data/Manga List (before 2.0).xlsx", "manga")
+        other = os.path.join(self.tmp.name, "appdata")
+        write(other, "Anime Watch List (before 2.0).xlsx", "other anime")
+        write(other, "Anime Watch List.xlsx", "already there")
+        write(other, "animus.db", "db")
+        updater.rollback(self.root, data_dir=other)
+        self.assertEqual(read(self.root, "data/Anime Watch List.xlsx"), "anime")
+        self.assertEqual(read(self.root, "data/Manga List.xlsx"), "manga")
+        self.assertFalse(os.path.exists(os.path.join(self.root, "data", "Anime Watch List (before 2.0).xlsx")))
+        self.assertEqual(read(other, "Anime Watch List.xlsx"), "already there")   # never overwritten
+        self.assertEqual(read(other, "Anime Watch List (before 2.0).xlsx"), "other anime")
+        self.assertEqual(read(other, "animus.db"), "db")
+        self.assertEqual(read(self.root, "data/animus.db"), "my list")
+
+    def test_rollback_to_2x_keeps_sheet_names(self):
+        self.serve(make_zip())
+        updater.apply_update(self.root)
+        write(self.root, "data/Anime Watch List (before 2.0).xlsx", "anime")
+        updater.rollback(self.root, data_dir=os.path.join(self.root, "data"))
+        self.assertFalse(os.path.exists(os.path.join(self.root, "data", "Anime Watch List.xlsx")))
+
     def test_rollback_without_backup(self):
         with self.assertRaises(updater.NoBackup):
             updater.rollback(self.root)

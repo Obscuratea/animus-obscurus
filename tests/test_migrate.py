@@ -131,6 +131,8 @@ class ProgressRules(Base):
         chain_show(v, 9000, "Furthest again", "S1 E7", "started")
         v.add(row("Nobody knows", "S3 E4", "started"))                               # no match at all
         v.add(row("Nobody finished", "", "finished"))
+        v.add(row("No seasons saved", "S1 E4", "started"), 9500)                # matched, 1.x never linked its seasons
+        chain_show(v, 9600, "Past the end", "S5 E3", "started", seasons=((12,), (12,)))
         self.rep = self.run_migrate(v.write())
         self.assertTrue(self.rep["ok"], self.rep)
 
@@ -154,12 +156,16 @@ class ProgressRules(Base):
         s, ents = self.show("Furthest Season 2")
         self.assertEqual(sorted(json.loads(s["aliases"])), ["Furthest", "Furthest again"])
         self.assertEqual([(e["season"], e["watched"]) for e in ents], [(1, 12), (2, 2), (2, 0), (3, 0)])
-        self.assertEqual(self.rep["shows"], 12)
+        self.assertEqual(self.rep["shows"], 14)
         # not matched: one entry, progress kept as season + episodes
         s, ents = self.show("Nobody knows")
         self.assertEqual([(e["media_id"], e["kind"], e["season"], e["watched"], e["query"]) for e in ents],
                          [(None, "season", 3, 4, "Nobody knows")])
         self.assertEqual(self.show("Nobody finished")[0]["override"], "finished")
+        self.assertEqual(self.watched("No seasons saved"), [(1, 1, 4, 1)])
+        s, ents = self.show("Past the end")
+        self.assertEqual([e["watched"] for e in ents], [12, 12])
+        self.assertIn("1.x progress: S5 E3", s["notes"])
         self.assertEqual(self.rep["unmatched"], 2)
 
 

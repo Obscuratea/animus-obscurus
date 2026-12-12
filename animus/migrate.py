@@ -399,6 +399,12 @@ def plan_anime_group(v1, plan, rows, now):
         movie = _is_movie(it, fmt)
         if mid is not None and mid in by_mid:
             e = by_mid[mid]
+        elif mid is not None and not season_parts and not movie and (fmt in SEASON_FORMATS or fmt is None):
+            # a show with no saved seasons yet (1.x hadn't linked them): its match is season 1 until the resolver runs
+            e = _new_entry(media_id=mid, kind="season", season=1, part=1)
+            entries.append(e)
+            by_mid[mid] = e
+            season_parts[1] = [e]
         elif mid is not None:
             e = _new_entry(media_id=mid, kind=_kind(fmt, movie), season=None, part=None)
             entries.append(e)
@@ -429,12 +435,12 @@ def plan_anime_group(v1, plan, rows, now):
                 e["watched"] = max(e["watched"], r)
         return ok
 
-    uncounted_sets = []
+    uncounted_sets, notes_extra = [], []
     for it in rows:
         e, movie = row_entry[id(it)]
         p = parse_prog(it["progress"])
         fin = it["status"] == "finished"
-        if e["kind"] == "season" and e["media_id"] is not None and chain:
+        if e["kind"] == "season" and e["media_id"] is not None and season_parts:
             row_season = e["season"]
             uncounted = set()
             if p:
@@ -447,8 +453,9 @@ def plan_anime_group(v1, plan, rows, now):
                         uncounted.update(id(x) for x in season_parts.get(sn, []))
                 if m > 0:
                     parts = season_parts.get(n, [])
-                    if not parts:
-                        plan.notes.append(f"{it['name']}: progress {it['progress']} is past the seasons AniList knows")
+                    if not parts:   # further than the saved seasons go: keep what the row said in the notes
+                        notes_extra.append(f"1.x progress: {it['progress']}")
+                        plan.notes.append(f"{it['name']}: progress {it['progress']} is past the saved seasons; kept in the notes")
                     rem = m
                     for k, x in enumerate(parts):
                         r = released(x)
@@ -498,7 +505,6 @@ def plan_anime_group(v1, plan, rows, now):
         if it["notes"]:
             e["notes"] = (e["notes"] + "\n" + it["notes"]).strip()
     # Links: "1=url; 2=url" go to the first part of each season; the main row's win.
-    notes_extra = []
     for it in [main] + [x for x in rows if x is not main]:
         e, movie = row_entry[id(it)]
         for k, url in parse_links(it["links"]):
@@ -541,7 +547,9 @@ def plan_anime_group(v1, plan, rows, now):
     notes = main["notes"]
     if notes_extra:
         notes = (notes + "\n" + "\n".join(notes_extra)).strip()
-        plan.notes.append(f"{main['name']}: {len(notes_extra)} watch link(s) had no season to go on; kept in the notes")
+        links = sum(1 for n in notes_extra if n.startswith("Watch link"))
+        if links:
+            plan.notes.append(f"{main['name']}: {links} watch link(s) had no season to go on; kept in the notes")
     override = {"on hold": "hold", "dropped": "dropped"}.get(main["status"])
     if override is None and finished_unknown:
         override = "finished"

@@ -113,6 +113,9 @@ def dispatch(req):
     return json_response(200, out)
 
 
+MAX_BODY = 256 * 1024 * 1024   # above the largest accepted upload (a 200 MB restore)
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
@@ -133,6 +136,9 @@ class Handler(BaseHTTPRequestHandler):
         if length < 0:
             self.close_connection = True   # the body can't be read, so this connection can't be reused
             return self.send(error(400, "bad request"))
+        if length > MAX_BODY:
+            self.close_connection = True   # not read, so the connection can't be reused
+            return self.send(error(413, "That file is too big."))
         body = self.rfile.read(length) if length else b""
         req = Request(self.command, unquote(url.path), query, {}, self.headers, body)
         self.send(dispatch(req))

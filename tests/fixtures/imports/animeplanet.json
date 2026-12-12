@@ -1,0 +1,87 @@
+{
+ "user": "tester",
+ "export": "2026-01-01",
+ "entries": [
+  {
+   "name": "Nu Watching",
+   "status": "watching",
+   "eps": 4,
+   "rating": 3.5,
+   "started": "2023-02-01 20:15:00+00",
+   "completed": null,
+   "times": 1
+  },
+  {
+   "name": "Xi Watched",
+   "status": "watched",
+   "eps": 12,
+   "rating": 5,
+   "started": "2020-04-01",
+   "completed": "2020-05-01",
+   "times": 1
+  },
+  {
+   "name": "Omicron Want",
+   "status": "want to watch",
+   "eps": 0,
+   "rating": 0,
+   "started": null,
+   "completed": null,
+   "times": 0
+  },
+  {
+   "name": "Pi Stalled",
+   "status": "stalled",
+   "eps": 3,
+   "rating": 2,
+   "started": null,
+   "completed": null,
+   "times": 0
+  },
+  {
+   "name": "Rho Dropped",
+   "status": "dropped",
+   "eps": 2,
+   "rating": 1.5,
+   "started": null,
+   "completed": null,
+   "times": 0
+  },
+  {
+   "name": "Sigma Wont",
+   "status": "won't watch",
+   "eps": 0,
+   "rating": 0,
+   "started": null,
+   "completed": null,
+   "times": 0
+  },
+  {
+   "name": "Tau Film",
+   "status": "watched",
+   "eps": 0,
+   "rating": 4,
+   "started": null,
+   "completed": "2021-06-06",
+   "times": 1
+  },
+  {
+   "name": "Alpha Quest",
+   "status": "watched",
+   "eps": 12,
+   "rating": 4,
+   "started": null,
+   "completed": null,
+   "times": 1
+  },
+  {
+   "name": "",
+   "status": "watched",
+   "eps": 1,
+   "rating": 0,
+   "started": null,
+   "completed": null,
+   "times": 1
+  }
+ ]
+}

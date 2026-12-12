@@ -143,6 +143,10 @@ class Server(unittest.TestCase):
         self.assertEqual(self.json("POST", "/test-http/echo", b"{}", {"Content-Length": "abc"}), (400, {"error": "bad request"}))
         self.assertEqual(self.json("POST", "/test-http/echo", b"{}", {"Content-Length": "-4"}), (400, {"error": "bad request"}))
 
+    def test_body_over_the_cap_is_refused_unread(self):
+        st, body = self.json("POST", "/test-http/echo", b"{}", {"Content-Length": str(300 * 1024 * 1024)})
+        self.assertEqual((st, body), (413, {"error": "That file is too big."}))
+
     def test_about_and_status(self):
         self.assertEqual(self.json("GET", "/api/about?x=1"), (200, {"version": VERSION}))
         status, body = self.json("GET", "/api/status")

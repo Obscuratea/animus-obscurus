@@ -64,6 +64,8 @@ def _int(v):
 # ---- Reading the files
 
 def parse_mal(text):
+    if re.search(r"<!(DOCTYPE|ENTITY)", text, re.I):   # no declarations: entity expansion can blow up memory
+        raise ApiError(400, "That doesn't look like a MyAnimeList export.")
     try:
         root = ET.fromstring(text.lstrip("﻿").encode("utf-8"))
     except ET.ParseError:
@@ -111,15 +113,21 @@ def parse_animeplanet(text):
 # ---- AniList
 
 def lookup_mal(ids):
-    """{MAL id: AniList node} for the ids AniList knows, 50 per call. Raises when AniList can't be reached."""
+    """({MAL id: AniList node}, number of ids left unasked) 50 ids per call. After the first failed call the rest
+    aren't asked, and the pages already fetched are kept; those ids fall back to names."""
     ids = list(dict.fromkeys(i for i in ids if i))
     out = {}
     for i in range(0, len(ids), PAGE):
-        page = anilist.gql(MAL_QUERY, {"ids": ids[i:i + PAGE]}, key="Page", background=True, cost=PAGE)
+        chunk = ids[i:i + PAGE]
+        try:
+            page = anilist.gql(MAL_QUERY, {"ids": chunk}, key="Page", cost=PAGE)
+        except Exception as e:
+            print("import: AniList lookup failed:", e)
+            return out, len(ids) - i
         for node in (page or {}).get("media") or []:
             if node.get("idMal"):
                 out[node["idMal"]] = node
-    return out
+    return out, 0
 
 
 # ---- Writing
@@ -182,7 +190,7 @@ def _add(c, r, node, now):
     return sid, eid, mid
 
 
-def run(rows, fmt, nodes, failed=False):
+def run(rows, fmt, nodes, unasked=0):
     """Add the rows that aren't on the list yet; every row's watch dates become events. Returns the response body."""
     added = merged = skipped = wont = 0
     events, dated = 0, set()
@@ -231,10 +239,10 @@ def run(rows, fmt, nodes, failed=False):
         library.wake_resolver()
         library.wake_friends()
     return {"added": added, "merged": merged, "skipped": skipped, "wont": wont, "events": events,
-            "note": _note(SOURCE[fmt], added + merged, skipped, len(dated), wont, failed)}
+            "note": _note(SOURCE[fmt], added + merged, skipped, len(dated), wont, unasked)}
 
 
-def _note(src, added, skipped, dated, wont, failed):
+def _note(src, added, skipped, dated, wont, unasked):
     if added:
         s = f"Added {added} shows from {src}" + (f" ({skipped} already on your list)" if skipped else "")
     elif skipped:
@@ -247,8 +255,8 @@ def _note(src, added, skipped, dated, wont, failed):
         s += f". Watch dates for {dated} shows went into Stats"
     if added:
         s += ". Covers fill in as you scroll."
-    if failed:
-        s += " AniList didn't answer, so those shows will be matched by name."
+    if unasked:
+        s += f" AniList didn't answer for {unasked} shows, so those will be matched by name."
     return s
 
 
@@ -258,11 +266,7 @@ def import_list(fmt, text):
     if not isinstance(text, str):
         raise ApiError(400, "Send the file's text.")
     rows = parse_mal(text) if fmt == "mal" else parse_animeplanet(text)
-    nodes, failed = {}, False
-    if fmt == "mal":
-        try:   # before the write transaction, never inside it
-            nodes = lookup_mal([r["mal"] for r in rows if r["name"]])
-        except Exception as e:
-            print("import: AniList lookup failed:", e)
-            failed = True
-    return run(rows, fmt, nodes, failed)
+    nodes, unasked = {}, 0
+    if fmt == "mal":   # before the write transaction, never inside it
+        nodes, unasked = lookup_mal([r["mal"] for r in rows if r["name"]])
+    return run(rows, fmt, nodes, unasked)

@@ -88,11 +88,11 @@ class Mal(Base):
         self.assertIn("Added 11 shows from MyAnimeList (1 already on your list)", r["note"])
         self.assertIn("Watch dates for 5 shows went into Stats", r["note"])
 
-    def test_ids_ask_anilist_once_in_background(self):
+    def test_ids_ask_anilist_once_in_foreground(self):
         self.run_mal()
         self.assertEqual(len(self.al.calls), 1)
         key, ids, bg = self.al.calls[0]
-        self.assertEqual((key, bg, len(ids)), ("Page", True, 12))
+        self.assertEqual((key, bg, len(ids)), ("Page", False, 12))
 
     def test_statuses_ratings_progress(self):
         self.run_mal()
@@ -170,8 +170,9 @@ class Mal(Base):
         with contextlib.redirect_stdout(io.StringIO()) as out:
             r = self.run_mal()
         self.assertIn("lookup failed", out.getvalue())
+        self.assertFalse(self.al.calls[0][2])   # foreground: fails fast instead of holding the request
         self.assertEqual((r["added"], r["merged"], r["skipped"]), (11, 0, 1))   # no ids: Kappa is a new show
-        self.assertIn("AniList didn't answer", r["note"])
+        self.assertIn("AniList didn't answer for 12 shows", r["note"])
         self.assertIsNone(self.entry("Alpha Quest")["media_id"])
         self.assertEqual(self.status("Alpha Quest"), "finished")   # length unknown: override
         self.assertEqual(self.show("Alpha Quest")["override"], "finished")
@@ -180,6 +181,28 @@ class Mal(Base):
         self.al.nodes = {}
         imports.lookup_mal(range(1, 121))
         self.assertEqual([len(c[1]) for c in self.al.calls], [50, 50, 20])
+
+    def test_failed_page_keeps_earlier_pages_and_stops(self):
+        class Flaky(FakeAniList):
+            def __call__(s, query, variables, **kw):
+                if len(s.calls) == 1:
+                    s.calls.append(None)
+                    raise RuntimeError("busy")
+                return super().__call__(query, variables, **kw)
+        al = Flaky({i: node(9000 + i, i) for i in range(1, 121)})
+        with mock.patch.object(anilist, "gql", al), contextlib.redirect_stdout(io.StringIO()):
+            nodes, unasked = imports.lookup_mal(range(1, 121))
+        self.assertEqual((len(nodes), unasked, len(al.calls)), (50, 70, 2))
+        self.assertEqual(sorted(nodes)[-1], 50)
+
+    def test_hostile_xml_refused(self):
+        bomb = ('<?xml version="1.0"?><!DOCTYPE lolz [<!ENTITY a "aaaaaaaaaa"><!ENTITY b "&a;&a;&a;&a;&a;&a;&a;&a;">]>'
+                '<myanimelist><anime><series_title>&b;</series_title></anime></myanimelist>')
+        for text in (bomb, bomb.replace("<!DOCTYPE", "<!doctype"), '<!ENTITY x "y"><myanimelist><anime/></myanimelist>'):
+            with self.assertRaises(ApiError) as cm:
+                imports.import_list("mal", text)
+            self.assertEqual(cm.exception.status, 400)
+        self.assertEqual(self.al.calls, [])
 
     def test_not_mal(self):
         for text in ("", "not xml", "<myanimelist></myanimelist>", "<a><manga/></a>"):

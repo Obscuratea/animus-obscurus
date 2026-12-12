@@ -172,32 +172,65 @@ next_slot = [0.0]
 
 
 ANILIST_GAP = 2.1   # AniList allows 30 calls a minute (X-RateLimit-Limit); one every 2 s stays under it
+# AniList counts every alias in a batched call against that limit, so the background jobs watch what is left
+# and stop for the minute while RESERVE or fewer remain, keeping room for searches and picks made by hand.
+RESERVE = 10
+BATCH_MAX = 12   # 30 a minute, less the reserve, leaves room for one full batch at a time
+limit_state = {"remaining": None, "reset": 0.0, "paused_until": 0.0}
 
 
-def gql(query, variables, key="Media"):
+def gql(query, variables, key="Media", background=False, cost=1):
     """One AniList call, spaced out to stay under their rate limit (retrying on 429)."""
     body = json.dumps({"query": query, "variables": variables}).encode()
     req = urllib.request.Request("https://graphql.anilist.co", body,
                                  {"Content-Type": "application/json", "User-Agent": "anime-list"})
-    for attempt in range(6):
-        with rate_lock:
-            now = time.time()
-            wait = next_slot[0] - now
-            next_slot[0] = max(now, next_slot[0]) + ANILIST_GAP
+    tries = 6 if background else 3
+    for attempt in range(tries):
+        while True:
+            with rate_lock:
+                now = time.time()
+                hold = limit_state["paused_until"] - now
+                if background and limit_state["remaining"] is not None and limit_state["remaining"] - cost < RESERVE \
+                        and limit_state["reset"] > now:
+                    hold = max(hold, limit_state["reset"] - now + 1)
+                if hold <= 0:
+                    wait = next_slot[0] - now
+                    next_slot[0] = max(now, next_slot[0]) + ANILIST_GAP
+                    break
+            if not background and hold > 15:
+                raise RuntimeError("AniList is busy, try again in a minute")
+            time.sleep(min(hold, 5))   # wake now and then: a reset or a fresh count may free us sooner
         if wait > 0:
             time.sleep(wait)
         try:
-            data = json.load(urllib.request.urlopen(req, timeout=20))["data"]
+            resp = urllib.request.urlopen(req, timeout=20)
+            note_limit(resp.headers)
+            data = json.load(resp)["data"]
             return data if key is None else data[key]
         except urllib.error.HTTPError as e:
+            note_limit(e.headers)
             if e.code == 404 and key is None:   # a batch where some ids are gone: keep the rest
                 try:
                     return json.load(e).get("data") or {}
                 except ValueError:
                     raise e
-            if e.code != 429 or attempt == 5:
+            if e.code != 429 or attempt == tries - 1:
                 raise
-            time.sleep(float(e.headers.get("Retry-After") or 5))
+            with rate_lock:   # everyone waits out the lockout, so no one keeps it going by asking again
+                limit_state["paused_until"] = max(limit_state["paused_until"],
+                                                  time.time() + float(e.headers.get("Retry-After") or 5))
+
+
+def note_limit(headers):
+    """Remember how many AniList calls are left this minute, and when the count resets."""
+    try:
+        left, reset = headers.get("X-RateLimit-Remaining"), headers.get("X-RateLimit-Reset")
+        with rate_lock:
+            if left is not None:
+                limit_state["remaining"] = int(left)
+            limit_state["reset"] = float(reset) if reset else time.time() + 60
+    except (TypeError, ValueError):
+        pass
 
 
 def save_covers(db):
@@ -1455,12 +1488,14 @@ resolve_state = {"running": False, "phase": "", "done": 0, "total": 0, "error": 
 
 
 def gql_batch(field, keys, size):
-    """Many lookups in one AniList call (aliases a0, a1, ...). Halves the batch if AniList finds it too big."""
-    out, i = {}, 0
+    """Many lookups in one AniList call (aliases a0, a1, ...). Halves the batch if AniList finds it too big.
+    Each alias counts as one call against the limit, so a batch never takes more than 12."""
+    out, i, size = {}, 0, min(size, BATCH_MAX)
     while i < len(keys):
         chunk = keys[i:i + size]
         try:
-            data = gql("query{" + " ".join(f"a{j}:{field(k)}" for j, k in enumerate(chunk)) + "}", {}, None)
+            data = gql("query{" + " ".join(f"a{j}:{field(k)}" for j, k in enumerate(chunk)) + "}", {}, None,
+                       background=True, cost=len(chunk))
         except urllib.error.HTTPError as e:
             if e.code in (400, 413) and size > 1:
                 size = max(1, size // 2)

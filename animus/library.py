@@ -136,7 +136,7 @@ def _latest_undoable(c):
 def event_json(row, latest_id=None):
     return {"id": row["id"], "t": row["t"], "show_id": row["show_id"], "show_type": row["show_type"],
             "show_title": row["show_title"], "entry_id": row["entry_id"], "media_id": row["media_id"], "kind": row["kind"],
-            "label": row["label"], "delta": row["delta"], "source": row["source"],
+            "label": row["label"], "delta": row["delta"], "source": row["source"], "undone": bool(row["undone"]),
             "undoable": bool(latest_id is not None and row["id"] == latest_id and row["source"] == "app"
                              and not row["undone"] and row["before"] is not None)}
 

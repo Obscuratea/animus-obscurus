@@ -199,7 +199,7 @@ def record_event(c, **fields) -> int                            # used by migrat
 **Event**
 ```json
 {"id": 501, "t": 1793428675, "show_id": 12, "show_type": "anime", "show_title": "ONE PIECE", "entry_id": 40,
- "media_id": 21, "kind": "progress", "label": "ONE PIECE · E33 → E34", "delta": 1, "source": "app", "undoable": true}
+ "media_id": 21, "kind": "progress", "label": "ONE PIECE · E33 → E34", "delta": 1, "source": "app", "undone": false, "undoable": true}
 ```
 `undoable` = source app, not undone, has `before`, and is the latest such event.
 

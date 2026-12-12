@@ -124,3 +124,12 @@ test("keepalive only for bodies under 60000 bytes, not characters", async () => 
   assert.equal(send("a".repeat(50000)), true);
   assert.equal(send("é".repeat(40000)), undefined);   // 40000 characters, 80000 bytes
 });
+
+test("Undo from a toast names its change; the server refuses another one", async () => {
+  const p = S.undo(7);
+  const c = calls.pop();
+  assert.equal(c.url, "/api/undo");
+  assert.deepEqual(c.body, { event_id: 7 });
+  c.fail(409, { error: "Only the latest change can be undone." });
+  assert.equal(await p, null);
+});

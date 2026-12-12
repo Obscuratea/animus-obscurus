@@ -132,7 +132,7 @@ export async function act(promise, { quiet = false, skip } = {}) {
     const change = await promise;
     applyChange(change, skip);
     const ev = change?.event;
-    if (ev && !quiet) toast(ev.label, ev.undoable ? { undo: () => undo() } : {});
+    if (ev && !quiet) toast(ev.label, ev.undoable ? { undo: () => undo(ev.id) } : {});
     return change;
   } catch (e) {
     toast(e.message, { error: true });
@@ -170,7 +170,7 @@ export async function progress(showId, sets) {
     if (use) st.shown = seq;
     applyChange(change, use ? null : new Set([showId]));
     const ev = change.event;
-    if (ev) toast(ev.label, ev.undoable ? { undo: () => undo() } : {});
+    if (ev) toast(ev.label, ev.undoable ? { undo: () => undo(ev.id) } : {});
   } else if (!newerOnWay && seq > st.shown) {
     if (st.best) { st.shown = st.best.seq; putLocal(st.best.show); }
     else putLocal(st.base);
@@ -179,8 +179,10 @@ export async function progress(showId, sets) {
 }
 function putLocal(show) { store.library = putShows([show]).next; emit(); }
 
-export async function undo() {
-  const change = await act(api.undo(), { quiet: true });
+// Undo the latest change; with an event id (a toast's Undo), only that change: the server answers 409 when a newer
+// change came since, and its message is shown.
+export async function undo(eventId) {
+  const change = await act(api.undo(eventId), { quiet: true });
   if (change) toast(change.event ? "Undone: " + change.event.label : "Nothing to undo");
   return change;
 }

@@ -49,6 +49,12 @@ def main(argv):
     data = paths.data_dir(argv, os.environ, paths.APP_ROOT)
     os.makedirs(data, exist_ok=True)
     paths.DATA_DIR = data
+    updater = optional("updater")
+    if updater is not None and hasattr(updater, "finish_going_back"):
+        try:
+            updater.finish_going_back([data, os.path.join(paths.APP_ROOT, "data")])
+        except OSError:
+            traceback.print_exc()
     db.open_db(os.path.join(data, "animus.db"))
     migrate = optional("migrate")
     if migrate is not None and hasattr(migrate, "maybe_migrate"):

@@ -20,7 +20,7 @@ A rebuilt Animus. Everything from 1.6 is still here; what's underneath is new.
 **Your 1.x list**
 - The first start of 2.0 brings your list over by itself: shows, progress, ratings, notes, links, watch history, settings and friends.
 - Your old sheet is kept, renamed to `Anime Watch List (before 2.0).xlsx` (and `Manga List (before 2.0).xlsx`). Nothing else in the old folder is changed.
-- Going back works: gear → **Go back to the previous version** puts 1.6 back, and it finds its sheet again. Updating to 2.0 again later picks up where you left off.
+- Going back works: gear → **Go back to the previous version** puts 1.6 back, and it finds its sheet again. Updating to 2.0 again later brings your list over again from that sheet, with what you did in 1.6 meanwhile. Changes made in 2.0 before going back are not in the sheet; they stay in `animus.db.before-1.x` in your data folder.
 - If bringing your list over ever fails, nothing is changed and the page offers to go back to the old version.
 
 ## 1.6.1

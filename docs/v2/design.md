@@ -81,7 +81,7 @@ Trigger: no `animus.db` in the data folder and a 1.x folder found (`<app>/data/A
 ## Updates
 
 - **1.x → 2.0 (bootstrap):** the 1.x updater installs 2.0's `server.py` and a stub `index.html`. 2.0's `server.py` sees the `animus/` package is missing, serves a "Finishing the update…" page on the port (and 503 on `/api/about` so the 1.x page keeps polling), downloads the 2.0 Update zip with its `.sha256`, verifies it, extracts the app into place, then starts the real app in the same process.
-- **Going back:** `POST /api/update/rollback` puts the app files in `.update-backup/` back and restarts (used by the migration-error screen's "Go back to the old version" button). It answers 409 when there is no backup.
+- **Going back:** `POST /api/update/rollback` puts the app files in `.update-backup/` back and restarts (used by the migration-error screen's "Go back to the old version" button). It answers 409 when there is no backup. Going back to 1.x also renames the 1.x sheets back and moves `animus.db` (with `-wal`, `-shm`) aside to `animus.db.before-1.x`, so the next 2.0 start migrates again from the sheets 1.x kept using. If the file can't move while open (Windows), a marker file `animus.db.go-back` makes the next start move it.
 - **2.0 → later:** download, verify sha256, extract to `<app>/.update-new/`, compile-check every `.py`, check VERSION is newer, move the current app files to `.update-backup/` and the new ones in (roll back on any error), restart. App files = `server.py`, `index.html`, `animus/`, `web/`, `template/`, `CHANGELOG.txt`. The data folder is never touched. A git working copy is still refused.
 
 ## Page

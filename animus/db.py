@@ -123,6 +123,11 @@ def open_db(p):
     _path[0] = p
 
 
+def repoint(p):
+    """Use the database file at `p` from now on (it was moved while open); each thread reconnects on its next call."""
+    _path[0] = p
+
+
 def conn():
     """This thread's connection to the open database (rows are sqlite3.Row)."""
     c = getattr(_local, "conn", None)

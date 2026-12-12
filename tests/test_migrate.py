@@ -351,5 +351,53 @@ class Startup(Base):
         self.assertIsNone(db.meta("migration_report"))
 
 
+class RoundTrip(Base):
+    """2.0 -> back to 1.x -> edits in 1.x -> 2.0 again: the 1.x edits come over (final review C1)."""
+
+    def start(self, app):
+        out, err = quiet()
+        with mock.patch.object(paths, "APP_ROOT", app), mock.patch.object(paths, "DATA_DIR", self.data), out, err:
+            return migrate.maybe_migrate()
+
+    def restart(self, app):
+        from animus import updater
+        db.close()
+        updater.finish_going_back([self.data, os.path.join(app, "data")])
+        db.open_db(os.path.join(self.data, "animus.db"))
+        return self.start(app)
+
+    def test_edits_made_in_1x_come_over(self):
+        from animus import updater
+        app = os.path.join(self.tmp.name, "app")
+        v = V1(os.path.join(app, "data"))
+        v.add(row("Frieren", "S1 E3", "started", rating="9"), 1, [season(1, [(1, 28)])])
+        v.write()
+        self.assertTrue(self.start(app)["ok"])
+        with open(os.path.join(app, "server.py"), "w") as f:
+            f.write('VERSION = "2.0.0"\n')
+        os.makedirs(os.path.join(app, ".update-backup"))
+        with open(os.path.join(app, ".update-backup", "server.py"), "w") as f:
+            f.write('VERSION = "1.6.1"\n')
+        updater.rollback(app, data_dir=self.data)
+        self.assertIn("Anime Watch List.xlsx", os.listdir(v.path))
+        self.assertIn("animus.db.before-1.x", os.listdir(self.data))
+        # 1.x goes on with its sheet
+        v.anime[0]["progress"] = "S1 E20"
+        v.add(row("Dandadan", "S1 E5", "started"), 2, [season(1, [(2, 12)])])
+        v.write()
+        rep = self.restart(app)
+        self.assertTrue(rep and rep["ok"], rep)
+        _, ents = self.show("Frieren")
+        self.assertEqual([e["watched"] for e in ents], [20])
+        self.assertEqual([e["watched"] for e in self.show("Dandadan")[1]], [5])
+        self.assertIn("Anime Watch List (before 2.0).xlsx", os.listdir(v.path))
+        # what was in 2.0 before going back is kept aside, not lost
+        old = __import__("sqlite3").connect(os.path.join(self.data, "animus.db.before-1.x"))
+        try:
+            self.assertEqual(old.execute("SELECT title FROM shows").fetchall(), [("Frieren",)])
+        finally:
+            old.close()
+
+
 if __name__ == "__main__":
     unittest.main()

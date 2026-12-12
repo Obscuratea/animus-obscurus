@@ -8,6 +8,7 @@ import tempfile
 import threading
 import unittest
 import zipfile
+from contextlib import redirect_stdout
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from unittest import mock
 
@@ -261,8 +262,42 @@ class UpdaterTest(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(self.root, "data", "Anime Watch List (before 2.0).xlsx")))
         self.assertEqual(read(other, "Anime Watch List.xlsx"), "already there")   # never overwritten
         self.assertEqual(read(other, "Anime Watch List (before 2.0).xlsx"), "other anime")
-        self.assertEqual(read(other, "animus.db"), "db")
+        # animus.db goes aside, so the next 2.0 start brings the list over again from the sheets 1.x keeps using
+        self.assertFalse(os.path.exists(os.path.join(other, "animus.db")))
+        self.assertEqual(read(other, "animus.db.before-1.x"), "db")
+        self.assertFalse(os.path.exists(os.path.join(self.root, "data", "animus.db")))
+        self.assertEqual(read(self.root, "data/animus.db.before-1.x"), "my list")
+
+    def test_rollback_to_1x_replaces_an_older_aside_copy(self):
+        write(self.root, ".update-backup/server.py", 'VERSION = "1.6.1"\n')
+        write(self.root, "data/Anime Watch List (before 2.0).xlsx", "anime")
+        write(self.root, "data/animus.db-wal", "wal")
+        write(self.root, "data/animus.db.before-1.x", "older")
+        write(self.root, "data/animus.db.before-1.x-shm", "older shm")
+        updater.rollback(self.root, data_dir=os.path.join(self.root, "data"))
+        self.assertEqual(read(self.root, "data/animus.db.before-1.x"), "my list")
+        self.assertEqual(read(self.root, "data/animus.db.before-1.x-wal"), "wal")
+        self.assertFalse(os.path.exists(os.path.join(self.root, "data", "animus.db.before-1.x-shm")))
+        self.assertFalse(os.path.exists(os.path.join(self.root, "data", "animus.db-wal")))
+
+    def test_rollback_to_1x_without_a_sheet_keeps_the_database(self):
+        write(self.root, ".update-backup/server.py", 'VERSION = "1.6.1"\n')
+        updater.rollback(self.root, data_dir=os.path.join(self.root, "data"))
+        self.assertEqual(read(self.root, "data/animus.db"), "my list")   # 1.x has no list to go on with: 2.0's stays
+
+    def test_database_that_cant_move_now_moves_at_next_start(self):
+        write(self.root, ".update-backup/server.py", 'VERSION = "1.6.1"\n')
+        write(self.root, "data/Anime Watch List (before 2.0).xlsx", "anime")
+        data = os.path.join(self.root, "data")
+        with mock.patch.object(updater, "_move_db", side_effect=PermissionError("in use")), \
+                redirect_stdout(io.StringIO()):   # Windows: the file is open
+            updater.rollback(self.root, data_dir=data)
         self.assertEqual(read(self.root, "data/animus.db"), "my list")
+        self.assertTrue(os.path.exists(os.path.join(data, updater.GO_BACK_MARK)))
+        updater.finish_going_back([data])
+        self.assertFalse(os.path.exists(os.path.join(data, "animus.db")))
+        self.assertEqual(read(self.root, "data/animus.db.before-1.x"), "my list")
+        self.assertFalse(os.path.exists(os.path.join(data, updater.GO_BACK_MARK)))
 
     def test_rollback_to_2x_keeps_sheet_names(self):
         self.serve(make_zip())

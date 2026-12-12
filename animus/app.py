@@ -28,7 +28,11 @@ def port_arg(argv):
             skip = True
             continue
         if not a.startswith("--"):
-            return int(a)
+            try:
+                return int(a)
+            except ValueError:
+                print(f"{a} isn't a port number; using {DEFAULT_PORT}.", flush=True)
+                return DEFAULT_PORT
     return DEFAULT_PORT
 
 

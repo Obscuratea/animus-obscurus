@@ -181,6 +181,7 @@ def port_arg(argv):
             try:
                 return int(a)
             except ValueError:
+                print(f"{a} isn't a port number; using {DEFAULT_PORT}.", flush=True)
                 return DEFAULT_PORT
     return DEFAULT_PORT
 

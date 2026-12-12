@@ -1,0 +1,1985 @@
+{
+ "Initial D": {
+  "term": "Initial D",
+  "media": [
+   {
+    "id": 185,
+    "format": "TV",
+    "seasonYear": 1998,
+    "startDate": {
+     "year": 1998
+    },
+    "title": {
+     "romaji": "Initial D",
+     "english": "Initial D 1st Stage",
+     "native": "頭文字[イニシャル]D"
+    },
+    "synonyms": [
+     "Inisharu Di",
+     "イニシャルD"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b185-GvXiR8AKTmdn.jpg"
+    }
+   },
+   {
+    "id": 186,
+    "format": "TV",
+    "seasonYear": 1999,
+    "startDate": {
+     "year": 1999
+    },
+    "title": {
+     "romaji": "Initial D SECOND STAGE",
+     "english": "Initial D 2nd Stage",
+     "native": "頭文字[イニシャル]D SECOND STAGE"
+    },
+    "synonyms": [
+     "Inisharu Di",
+     "Initial D Season 2 ",
+     "Initial S 2nd Season",
+     "Initial D Stage 2"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b186-eygBSoYwLCYt.jpg"
+    }
+   },
+   {
+    "id": 187,
+    "format": "MOVIE",
+    "seasonYear": 2001,
+    "startDate": {
+     "year": 2001
+    },
+    "title": {
+     "romaji": "Initial D THIRD STAGE",
+     "english": "Initial D 3rd Stage",
+     "native": "頭文字[イニシャル]D THIRD STAGE"
+    },
+    "synonyms": [
+     "Initial D: La película"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx187-QyCAlBGY3EWw.jpg"
+    }
+   },
+   {
+    "id": 822,
+    "format": "OVA",
+    "seasonYear": 2000,
+    "startDate": {
+     "year": 2000
+    },
+    "title": {
+     "romaji": "Initial D EXTRA STAGE",
+     "english": "Initial D Extra Stage",
+     "native": "頭文字[イニシャル]D EXTRA STAGE"
+    },
+    "synonyms": [],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx822-JgdEklwoIOxm.jpg"
+    }
+   },
+   {
+    "id": 18,
+    "format": "TV",
+    "seasonYear": 2004,
+    "startDate": {
+     "year": 2004
+    },
+    "title": {
+     "romaji": "Initial D FOURTH STAGE",
+     "english": "Initial D 4th Stage",
+     "native": "頭文字[イニシャル]D FOURTH STAGE"
+    },
+    "synonyms": [],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b18-r7IirVmwP89u.jpg"
+    }
+   },
+   {
+    "id": 19613,
+    "format": "TV",
+    "seasonYear": 2014,
+    "startDate": {
+     "year": 2014
+    },
+    "title": {
+     "romaji": "Initial D Final Stage",
+     "english": null,
+     "native": "頭文字[イニシャル]D Final Stage"
+    },
+    "synonyms": [],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx19613-5vb40lsFXudd.png"
+    }
+   },
+   {
+    "id": 15059,
+    "format": "TV",
+    "seasonYear": 2012,
+    "startDate": {
+     "year": 2012
+    },
+    "title": {
+     "romaji": "Initial D Fifth Stage",
+     "english": null,
+     "native": "頭文字[イニシャル]D Fifth Stage"
+    },
+    "synonyms": [],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/15059.jpg"
+    }
+   },
+   {
+    "id": 821,
+    "format": "OVA",
+    "seasonYear": 2002,
+    "startDate": {
+     "year": 2002
+    },
+    "title": {
+     "romaji": "Initial D BATTLE STAGE",
+     "english": null,
+     "native": "頭文字[イニシャル]D BATTLE STAGE"
+    },
+    "synonyms": [],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/821.jpg"
+    }
+   }
+  ]
+ },
+ "MF GHOST": {
+  "term": "MF GHOST",
+  "media": [
+   {
+    "id": 143327,
+    "format": "TV",
+    "seasonYear": 2023,
+    "startDate": {
+     "year": 2023
+    },
+    "title": {
+     "romaji": "MF Ghost",
+     "english": "MF GHOST",
+     "native": "MFゴースト"
+    },
+    "synonyms": [
+     "燃油車鬥魂"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx143327-6gv1QzquNg2o.png"
+    }
+   },
+   {
+    "id": 209876,
+    "format": "TV",
+    "seasonYear": null,
+    "startDate": {
+     "year": null
+    },
+    "title": {
+     "romaji": "MF Ghost Final Season",
+     "english": null,
+     "native": "MFゴースト Final Season"
+    },
+    "synonyms": [
+     "MF GHOST Final Season"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209876-VbbzBZf6HfE7.png"
+    }
+   },
+   {
+    "id": 171642,
+    "format": "TV",
+    "seasonYear": 2024,
+    "startDate": {
+     "year": 2024
+    },
+    "title": {
+     "romaji": "MF Ghost 2nd Season",
+     "english": "MF GHOST Season 2",
+     "native": "MFゴースト 2nd Season"
+    },
+    "synonyms": [],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx171642-Tj5KCJPILuUN.jpg"
+    }
+   },
+   {
+    "id": 185753,
+    "format": "ONA",
+    "seasonYear": 2026,
+    "startDate": {
+     "year": 2026
+    },
+    "title": {
+     "romaji": "MF Ghost 3rd Season",
+     "english": "MF GHOST Season 3",
+     "native": "MFゴースト 3rd Season"
+    },
+    "synonyms": [],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185753-fKim5yXjaE9I.png"
+    }
+   }
+  ]
+ },
+ "Frieren: Beyond Journey's End": {
+  "term": "Frieren: Beyond Journey's End",
+  "media": [
+   {
+    "id": 189513,
+    "format": "ONA",
+    "seasonYear": 2025,
+    "startDate": {
+     "year": 2025
+    },
+    "title": {
+     "romaji": "Sousou no Frieren: ●● no Mahou Part 2",
+     "english": null,
+     "native": "葬送のフリーレン ～●●の魔法～ 2クール"
+    },
+    "synonyms": [
+     "Sousou no Frieren Mini Anime",
+     "Frieren: Beyond Journey’s End Mini Anime",
+     "Sousou no Frieren: Marumaru no Mahou",
+     "葬送のフリーレン ミニアニメ",
+     "Frieren: Beyond Journey's End: Magic of ??"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189513-1R9Sryve0K53.png"
+    }
+   },
+   {
+    "id": 170068,
+    "format": "ONA",
+    "seasonYear": 2023,
+    "startDate": {
+     "year": 2023
+    },
+    "title": {
+     "romaji": "Sousou no Frieren: ●● no Mahou",
+     "english": null,
+     "native": "葬送のフリーレン ～●●の魔法～"
+    },
+    "synonyms": [
+     "Sousou no Frieren Mini Anime",
+     "Frieren: Beyond Journey’s End Mini Anime",
+     "葬送のフリーレン ミニアニメ",
+     "Sousou no Frieren Marumaru no Mahou",
+     "葬送のフリーレン ミニアニメ",
+     "Frieren: Beyond Journey's End: Magic of ??"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx170068-ijY3tCP8KoWP.jpg"
+    }
+   },
+   {
+    "id": 154587,
+    "format": "TV",
+    "seasonYear": 2023,
+    "startDate": {
+     "year": 2023
+    },
+    "title": {
+     "romaji": "Sousou no Frieren",
+     "english": "Frieren: Beyond Journey’s End",
+     "native": "葬送のフリーレン"
+    },
+    "synonyms": [
+     "Frieren at the Funeral",
+     "장송의 프리렌",
+     "Frieren - Oltre la Fine del Viaggio",
+     "คำอธิษฐานในวันที่จากลา Frieren",
+     "Frieren e a Jornada para o Além",
+     "Frieren – Nach dem Ende der Reise",
+     "葬送的芙莉蓮",
+     "Frieren: Más allá del final del viaje",
+     "Frieren en el funeral",
+     "Sōsō no Furīren",
+     "Frieren. U kresu drogi",
+     "Frieren - Pháp sư tiễn táng",
+     "Фрирен, провожающая в последний путь",
+     "فريرن: ما وراء نهاية الرحلة",
+     "Frieren: Tras finalizar el viaje"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx154587-qQTzQnEJJ3oB.jpg"
+    }
+   },
+   {
+    "id": 182255,
+    "format": "TV",
+    "seasonYear": 2026,
+    "startDate": {
+     "year": 2026
+    },
+    "title": {
+     "romaji": "Sousou no Frieren 2nd Season",
+     "english": "Frieren: Beyond Journey’s End Season 2",
+     "native": "葬送のフリーレン 第2期"
+    },
+    "synonyms": [
+     "Провожающая в последний путь Фрирен 2",
+     "장송의 프리렌 2기"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx182255-butzrqd4I0aC.jpg"
+    }
+   },
+   {
+    "id": 206425,
+    "format": "ONA",
+    "seasonYear": 2026,
+    "startDate": {
+     "year": 2026
+    },
+    "title": {
+     "romaji": "Sousou no Frieren: ●● no Mahou Part 3",
+     "english": null,
+     "native": "葬送のフリーレン ～●●の魔法～ 3クール"
+    },
+    "synonyms": [
+     "Sousou no Frieren 2nd Season Mini Anime",
+     "Frieren: Beyond Journey’s End Season 2 Mini Anime",
+     "Sousou no Frieren: Marumaru no Mahou"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b206425-WOwXsfDbHZwb.jpg"
+    }
+   },
+   {
+    "id": 209939,
+    "format": "TV",
+    "seasonYear": 2027,
+    "startDate": {
+     "year": 2027
+    },
+    "title": {
+     "romaji": "Sousou no Frieren 3rd Season",
+     "english": null,
+     "native": "葬送のフリーレン 第3期"
+    },
+    "synonyms": [
+     "Frieren: Beyond Journey’s End Season 3 Golden Land Arc",
+     "葬送のフリーレン 第3期【黄金郷編】",
+     "Sousou no Frieren 3rd Season [Ougonkyou-hen]"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209939-g2Njkml1rheG.jpg"
+    }
+   }
+  ]
+ },
+ "Frieren": {
+  "term": "Frieren",
+  "media": [
+   {
+    "id": 154587,
+    "format": "TV",
+    "seasonYear": 2023,
+    "startDate": {
+     "year": 2023
+    },
+    "title": {
+     "romaji": "Sousou no Frieren",
+     "english": "Frieren: Beyond Journey’s End",
+     "native": "葬送のフリーレン"
+    },
+    "synonyms": [
+     "Frieren at the Funeral",
+     "장송의 프리렌",
+     "Frieren - Oltre la Fine del Viaggio",
+     "คำอธิษฐานในวันที่จากลา Frieren",
+     "Frieren e a Jornada para o Além",
+     "Frieren – Nach dem Ende der Reise",
+     "葬送的芙莉蓮",
+     "Frieren: Más allá del final del viaje",
+     "Frieren en el funeral",
+     "Sōsō no Furīren",
+     "Frieren. U kresu drogi",
+     "Frieren - Pháp sư tiễn táng",
+     "Фрирен, провожающая в последний путь",
+     "فريرن: ما وراء نهاية الرحلة",
+     "Frieren: Tras finalizar el viaje"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx154587-qQTzQnEJJ3oB.jpg"
+    }
+   },
+   {
+    "id": 209939,
+    "format": "TV",
+    "seasonYear": 2027,
+    "startDate": {
+     "year": 2027
+    },
+    "title": {
+     "romaji": "Sousou no Frieren 3rd Season",
+     "english": null,
+     "native": "葬送のフリーレン 第3期"
+    },
+    "synonyms": [
+     "Frieren: Beyond Journey’s End Season 3 Golden Land Arc",
+     "葬送のフリーレン 第3期【黄金郷編】",
+     "Sousou no Frieren 3rd Season [Ougonkyou-hen]"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209939-g2Njkml1rheG.jpg"
+    }
+   },
+   {
+    "id": 170068,
+    "format": "ONA",
+    "seasonYear": 2023,
+    "startDate": {
+     "year": 2023
+    },
+    "title": {
+     "romaji": "Sousou no Frieren: ●● no Mahou",
+     "english": null,
+     "native": "葬送のフリーレン ～●●の魔法～"
+    },
+    "synonyms": [
+     "Sousou no Frieren Mini Anime",
+     "Frieren: Beyond Journey’s End Mini Anime",
+     "葬送のフリーレン ミニアニメ",
+     "Sousou no Frieren Marumaru no Mahou",
+     "葬送のフリーレン ミニアニメ",
+     "Frieren: Beyond Journey's End: Magic of ??"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx170068-ijY3tCP8KoWP.jpg"
+    }
+   },
+   {
+    "id": 182255,
+    "format": "TV",
+    "seasonYear": 2026,
+    "startDate": {
+     "year": 2026
+    },
+    "title": {
+     "romaji": "Sousou no Frieren 2nd Season",
+     "english": "Frieren: Beyond Journey’s End Season 2",
+     "native": "葬送のフリーレン 第2期"
+    },
+    "synonyms": [
+     "Провожающая в последний путь Фрирен 2",
+     "장송의 프리렌 2기"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx182255-butzrqd4I0aC.jpg"
+    }
+   },
+   {
+    "id": 189513,
+    "format": "ONA",
+    "seasonYear": 2025,
+    "startDate": {
+     "year": 2025
+    },
+    "title": {
+     "romaji": "Sousou no Frieren: ●● no Mahou Part 2",
+     "english": null,
+     "native": "葬送のフリーレン ～●●の魔法～ 2クール"
+    },
+    "synonyms": [
+     "Sousou no Frieren Mini Anime",
+     "Frieren: Beyond Journey’s End Mini Anime",
+     "Sousou no Frieren: Marumaru no Mahou",
+     "葬送のフリーレン ミニアニメ",
+     "Frieren: Beyond Journey's End: Magic of ??"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189513-1R9Sryve0K53.png"
+    }
+   },
+   {
+    "id": 206425,
+    "format": "ONA",
+    "seasonYear": 2026,
+    "startDate": {
+     "year": 2026
+    },
+    "title": {
+     "romaji": "Sousou no Frieren: ●● no Mahou Part 3",
+     "english": null,
+     "native": "葬送のフリーレン ～●●の魔法～ 3クール"
+    },
+    "synonyms": [
+     "Sousou no Frieren 2nd Season Mini Anime",
+     "Frieren: Beyond Journey’s End Season 2 Mini Anime",
+     "Sousou no Frieren: Marumaru no Mahou"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b206425-WOwXsfDbHZwb.jpg"
+    }
+   }
+  ]
+ },
+ "Toradora!": {
+  "term": "Toradora!",
+  "media": [
+   {
+    "id": 4224,
+    "format": "TV",
+    "seasonYear": 2008,
+    "startDate": {
+     "year": 2008
+    },
+    "title": {
+     "romaji": "Toradora!",
+     "english": "Toradora!",
+     "native": "とらドラ！"
+    },
+    "synonyms": [
+     "Tiger X Dragon",
+     "龙与虎",
+     "النمر والتنين",
+     "ยัยเสือใสกับนายหน้าโหด",
+     "Τίγρης και Δράκος"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx4224-PXVMBLNwy2aF.jpg"
+    }
+   },
+   {
+    "id": 6127,
+    "format": "SPECIAL",
+    "seasonYear": 2009,
+    "startDate": {
+     "year": 2009
+    },
+    "title": {
+     "romaji": "Toradora!: SOS!",
+     "english": "Toradora!: SOS! Hurray for Foodies",
+     "native": "とらドラ! SOS!"
+    },
+    "synonyms": [
+     "Toradora SOS! Hurray for Gourmands"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b6127-OFqTxnTmBOM2.png"
+    }
+   },
+   {
+    "id": 11553,
+    "format": "OVA",
+    "seasonYear": 2011,
+    "startDate": {
+     "year": 2011
+    },
+    "title": {
+     "romaji": "Toradora!: Bentou no Gokui",
+     "english": "Toradora!: Bento Battle",
+     "native": "とらドラ！ 弁当の極意"
+    },
+    "synonyms": [
+     "Toradora! Special"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx11553-wj42fK4eFcvZ.jpg"
+    }
+   },
+   {
+    "id": 206729,
+    "format": "SPECIAL",
+    "seasonYear": 2009,
+    "startDate": {
+     "year": 2009
+    },
+    "title": {
+     "romaji": "Toradora!: Ami no Monomane 150 Renpatsu!!",
+     "english": null,
+     "native": "とらどら！亜美モノマネ１５０連発！！"
+    },
+    "synonyms": [],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b206729-Eyos8ItNqeN1.jpg"
+    }
+   }
+  ]
+ },
+ "Toradora! OVA": {
+  "term": "Toradora!",
+  "media": [
+   {
+    "id": 4224,
+    "format": "TV",
+    "seasonYear": 2008,
+    "startDate": {
+     "year": 2008
+    },
+    "title": {
+     "romaji": "Toradora!",
+     "english": "Toradora!",
+     "native": "とらドラ！"
+    },
+    "synonyms": [
+     "Tiger X Dragon",
+     "龙与虎",
+     "النمر والتنين",
+     "ยัยเสือใสกับนายหน้าโหด",
+     "Τίγρης και Δράκος"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx4224-PXVMBLNwy2aF.jpg"
+    }
+   },
+   {
+    "id": 6127,
+    "format": "SPECIAL",
+    "seasonYear": 2009,
+    "startDate": {
+     "year": 2009
+    },
+    "title": {
+     "romaji": "Toradora!: SOS!",
+     "english": "Toradora!: SOS! Hurray for Foodies",
+     "native": "とらドラ! SOS!"
+    },
+    "synonyms": [
+     "Toradora SOS! Hurray for Gourmands"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b6127-OFqTxnTmBOM2.png"
+    }
+   },
+   {
+    "id": 11553,
+    "format": "OVA",
+    "seasonYear": 2011,
+    "startDate": {
+     "year": 2011
+    },
+    "title": {
+     "romaji": "Toradora!: Bentou no Gokui",
+     "english": "Toradora!: Bento Battle",
+     "native": "とらドラ！ 弁当の極意"
+    },
+    "synonyms": [
+     "Toradora! Special"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx11553-wj42fK4eFcvZ.jpg"
+    }
+   },
+   {
+    "id": 206729,
+    "format": "SPECIAL",
+    "seasonYear": 2009,
+    "startDate": {
+     "year": 2009
+    },
+    "title": {
+     "romaji": "Toradora!: Ami no Monomane 150 Renpatsu!!",
+     "english": null,
+     "native": "とらどら！亜美モノマネ１５０連発！！"
+    },
+    "synonyms": [],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b206729-Eyos8ItNqeN1.jpg"
+    }
+   }
+  ]
+ },
+ "My Little Monster OVA": {
+  "term": "My Little Monster",
+  "media": [
+   {
+    "id": 14227,
+    "format": "TV",
+    "seasonYear": 2012,
+    "startDate": {
+     "year": 2012
+    },
+    "title": {
+     "romaji": "Tonari no Kaibutsu-kun",
+     "english": "My Little Monster",
+     "native": "となりの怪物くん"
+    },
+    "synonyms": [
+     "Tonari no Kaibutsukun",
+     "The Monster Next Door",
+     "My Neighbor Monster-kun",
+     "Le Garçon d'à coté",
+     "Bestia z ławki obok"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx14227-VGxPG1xDZG7v.jpg"
+    }
+   }
+  ]
+ },
+ "JoJo's Bizarre Adventure": {
+  "term": "JoJo's Bizarre Adventure",
+  "media": [
+   {
+    "id": 666,
+    "format": "OVA",
+    "seasonYear": 1993,
+    "startDate": {
+     "year": 1993
+    },
+    "title": {
+     "romaji": "JoJo no Kimyou na Bouken",
+     "english": "JoJo's Bizarre Adventure",
+     "native": "ジョジョの奇妙な冒険"
+    },
+    "synonyms": [
+     "JoJo's Bizarre Adventure OVA 1"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx666-kYzXvKlUbeMP.jpg"
+    }
+   },
+   {
+    "id": 14719,
+    "format": "TV",
+    "seasonYear": 2012,
+    "startDate": {
+     "year": 2012
+    },
+    "title": {
+     "romaji": "JoJo no Kimyou na Bouken (TV)",
+     "english": "JoJo's Bizarre Adventure (TV)",
+     "native": "ジョジョの奇妙な冒険 (TV)"
+    },
+    "synonyms": [
+     "JoJo no Kimyou na Bouken (2012)",
+     "JoJo no Kimyou na Bouken: Sentou Chouryuu",
+     "JoJo's Bizarre Adventure: Phantom Blood",
+     "JoJo's Bizarre Adventure: Battle Tendency",
+     "مغامرات جوجو العجيبة",
+     "مغامرات جوجو العجيبة:الدماء الوهمية",
+     "مغامرات جوجو العجيبة:حمى القتال",
+     "Le bizzarre avventure di JoJo (2012)",
+     "Le bizzarre avventure di JoJo: Phantom Blood",
+     "Le bizzarre avventure di JoJo: Battle Tendency",
+     "Химерні пригоди ДжоДжо: Тяжіння до бою",
+     "Химерні пригоди ДжоДжо: Примарна кров",
+     "JJBA",
+     "Невероятные приключения ДжоДжо: Призрачная кровь",
+     "Невероятные приключения ДжоДжо: Стремление к бою"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx14719-VT5dRzTBSZ0w.jpg"
+    }
+   },
+   {
+    "id": 665,
+    "format": "OVA",
+    "seasonYear": 2000,
+    "startDate": {
+     "year": 2000
+    },
+    "title": {
+     "romaji": "JoJo no Kimyou na Bouken (2000)",
+     "english": "JoJo's Bizarre Adventure (2000)",
+     "native": "ジョジョの奇妙な冒険 (2000)"
+    },
+    "synonyms": [
+     "JoJo no Kimyou na Bouken: Adventure"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx665-216kNqSxrQhN.jpg"
+    }
+   },
+   {
+    "id": 102883,
+    "format": "TV",
+    "seasonYear": 2018,
+    "startDate": {
+     "year": 2018
+    },
+    "title": {
+     "romaji": "JoJo no Kimyou na Bouken: Ougon no Kaze",
+     "english": "JoJo's Bizarre Adventure: Golden Wind",
+     "native": "ジョジョの奇妙な冒険 黄金の風"
+    },
+    "synonyms": [
+     "JoJo's Bizarre Adventure Part 5",
+     "JoJo's Bizarre Adventure: Vento Aureo",
+     "Le Bizzarre Avventure Di GioGio: Vento Aureo",
+     "مغامرات جوجو العجيبة: الرياح الذهبية",
+     "Невероятные приключения ДжоДжо: Золотой ветер"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx102883-S9KzdMJhDswJ.png"
+    }
+   },
+   {
+    "id": 131942,
+    "format": "ONA",
+    "seasonYear": 2021,
+    "startDate": {
+     "year": 2021
+    },
+    "title": {
+     "romaji": "JoJo no Kimyou na Bouken: Stone Ocean",
+     "english": "JoJo's Bizarre Adventure: STONE OCEAN",
+     "native": "ジョジョの奇妙な冒険 ストーンオーシャン"
+    },
+    "synonyms": [
+     "JoJo's Bizarre Adventure: Stone Ocean",
+     "JoJo's Bizarre Adventure Part 6",
+     "JoJo no Kimyou na Bouken Part 6",
+     "Le bizzarre avventure di JoJo: Stone Ocean",
+     "โจโจ้ ล่าข้ามศตวรรษ: สโตนโอเชียน ",
+     "โจโจ้ ล่าข้ามศตวรรษ ภาค 6",
+     "مغامرات جوجو العجيبة: محيط الأحجار",
+     "ההרפתקה המוזרה של ג'וג'ו: אוקיינוס האבן",
+     "Невероятные приключения ДжоДжо: Каменный океан ",
+     "Химерні пригоди ДжоДжо: Кам'яний океан"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx131942-rermlZ9lplHX.png"
+    }
+   },
+   {
+    "id": 3603,
+    "format": "MOVIE",
+    "seasonYear": 2007,
+    "startDate": {
+     "year": 2007
+    },
+    "title": {
+     "romaji": "JoJo no Kimyou na Bouken: Phantom Blood",
+     "english": null,
+     "native": "ジョジョの奇妙な冒険 ファントム ブラッド"
+    },
+    "synonyms": [
+     "JoJo's Bizarre Adventure: Phantom Blood"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx3603-SlwsgQeC4fTg.png"
+    }
+   },
+   {
+    "id": 20474,
+    "format": "TV",
+    "seasonYear": 2014,
+    "startDate": {
+     "year": 2014
+    },
+    "title": {
+     "romaji": "JoJo no Kimyou na Bouken: Stardust Crusaders",
+     "english": "JoJo's Bizarre Adventure: Stardust Crusaders",
+     "native": "ジョジョの奇妙な冒険 スターダストクルセイダース"
+    },
+    "synonyms": [
+     "Dai San Bu Kujo Jotaro: Mirai e no Isan",
+     "JoJo no Kimyou na Bouken Part 3: Stardust Crusaders",
+     "JoJo's Bizarre Adventure Part 3: Stardust Crusaders",
+     "ההרפתקה המוזרה של ג'וג'ו: צלבני אבק כוכבים ",
+     "مغامرات جوجو العجيبة : فرسان غبار النجم",
+     "Le bizzarre avventure di JoJo: Stardust Crusaders",
+     "Невероятные приключения ДжоДжо: Крестоносцы звездной пыли"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20474-xuqem5GBlBtb.jpg"
+    }
+   },
+   {
+    "id": 146722,
+    "format": "ONA",
+    "seasonYear": 2022,
+    "startDate": {
+     "year": 2022
+    },
+    "title": {
+     "romaji": "JoJo no Kimyou na Bouken: Stone Ocean Part 2",
+     "english": "JoJo's Bizarre Adventure: STONE OCEAN Part 2",
+     "native": "ジョジョの奇妙な冒険 ストーンオーシャン 2クール"
+    },
+    "synonyms": [
+     "JoJo's Bizarre Adventure Part 6 (Part 2)",
+     "JoJo no Kimyou na Bouken Part 6 (Part 2)",
+     "JoJo's Bizarre Adventure: STONE OCEAN The Final Episodes"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx146722-hiZU7M33fBhn.jpg"
+    }
+   }
+  ]
+ },
+ "The Apothecary Diaries": {
+  "term": "The Apothecary Diaries",
+  "media": [
+   {
+    "id": 161645,
+    "format": "TV",
+    "seasonYear": 2023,
+    "startDate": {
+     "year": 2023
+    },
+    "title": {
+     "romaji": "Kusuriya no Hitorigoto",
+     "english": "The Apothecary Diaries",
+     "native": "薬屋のひとりごと"
+    },
+    "synonyms": [
+     "Drugstore Soliloquy",
+     "Les Carnets de l'Apothicaire",
+     "Zapiski zielarki",
+     "Diários de uma Apotecária",
+     "Il monologo della Speziale",
+     "Los diarios de la boticaria",
+     "สืบคดีปริศนา หมอยาตำรับโคมแดง",
+     "Записки аптекаря",
+     "Die Tagebücher der Apothekerin",
+     "يوميات الصيدلانيّة",
+     "藥師少女的獨語",
+     "药屋少女的呢喃",
+     "Монолог фармацевта",
+     "약사의 혼잣말",
+     "Dược sư tự sự"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx161645-QLbzHXiYRgV2.jpg"
+    }
+   },
+   {
+    "id": 200929,
+    "format": "MOVIE",
+    "seasonYear": 2026,
+    "startDate": {
+     "year": 2026
+    },
+    "title": {
+     "romaji": "Kusuriya no Hitorigoto: Bouhi no Hihou",
+     "english": "The Apothecary Diaries: The Late Lady’s Treasure",
+     "native": "薬屋のひとりごと 亡妃の秘宝"
+    },
+    "synonyms": [
+     "The Apothecary Diaries Movie",
+     "Diários de uma Apotecária: O Tesouro da Falecida Dama"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx200929-dx3hnftE7K7C.jpg"
+    }
+   },
+   {
+    "id": 176301,
+    "format": "TV",
+    "seasonYear": 2025,
+    "startDate": {
+     "year": 2025
+    },
+    "title": {
+     "romaji": "Kusuriya no Hitorigoto 2nd Season",
+     "english": "The Apothecary Diaries Season 2",
+     "native": "薬屋のひとりごと 第2期"
+    },
+    "synonyms": [
+     "Die Tagebücher der Apothekerin Season 2",
+     "Diários de uma Apotecária 2ª Temporada",
+     "Монолог фармацевта 2",
+     "Les Carnets de l'apothicaire Saison 2",
+     "Los diarios de la boticaria temporada 2",
+     "Dược sư tự sự",
+     "สืบคดีปริศนา หมอยาตำรับโคมแดง ซีซั่น 2"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx176301-TIGmldLffQGX.jpg"
+    }
+   },
+   {
+    "id": 195516,
+    "format": "TV",
+    "seasonYear": 2026,
+    "startDate": {
+     "year": 2026
+    },
+    "title": {
+     "romaji": "Kusuriya no Hitorigoto 3rd Season",
+     "english": "The Apothecary Diaries Season 3",
+     "native": "薬屋のひとりごと 第3期"
+    },
+    "synonyms": [
+     "Les Carnets de l'Apothicaire Saison 3",
+     "Die Tagebücher der Apothekerin Season 3",
+     "Diários de uma Apotecária 3ª Temporada",
+     "Монолог фармацевта 3",
+     "Los diarios de la boticaria temporada 3",
+     "สืบคดีปริศนา หมอยาตำรับโคมแดง ซีซั่น 3"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx195516-MJpUZlOberqH.jpg"
+    }
+   },
+   {
+    "id": 170508,
+    "format": "ONA",
+    "seasonYear": 2023,
+    "startDate": {
+     "year": 2023
+    },
+    "title": {
+     "romaji": "Maomao no Hitorigoto",
+     "english": null,
+     "native": "猫猫のひとりごと"
+    },
+    "synonyms": [
+     "Kusuriya no Hitorigoto Mini Anime",
+     "The Apothecary Diaries Mini Anime",
+     "薬屋のひとりごと ミニアニメ"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx170508-72GLTka7NHeF.jpg"
+    }
+   },
+   {
+    "id": 200927,
+    "format": "TV",
+    "seasonYear": 2027,
+    "startDate": {
+     "year": 2027
+    },
+    "title": {
+     "romaji": "Kusuriya no Hitorigoto 3rd Season Part 2",
+     "english": null,
+     "native": "薬屋のひとりごと 第3期 第2クール"
+    },
+    "synonyms": [
+     "The Apothecary Diaries Season 3 Part 2",
+     "The Apothecary Diaries Season 3 Cour 2"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx200927-IXFYyIb728bM.png"
+    }
+   },
+   {
+    "id": 218532,
+    "format": "ONA",
+    "seasonYear": 2026,
+    "startDate": {
+     "year": 2026
+    },
+    "title": {
+     "romaji": "Maomao no Hitorigoto 3rd Season",
+     "english": null,
+     "native": "猫猫のひとりごと 第3期"
+    },
+    "synonyms": [
+     "Kusuriya no Hitorigoto 3rd Season Mini Anime",
+     "The Apothecary Diaries Season 3 Mini Anime",
+     "薬屋のひとりごと 第3期 ミニアニメ",
+     "The Apothecary Diaries: Maomao's Monologue Season 3"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx218532-I1GCprJrJ5sm.png"
+    }
+   },
+   {
+    "id": 186148,
+    "format": "ONA",
+    "seasonYear": 2025,
+    "startDate": {
+     "year": 2025
+    },
+    "title": {
+     "romaji": "Maomao no Hitorigoto 2nd Season",
+     "english": null,
+     "native": "猫猫のひとりごと 第2期"
+    },
+    "synonyms": [
+     "Kusuriya no Hitorigoto 2nd Season Mini Anime",
+     "The Apothecary Diaries Season 2 Mini Anime",
+     "薬屋のひとりごと 第2期 ミニアニメ"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b186148-Tx8InzoohmXs.png"
+    }
+   }
+  ]
+ },
+ "SPY x FAMILY": {
+  "term": "SPY x FAMILY",
+  "media": [
+   {
+    "id": 140960,
+    "format": "TV",
+    "seasonYear": 2022,
+    "startDate": {
+     "year": 2022
+    },
+    "title": {
+     "romaji": "SPY×FAMILY",
+     "english": "SPY x FAMILY",
+     "native": "SPY×FAMILY"
+    },
+    "synonyms": [
+     "SxF",
+     "스파이 패밀리",
+     "间谍过家家",
+     "Семья шпиона",
+     "سباي إكس فاميلي",
+     "Gia Đình Điệp Viên"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx140960-Kb6R5nYQfjmP.jpg"
+    }
+   },
+   {
+    "id": 158927,
+    "format": "TV",
+    "seasonYear": 2023,
+    "startDate": {
+     "year": 2023
+    },
+    "title": {
+     "romaji": "SPY×FAMILY Season 2",
+     "english": "SPY x FAMILY Season 2",
+     "native": "SPY×FAMILY Season 2"
+    },
+    "synonyms": [
+     "SxF 2",
+     "스파이 패밀리",
+     "Семья шпиона",
+     "スパイファミリー 2",
+     "Spy x Family – Sezon 2"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b158927-lfO85WVguYgc.png"
+    }
+   },
+   {
+    "id": 177937,
+    "format": "TV",
+    "seasonYear": 2025,
+    "startDate": {
+     "year": 2025
+    },
+    "title": {
+     "romaji": "SPY×FAMILY Season 3",
+     "english": "SPY x FAMILY Season 3",
+     "native": "SPY×FAMILY Season 3"
+    },
+    "synonyms": [
+     "SxF 3",
+     "スパイファミリー 3",
+     "SPY×FAMILY ซีซั่น 3",
+     "SPY×FAMILY 間諜家家酒 Season 3",
+     "間諜家家酒 Season 3"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177937-Tzgg6rAdhCoH.jpg"
+    }
+   },
+   {
+    "id": 219714,
+    "format": "TV",
+    "seasonYear": null,
+    "startDate": {
+     "year": 2027
+    },
+    "title": {
+     "romaji": "SPY×FAMILY Season 4",
+     "english": "SPY x FAMILY Season 4",
+     "native": "SPY×FAMILY Season 4"
+    },
+    "synonyms": [
+     "SxF 4",
+     "スパイファミリー 4"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx219714-1qmlRk0eU1tb.jpg"
+    }
+   },
+   {
+    "id": 142838,
+    "format": "TV",
+    "seasonYear": 2022,
+    "startDate": {
+     "year": 2022
+    },
+    "title": {
+     "romaji": "SPY×FAMILY Part 2",
+     "english": "SPY x FAMILY Cour 2",
+     "native": "SPY×FAMILY 第2クール"
+    },
+    "synonyms": [
+     "SxF",
+     "스파이 패밀리",
+     "间谍过家家",
+     "スパイファミリー 2クール"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx142838-26JrqcFU1ljB.jpg"
+    }
+   },
+   {
+    "id": 158928,
+    "format": "MOVIE",
+    "seasonYear": 2023,
+    "startDate": {
+     "year": 2023
+    },
+    "title": {
+     "romaji": "SPY×FAMILY CODE: White",
+     "english": "SPY x FAMILY CODE: White",
+     "native": "SPY×FAMILY CODE: White"
+    },
+    "synonyms": [
+     "SxF Movie",
+     "劇場版 スパイファミリー",
+     "SPY x FAMILY CÓDIGO: Branco"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx158928-xqE0euKlQMnY.jpg"
+    }
+   },
+   {
+    "id": 177098,
+    "format": "SPECIAL",
+    "seasonYear": 2023,
+    "startDate": {
+     "year": 2023
+    },
+    "title": {
+     "romaji": "Street Fighter 6 × SPY×FAMILY CODE: White",
+     "english": "Street Fighter 6 VS SPY×FAMILY CODE: White",
+     "native": "ストリートファイター6 × SPY×FAMILY CODE: White"
+    },
+    "synonyms": [
+     "ストリートファイター6 × SPY×FAMILY CODE: White スペシャルコラボアニメ",
+     "Street Fighter 6 x SPY×FAMILY CODE: White Special Collabo Anime",
+     "Street Fighter 6 - SPY×FAMILY CODE: White Special Collaboration Anime",
+     "SPY×FAMILY CODE: White × スト6",
+     "SPY×FAMILY CODE: White × SF6"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177098-PD8wTppylqog.png"
+    }
+   }
+  ]
+ },
+ "ONE PIECE": {
+  "term": "ONE PIECE",
+  "media": [
+   {
+    "id": 21,
+    "format": "TV",
+    "seasonYear": 1999,
+    "startDate": {
+     "year": 1999
+    },
+    "title": {
+     "romaji": "ONE PIECE",
+     "english": "ONE PIECE",
+     "native": "ONE PIECE"
+    },
+    "synonyms": [
+     "ワンピース",
+     "海贼王",
+     "וואן פיס",
+     "ون بيس",
+     "วันพีซ",
+     "Vua Hải Tặc",
+     "All'arrembaggio!",
+     "Tutti all'arrembaggio!",
+     "Ντρέηκ, το Κυνήγι του Θησαυρού",
+     "OP",
+     "Ван-Пис"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21-ELSYx3yMPcKM.jpg"
+    }
+   },
+   {
+    "id": 171630,
+    "format": "ONA",
+    "seasonYear": 2027,
+    "startDate": {
+     "year": 2027
+    },
+    "title": {
+     "romaji": "THE ONE PIECE",
+     "english": "THE ONE PIECE",
+     "native": "THE ONE PIECE"
+    },
+    "synonyms": [
+     "ザワンピース"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx171630-JDUHqR6V2prg.jpg"
+    }
+   },
+   {
+    "id": 459,
+    "format": "MOVIE",
+    "seasonYear": 2000,
+    "startDate": {
+     "year": 2000
+    },
+    "title": {
+     "romaji": "ONE PIECE (Movie)",
+     "english": "ONE PIECE: The Movie",
+     "native": "ONE PIECE (Movie)"
+    },
+    "synonyms": [
+     "One Piece: The Movie",
+     "One Piece (2000)",
+     "One Piece: La Película",
+     "วันพีซ เดอะมูฟวี่ 1 เกาะสมบัติแห่งวูนัน",
+     "Vua Hải Tặc: Đảo Châu Báu",
+     "One Piece: Golden Island Adventure",
+     "One Piece - Per tutto l'oro del mondo",
+     "One Piece: O Filme"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx459-Ivw65mUXackh.png"
+    }
+   },
+   {
+    "id": 5252,
+    "format": "OVA",
+    "seasonYear": 2008,
+    "startDate": {
+     "year": 2008
+    },
+    "title": {
+     "romaji": "ONE PIECE: ROMANCE DAWN STORY",
+     "english": "One Piece: Romance Dawn Story",
+     "native": "ONE PIECE ロマンス ドーン ストーリー"
+    },
+    "synonyms": [
+     "One Piece Prototype"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/5252.jpg"
+    }
+   },
+   {
+    "id": 15323,
+    "format": "SPECIAL",
+    "seasonYear": 2012,
+    "startDate": {
+     "year": 2012
+    },
+    "title": {
+     "romaji": "ONE PIECE: Episode of Nami - Koukaishi no Namida to Nakama no Kizuna",
+     "english": null,
+     "native": "ONE PIECE エピソードオブナミ 〜航海士の涙と仲間の絆〜"
+    },
+    "synonyms": [
+     "One Piece Special"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/15323.jpg"
+    }
+   },
+   {
+    "id": 188668,
+    "format": "ONA",
+    "seasonYear": 2025,
+    "startDate": {
+     "year": 2025
+    },
+    "title": {
+     "romaji": "Koisuru ONE PIECE",
+     "english": null,
+     "native": "恋するワンピース"
+    },
+    "synonyms": [
+     "One Piece in Love"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx188668-rOB7rkgOz89w.jpg"
+    }
+   },
+   {
+    "id": 19123,
+    "format": "SPECIAL",
+    "seasonYear": 2013,
+    "startDate": {
+     "year": 2013
+    },
+    "title": {
+     "romaji": "ONE PIECE: Episode of Merry - Mou Hitori no Nakama no Monogatari",
+     "english": "One Piece: Episode of Merry - The Tale of One More Friend",
+     "native": "ONE PIECE エピソードオブメリー 〜もうひとりの仲間の物語〜"
+    },
+    "synonyms": [
+     "One Piece Special"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx19123-leET1CrSJknT.jpg"
+    }
+   },
+   {
+    "id": 105143,
+    "format": "MOVIE",
+    "seasonYear": 2019,
+    "startDate": {
+     "year": 2019
+    },
+    "title": {
+     "romaji": "ONE PIECE STAMPEDE",
+     "english": "One Piece: Stampede",
+     "native": "ONE PIECE STAMPEDE"
+    },
+    "synonyms": [
+     "ワンピース スタンピード",
+     "One Piece: Estampida",
+     "航海王：狂热行动",
+     "One Piece Film 14"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx105143-5uBDmhvMr6At.png"
+    }
+   }
+  ]
+ },
+ "Black Clover": {
+  "term": "Black Clover",
+  "media": [
+   {
+    "id": 97940,
+    "format": "TV",
+    "seasonYear": 2017,
+    "startDate": {
+     "year": 2017
+    },
+    "title": {
+     "romaji": "Black Clover",
+     "english": "Black Clover",
+     "native": "ブラッククローバー"
+    },
+    "synonyms": [
+     "תלתן שחור",
+     "แบล็กโคลเวอร์",
+     "Чёрный клевер"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx97940-fyh8o7gNbha0.png"
+    }
+   },
+   {
+    "id": 155017,
+    "format": "SPECIAL",
+    "seasonYear": 2018,
+    "startDate": {
+     "year": 2018
+    },
+    "title": {
+     "romaji": "Petit Clover Advance",
+     "english": null,
+     "native": "プチット・クローバー アドバンス"
+    },
+    "synonyms": [
+     "Black Clover"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b155017-9n0bV7dKsm3R.jpg"
+    }
+   },
+   {
+    "id": 131680,
+    "format": "MOVIE",
+    "seasonYear": 2023,
+    "startDate": {
+     "year": 2023
+    },
+    "title": {
+     "romaji": "Black Clover: Mahou Tei no Ken",
+     "english": "Black Clover: Sword of the Wizard King",
+     "native": "ブラッククローバー 魔法帝の剣"
+    },
+    "synonyms": [
+     "Black Clover Movie",
+     "Чорна конюшина: Меч короля магів",
+     "Black Clover: A Espada do Rei Mago",
+     "Black Clover: La espada del rey mago",
+     "Черный клевер: Меч короля магов"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx131680-gjs8mMQPmkOQ.png"
+    }
+   },
+   {
+    "id": 195604,
+    "format": "TV",
+    "seasonYear": 2026,
+    "startDate": {
+     "year": 2026
+    },
+    "title": {
+     "romaji": "Black Clover 2nd Season",
+     "english": "Black Clover Season 2",
+     "native": "ブラッククローバー 第2期"
+    },
+    "synonyms": [],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx195604-tSZcfKbVqSEG.jpg"
+    }
+   },
+   {
+    "id": 110318,
+    "format": "ONA",
+    "seasonYear": 2019,
+    "startDate": {
+     "year": 2019
+    },
+    "title": {
+     "romaji": "Mugyutto! Black Clover",
+     "english": "Squishy! Black Clover",
+     "native": "むぎゅっと！ブラッククローバー"
+    },
+    "synonyms": [],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx110318-woH5gOEK638l.jpg"
+    }
+   },
+   {
+    "id": 106223,
+    "format": "SPECIAL",
+    "seasonYear": 2018,
+    "startDate": {
+     "year": 2018
+    },
+    "title": {
+     "romaji": "Black Clover: All Mahou Kishi Kanshasai",
+     "english": "Black Clover: The All Magic Knights Thanksgiving Festa",
+     "native": "ブラッククローバー オール魔法騎士感謝祭"
+    },
+    "synonyms": [
+     "JSAF2018 Special Anime All Mahou Kishi Kanshasai",
+     "Black Clover: JSAF2018 La Thanksgiving des Chevaliers-Mages",
+     "Black Clover: Jump Festa 2018 Special",
+     "JSAF2018 オール魔法騎士感謝祭"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx106223-TfmLcrFbAPK7.jpg"
+    }
+   },
+   {
+    "id": 87528,
+    "format": "SPECIAL",
+    "seasonYear": 2016,
+    "startDate": {
+     "year": 2016
+    },
+    "title": {
+     "romaji": "Black Clover: Jump Festa 2016 Special",
+     "english": "Black Clover: Jump Festa 2016 Special",
+     "native": "ブラッククローバー"
+    },
+    "synonyms": [],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx87528-parADBBGJOVP.png"
+    }
+   }
+  ]
+ },
+ "Haikyu!! Second Season": {
+  "term": "Haikyu!!",
+  "media": [
+   {
+    "id": 20464,
+    "format": "TV",
+    "seasonYear": 2014,
+    "startDate": {
+     "year": 2014
+    },
+    "title": {
+     "romaji": "Haikyuu!!",
+     "english": "HAIKYU!!",
+     "native": "ハイキュー!!"
+    },
+    "synonyms": [
+     "High Kyuu!!",
+     "HAIKYÛ !!",
+     "排球少年！！",
+     "Haikyu!! L'asso del volley",
+     "ไฮคิว!! คู่ตบฟ้าประทาน"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20464-ooZUyBe4ptp9.png"
+    }
+   },
+   {
+    "id": 21698,
+    "format": "TV",
+    "seasonYear": 2016,
+    "startDate": {
+     "year": 2016
+    },
+    "title": {
+     "romaji": "Haikyuu!!: Karasuno Koukou VS Shiratorizawa Gakuen Koukou",
+     "english": "HAIKYU!! 3rd Season",
+     "native": "ハイキュー!! 烏野高校 VS 白鳥沢学園高校"
+    },
+    "synonyms": [
+     "Haikyu!! Karasuno High vs Shiratorizawa Academy",
+     "Haikyuu!! 3",
+     "ไฮคิว!! คู่ตบฟ้าประทาน ภาค 3"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21698-RL71mr1YU5Io.png"
+    }
+   },
+   {
+    "id": 106625,
+    "format": "TV",
+    "seasonYear": 2020,
+    "startDate": {
+     "year": 2020
+    },
+    "title": {
+     "romaji": "Haikyuu!! TO THE TOP",
+     "english": "HAIKYU!! TO THE TOP",
+     "native": "ハイキュー!! TO THE TOP"
+    },
+    "synonyms": [
+     "Haikyu!! Season 4",
+     "Haikyuu!! Season 4",
+     "ไฮคิว!! คู่ตบฟ้าประทาน ภาค 4 Part 1",
+     "排球少年!! 第四季"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx106625-UR22wB2NuNVi.png"
+    }
+   },
+   {
+    "id": 20992,
+    "format": "TV",
+    "seasonYear": 2015,
+    "startDate": {
+     "year": 2015
+    },
+    "title": {
+     "romaji": "Haikyuu!! 2nd Season",
+     "english": "HAIKYU!! 2nd Season",
+     "native": "ハイキュー!! セカンドシーズン"
+    },
+    "synonyms": [
+     "ไฮคิว!! คู่ตบฟ้าประทาน ภาค 2"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20992-aHgNbcalVEqk.png"
+    }
+   },
+   {
+    "id": 20884,
+    "format": "OVA",
+    "seasonYear": 2014,
+    "startDate": {
+     "year": 2014
+    },
+    "title": {
+     "romaji": "Haikyuu!!: Lev Kenzan!",
+     "english": "HAIKYU!!: Lev Appears!",
+     "native": "ハイキュー!! リエーフ見参！"
+    },
+    "synonyms": [
+     "Haikyuu!!: Jump Festa 2014 Special",
+     "Haikyuu!!: Lev Genzan!",
+     "Haikyuu!! OVA",
+     " Haikyu‼ OAD: Lev Appears! ",
+     "Haikyu!!: Lev ist hier!"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20884-5U9SNWxDJBeT.jpg"
+    }
+   },
+   {
+    "id": 153658,
+    "format": "MOVIE",
+    "seasonYear": 2024,
+    "startDate": {
+     "year": 2024
+    },
+    "title": {
+     "romaji": "Haikyuu!!: Gomi Suteba no Kessen",
+     "english": "HAIKYU!! The Dumpster Battle",
+     "native": "ハイキュー!! ゴミ捨て場の決戦"
+    },
+    "synonyms": [
+     "ハイキュー!! FINAL ",
+     "Haikyuu!! FINAL",
+     "Haikyuu!! Battle at the Garbage Dump",
+     "Haikyu!! Movie: Decisive Battle at the Garbage Dump",
+     "HAIKYU!! La Batalla del Basurero",
+     "HAIKYU!! La Guerre des Poubelles"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx153658-KVnjW77cQw3y.jpg"
+    }
+   },
+   {
+    "id": 111790,
+    "format": "OVA",
+    "seasonYear": 2020,
+    "startDate": {
+     "year": 2020
+    },
+    "title": {
+     "romaji": "Haikyuu!! Riku VS Kuu",
+     "english": "HAIKYU!! LAND VS. AIR",
+     "native": "ハイキュー!! 陸 VS 空"
+    },
+    "synonyms": [
+     "ボールの\"道\"",
+     "Booru no \"Michi\"",
+     "The \"Path\" of the Ball",
+     "Haikyuu!! OVA",
+     "ไฮคิว คู่ตบฟ้าประทาน Riku vs Kuu OVA"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx111790-MrEJLRJxjPja.jpg"
+    }
+   },
+   {
+    "id": 107263,
+    "format": "OVA",
+    "seasonYear": null,
+    "startDate": {
+     "year": 2014
+    },
+    "title": {
+     "romaji": "Haikyuu Quest",
+     "english": "Haikyuu!! Quest Picture Drama",
+     "native": "ハイキュークエスト"
+    },
+    "synonyms": [
+     "Haikyuu!! Quest Drama DVD",
+     "Haikyu Quest"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx107263-oF8OnpCOHFXd.jpg"
+    }
+   }
+  ]
+ },
+ "Kamisama Kiss 2": {
+  "term": "Kamisama Kiss",
+  "media": [
+   {
+    "id": 14713,
+    "format": "TV",
+    "seasonYear": 2012,
+    "startDate": {
+     "year": 2012
+    },
+    "title": {
+     "romaji": "Kamisama Hajimemashita",
+     "english": "Kamisama Kiss",
+     "native": "神様はじめました"
+    },
+    "synonyms": [
+     "Kami-sama Hajimemashita",
+     "Kami-sama Kiss",
+     "Soy Una Diosa ¿Y ahora qué?",
+     "Приємно познайомитись, Бог",
+     "Очень приятно, Бог",
+     "The Girl In The World Of Spirit",
+     "Jak zostałam bóstwem!?"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx14713-RyZ7bA7CdvGw.jpg"
+    }
+   },
+   {
+    "id": 20801,
+    "format": "TV",
+    "seasonYear": 2015,
+    "startDate": {
+     "year": 2015
+    },
+    "title": {
+     "romaji": "Kamisama Hajimemashita◎",
+     "english": "Kamisama Kiss◎",
+     "native": "神様はじめました◎"
+    },
+    "synonyms": [],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20801-2wtvmLpaM8hY.jpg"
+    }
+   },
+   {
+    "id": 21186,
+    "format": "OVA",
+    "seasonYear": 2015,
+    "startDate": {
+     "year": 2015
+    },
+    "title": {
+     "romaji": "Kamisama Hajimemashita: Kako-hen",
+     "english": "Kamisama Kiss◎ OVA",
+     "native": "神様はじめました ～過去編～"
+    },
+    "synonyms": [],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/21186-v6A5xZwvomDK.jpg"
+    }
+   }
+  ]
+ },
+ "Dororo (2019)": {
+  "term": "Dororo",
+  "media": [
+   {
+    "id": 101347,
+    "format": "TV",
+    "seasonYear": 2019,
+    "startDate": {
+     "year": 2019
+    },
+    "title": {
+     "romaji": "Dororo",
+     "english": "Dororo",
+     "native": "どろろ"
+    },
+    "synonyms": [
+     "Дороро"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx101347-TGaDwEYqLfm1.jpg"
+    }
+   },
+   {
+    "id": 5760,
+    "format": "TV",
+    "seasonYear": 1969,
+    "startDate": {
+     "year": 1969
+    },
+    "title": {
+     "romaji": "Dororo to Hyakkimaru",
+     "english": "Dororo",
+     "native": "どろろと百鬼丸"
+    },
+    "synonyms": [],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b5760-0nnYt4GrL1NO.png"
+    }
+   },
+   {
+    "id": 11471,
+    "format": "SPECIAL",
+    "seasonYear": 1968,
+    "startDate": {
+     "year": 1968
+    },
+    "title": {
+     "romaji": "Dororo (Pilot)",
+     "english": null,
+     "native": "どろろ（パイロット）"
+    },
+    "synonyms": [],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/11471-lJANGo0iznfq.png"
+    }
+   },
+   {
+    "id": 107010,
+    "format": "TV_SHORT",
+    "seasonYear": null,
+    "startDate": {
+     "year": 1991
+    },
+    "title": {
+     "romaji": "Dororonpa!",
+     "english": null,
+     "native": "どろろんぱっ！"
+    },
+    "synonyms": [],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/n107010-daO2s57ZuVmN.png"
+    }
+   },
+   {
+    "id": 1337,
+    "format": "TV",
+    "seasonYear": 1973,
+    "startDate": {
+     "year": 1973
+    },
+    "title": {
+     "romaji": "Dororon Enma-kun",
+     "english": null,
+     "native": "ドロロンえん魔くん"
+    },
+    "synonyms": [
+     "The Little Judge from Hell"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/1337.jpg"
+    }
+   },
+   {
+    "id": 9493,
+    "format": "TV",
+    "seasonYear": 2011,
+    "startDate": {
+     "year": 2011
+    },
+    "title": {
+     "romaji": "Dororon Enma-kun Meeramera",
+     "english": "Ghastly Prince Enma Burning Up",
+     "native": "Dororonえん魔くん メ〜ラめら"
+    },
+    "synonyms": [
+     "Dororon Enma-kun Me-ra Mera",
+     "Dororon Enma-kun Meramera"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx9493-wUovgehYcVDU.png"
+    }
+   }
+  ]
+ },
+ "86 EIGHTY-SIX": {
+  "term": "86 EIGHTY-SIX",
+  "media": [
+   {
+    "id": 116589,
+    "format": "TV",
+    "seasonYear": 2021,
+    "startDate": {
+     "year": 2021
+    },
+    "title": {
+     "romaji": "86: Eighty Six",
+     "english": "86 EIGHTY-SIX",
+     "native": "86－エイティシックス－"
+    },
+    "synonyms": [
+     "86--EIGHTY-SIX",
+     "86 -เอทตี้ซิกซ์-",
+     "86 ВОСЕМЬДЕСЯТ ШЕСТЬ",
+     "86 -不存在的战区-"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx116589-KawXHB6sApFt.jpg"
+    }
+   },
+   {
+    "id": 131586,
+    "format": "TV",
+    "seasonYear": 2021,
+    "startDate": {
+     "year": 2021
+    },
+    "title": {
+     "romaji": "86: Eighty Six Part 2",
+     "english": "86 EIGHTY-SIX Part 2",
+     "native": "86－エイティシックス－ 第2クール"
+    },
+    "synonyms": [
+     "86－エイティシックス－ 2クール",
+     "86 -เอทตี้ซิกซ์- พาร์ท 2"
+    ],
+    "coverImage": {
+     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx131586-JhC0wcBi09EZ.jpg"
+    }
+   }
+  ]
+ }
+}

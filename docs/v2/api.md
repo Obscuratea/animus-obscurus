@@ -125,15 +125,24 @@ def setting(key, default=None); def put_setting(key, value) -> None
 
 # anilist.py  (1.x semantics, see inventory §3)
 def gql(query: str, variables: dict, key: str | None = "Media", background=False, cost=1)
-def gql_batch(field: str, keys: list, size: int) -> dict      # {key: data or None}
+def gql_batch(field: Callable[[key], str], keys: list, size: int) -> dict   # field(k) -> "Media(id:..){..}"; {key: data or None}
 SEASON_FIELDS, CAND_FIELDS, INFO_FIELDS, MANGA_FIELDS, FIND_FIELDS: str
 
 # media.py
-def upsert_node(c, node: dict) -> None          # from SEASON_FIELDS / CAND / FIND / MANGA nodes; only overwrites fields present
+def upsert_node(c, node: dict, type: str | None = None) -> None   # from SEASON_FIELDS / CAND / FIND / MANGA nodes; only overwrites fields present;
+                                                # type 'ANIME'|'MANGA' for nodes that don't say (else chapters without episodes = MANGA)
 def upsert_info(c, node: dict) -> None          # from INFO_FIELDS node (1.x info_from rules, keep_mal)
 def get_media(c, ids: Iterable[int]) -> dict[int, sqlite3.Row]
 def media_json(row) -> dict                     # the "Media" JSON below
 def node_stale(row) -> bool; def info_stale(row) -> bool       # 1.x TTLs: airing 3h, else 24h; info 30d, unreleased 12h
+
+# http.py  (handlers live in animus/api/<name>.py; the package imports every module there)
+@route(method: str, pattern: str)               # pattern: /api/shows/<int:id>, /api/x/<name> (one segment), /web/<path:rest>
+def handler(req) -> dict | list | Response      # dict/list -> 200 JSON with Cache-Control: no-store
+req.method, req.path, req.query (first value of each key), req.params, req.headers, req.body (bytes); req.json() ({} if empty, bad JSON -> 400)
+Response(status=200, body=b"", ctype="application/json", headers={})
+raise ApiError(status, "plain sentence")        # -> {"error": ...}; ValueError -> 400 "bad request"; other errors -> 503 on GET, 400 otherwise
+image_response(req, data, ctype, extra=None)    # ETag + 304 (1.x send_image); error(status, message) -> Response
 
 # chain.py
 ChainPart = dict  # {"media_id", "season", "part", "title"}

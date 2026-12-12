@@ -217,3 +217,20 @@ export function inTab(show, media, tab) {
   if (tab === "airing") return tabOf(show, media) !== "upcoming" && show.entries.some(e => mediaOf(media, e.media_id)?.next);
   return tabOf(show, media) === tab;
 }
+
+// ---- Check matches (1.x matchDoubt): why one entry you put on the list may be matched wrong; "" when it looks fine.
+// Used by the list's "N shows may be matched to the wrong entry" line, Check matches and the gear's hint.
+const MINOR_FMT = new Set(["SPECIAL", "OVA", "MUSIC", "TV_SHORT"]);
+const MINOR_RE = /\b(ova|oad|specials?|recap|shorts?|chibi|pilot|mini|music|pv|omake)\b/i;
+const A_MINOR = { SPECIAL: "a special", OVA: "an OVA", MUSIC: "a music video", TV_SHORT: "a short" };
+export function needsCheck(e, media, name) {
+  if (!e.on_list || e.match?.manual || e.match?.ok) return "";
+  if (e.media_id == null) return "Not found";
+  const m = mediaOf(media, e.media_id), fmt = m?.format, conf = e.match?.conf;
+  name = name || e.query || "";
+  if (!name) return "";   // entries the chain added (no name of yours to compare)
+  if (MINOR_FMT.has(fmt) && !MINOR_RE.test(name) && !(conf >= 0.95)) return `Matched to ${A_MINOR[fmt]}`;
+  if (fmt && !MINOR_FMT.has(fmt) && MINOR_RE.test(name)) return `No separate entry found, matched to the ${fmt === "MOVIE" ? "movie" : "main series"}`;
+  if (typeof conf === "number" && conf < 0.72) return "Title is only a loose fit";
+  return "";
+}

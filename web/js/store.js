@@ -8,7 +8,7 @@
 //   store.status                      GET /api/status (version, migration, data_dir)
 //   store.events                      the latest events seen in Change responses (newest last, at most 50)
 //   store.loadError                   {anime, manga}: why the last load failed (app.js shows it with Try again)
-import { useReducer, useEffect, useRef, Component } from "/web/vendor/preact-htm.js";
+import { h, useReducer, useEffect, useRef, Component } from "/web/vendor/preact-htm.js";
 import * as api from "./api.js";
 import { status as showStatus, view, mediaOf } from "./model.js";
 import { toast } from "./ui/toast.js";
@@ -64,7 +64,7 @@ export function pure(Fn) {
       const a = this.props, ka = Object.keys(a), kb = Object.keys(next);
       return ka.length !== kb.length || kb.some(k => a[k] !== next[k]);
     }
-    render(p) { return Fn(p); }
+    render(p) { return h(Fn, p); }   // Fn as its own component: its hooks (store subscriptions, state) redraw it past this check
   };
 }
 

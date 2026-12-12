@@ -151,8 +151,10 @@ export function applyTheme(t, save) {
   if (save) saveSettings({ theme: curTheme });
 }
 
-// Server settings win over this browser's copy (another browser may have changed them).
+// Server settings win over this browser's copy (another browser may have changed them). null = they couldn't be
+// read: keep this browser's copy.
 export function syncTheme(settings) {
+  if (!settings) return;
   applyTheme(settings?.theme || null);
   applyLook(settings?.look || "", settings?.lookPick);
 }

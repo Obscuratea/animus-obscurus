@@ -173,7 +173,7 @@ export default function GearView({ panel, nav, onClose, update, onUpdate }) {
   const me = s.me || "";
   const site = hostOf(s.search), msite = hostOf(s.msearch);
   const checked = upd?.checked ? new Date(upd.checked * 1000).toLocaleDateString() : "";
-  const doubts = anime.loaded ? doubtCount([...anime.shows.values()]) : 0;
+  const doubts = anime.loaded ? doubtCount([...anime.shows.values()], store.media) : 0;
 
   const actions = {
     look: pickLook, theme: pickTheme, me: () => setMe(me), share: shareCode, code: () => addCode(nav),

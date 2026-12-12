@@ -196,7 +196,7 @@ function Bar({ show }) {
   return html`<div class="segbar" aria-hidden="true">${segs.map(e => {
     const m = mediaOf(media, e.media_id), r = released(e, media), total = m?.episodes ?? r;
     const pct = total ? Math.min(100, e.watched / total * 100) : 0;
-    return html`<span class=${"seg" + (r == null ? " soon" : "")} style=${{ flexGrow: total || Math.max(e.watched, 6) }}
+    return html`<span class=${"pseg" + (r == null ? " soon" : "")} style=${{ flexGrow: total || Math.max(e.watched, 6) }}
       title=${`S${e.season}${e.part > 1 ? " part " + e.part : ""}: ${e.watched} / ${total ?? "?"}`}><i style=${{ width: pct + "%" }} /></span>`;
   })}</div>`;
 }

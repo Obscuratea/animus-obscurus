@@ -154,6 +154,33 @@ class Endpoints(Base):
         self.assertEqual(paths.legacy_dir(app, self.data), None)   # renamed: it won't be picked up again
 
 
+class RestoreWhileResolving(Base):
+    """A resolver pass that started before a restore can't write into the restored list (final review M5)."""
+
+    def test_writes_of_an_older_pass_are_refused(self):
+        from unittest import mock
+        from animus import resolver
+        self.migrate_dev()
+        blob = backup.make_backup()
+        n = db.conn().execute("SELECT COUNT(*) FROM shows").fetchone()[0]
+        with db.pinned():   # the resolver's thread, mid-pass
+            with mock.patch.object(migrate, "wake_resolver"):
+                backup.restore(blob)
+            with self.assertRaises(db.Stale):
+                with db.tx() as c:
+                    c.execute("DELETE FROM shows")
+        self.assertEqual(db.conn().execute("SELECT COUNT(*) FROM shows").fetchone()[0], n)
+        with db.tx() as c:   # other writers go on as before
+            c.execute("UPDATE shows SET notes = 'x' WHERE id = (SELECT MIN(id) FROM shows)")
+        # the pass stops quietly and runs again on the restored list
+        resolver.wake_event.clear()
+        with mock.patch.object(resolver, "resolve_all", side_effect=db.Stale()), redirect_stdout(self.out):
+            resolver.run_once()
+        self.assertEqual(resolver.resolve_state["error"], "")
+        self.assertTrue(resolver.wake_event.is_set())
+        resolver.wake_event.clear()
+
+
 class BringInFailure(Base):
     """A failed "Bring in an older Animus folder" answers with its error only; it doesn't lock the page (final review C2)."""
 

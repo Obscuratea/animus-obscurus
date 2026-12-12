@@ -84,6 +84,26 @@ CREATE TABLE IF NOT EXISTS cache(key TEXT PRIMARY KEY, at INTEGER NOT NULL, valu
 _path = [None]
 _local = threading.local()
 write_lock = threading.RLock()   # one writer at a time across threads; BEGIN IMMEDIATE covers other processes
+_generation = [0]   # goes up when a restore replaces the whole database
+
+
+class Stale(Exception):
+    """A background pass that began before a restore tried to write into the restored database."""
+
+
+def replaced():
+    """A restore swapped the database (call while holding write_lock): passes pinned before it may no longer write."""
+    _generation[0] += 1
+
+
+@contextmanager
+def pinned():
+    """Writes on this thread (the resolver's pass) are refused with Stale once a restore happened meanwhile."""
+    _local.pin = _generation[0]
+    try:
+        yield
+    finally:
+        _local.pin = None
 
 
 def path():
@@ -154,6 +174,9 @@ def tx():
             finally:
                 _local.depth -= 1
             return
+        pin = getattr(_local, "pin", None)
+        if pin is not None and pin != _generation[0]:
+            raise Stale("the list was restored from a backup meanwhile")
         c.execute("BEGIN IMMEDIATE")
         _local.depth = 1
         try:

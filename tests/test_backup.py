@@ -132,6 +132,25 @@ class Endpoints(Base):
             self.assertEqual((rep["ok"], rep["shows"]), (True, 17))
             miss = call("POST", "/api/migrate", json.dumps({"folder": self.tmp.name + "/nowhere"}).encode())
         self.assertEqual(miss.status, 400)
+        self.assertEqual(paths.legacy_dir(app, self.data), None)
+
+    def test_migrate_endpoint_twice(self):
+        app = os.path.join(self.tmp.name, "older")
+        shutil.copytree(DEV, os.path.join(app, "data"))
+        other = os.path.join(self.tmp.name, "another copy")
+        shutil.copytree(DEV, other)
+        c = db.conn()
+        with redirect_stdout(self.out), redirect_stderr(self.out):
+            first = call("POST", "/api/migrate", json.dumps({"folder": app}).encode())
+            self.assertEqual(first.status, 200, first.body)
+            counts = [c.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in ("shows", "entries", "events")]
+            again = call("POST", "/api/migrate", json.dumps({"folder": app + "/data/"}).encode())
+            self.assertEqual((again.status, json.loads(again.body)), (409, {"error": "that folder was already brought in"}))
+            # the same list in another folder: nothing is added twice
+            dup = call("POST", "/api/migrate", json.dumps({"folder": other}).encode())
+        rep = json.loads(dup.body)
+        self.assertEqual((dup.status, rep["ok"], rep["shows"], rep["skipped"], rep["events"]), (200, True, 0, 17, 0))
+        self.assertEqual([c.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in ("shows", "entries", "events")], counts)
         self.assertEqual(paths.legacy_dir(app, self.data), None)   # renamed: it won't be picked up again
 
 

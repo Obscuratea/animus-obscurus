@@ -232,6 +232,45 @@ class Fields(Base):
         self.assertEqual(db.setting("look"), "neon")
 
 
+class NothingLost(Base):
+    """Review round 1: links, progress and ratings that used to be dropped without a word."""
+
+    def setUp(self):
+        super().setUp()
+        v = V1(os.path.join(self.tmp.name, "v1"))
+        chain_show(v, 1000, "A", "S1 E2", "started", links="2=http://a2; 1=http://a1; 1=http://a1-again")
+        chain_show(v, 1000, "A S2", "", "not started", match=1201, links="2=http://b2; 1=http://b1")
+        chain_show(v, 2000, "Far", "S5", "started", seasons=((12,), (12,)))
+        chain_show(v, 3000, "Q", "S2 E1", "started", rating="9")
+        chain_show(v, 3000, "Q one", "", "not started", rating="6")
+        chain_show(v, 3000, "Q again", "", "not started", rating="4")
+        self.rep = self.run_migrate(v.write())
+        self.assertTrue(self.rep["ok"], self.rep)
+
+    def test_second_link_kept(self):
+        s, ents = self.show("A")
+        m = self.by_media(ents)
+        self.assertEqual((m[1101]["link"], m[1201]["link"]), ("http://a1", "http://a2"))
+        for url in ("http://b2", "http://b1", "http://a1-again"):
+            self.assertIn(url, s["notes"])
+        self.assertIn("Watch link for season 2: http://b2", s["notes"])
+        self.assertTrue(any("second watch link" in n for n in self.rep["notes"]))
+
+    def test_season_past_the_end_without_episode(self):
+        s, ents = self.show("Far")
+        self.assertEqual([e["watched"] for e in ents], [12, 12])
+        self.assertIn("1.x progress: S5", s["notes"])
+        self.assertTrue(any(n.startswith("Far: progress S5") for n in self.rep["notes"]))
+
+    def test_second_rating_kept(self):
+        s, ents = self.show("Q")
+        self.assertEqual(s["rating"], 9)
+        e = self.by_media(ents)[3101]
+        self.assertEqual(e["rating"], 6)
+        self.assertIn("Rating from Q again: 4", e["notes"])
+        self.assertTrue(any("Q again: its rating 4" in n for n in self.rep["notes"]))
+
+
 class AllOrNothing(Base):
     def test_all_or_nothing(self):
         src = copy_dev(os.path.join(self.tmp.name, "v1"))

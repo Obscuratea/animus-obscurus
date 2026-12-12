@@ -313,7 +313,9 @@ def _rank(it, row_season):
     fin = it["status"] == "finished"
     if p:
         return (p[0], p[1], fin)
-    return (row_season or 0, 10 ** 9 if fin else 0, fin)
+    if fin:
+        return (row_season or 0, 10 ** 9, fin)   # finished, no progress text: all of its season
+    return (0, 0, False)                          # nothing watched yet: no progress to rank by
 
 
 class Plan:
@@ -451,11 +453,11 @@ def plan_anime_group(v1, plan, rows, now):
                 else:
                     for sn in range(1, n):
                         uncounted.update(id(x) for x in season_parts.get(sn, []))
+                parts = season_parts.get(n, [])
+                if not parts:   # further than the saved seasons go: keep what the row said in the notes
+                    notes_extra.append(f"1.x progress: {it['progress']}")
+                    plan.notes.append(f"{it['name']}: progress {it['progress']} is past the saved seasons; kept in the notes")
                 if m > 0:
-                    parts = season_parts.get(n, [])
-                    if not parts:   # further than the saved seasons go: keep what the row said in the notes
-                        notes_extra.append(f"1.x progress: {it['progress']}")
-                        plan.notes.append(f"{it['name']}: progress {it['progress']} is past the saved seasons; kept in the notes")
                     rem = m
                     for k, x in enumerate(parts):
                         r = released(x)
@@ -502,9 +504,13 @@ def plan_anime_group(v1, plan, rows, now):
         e = row_entry[id(it)][0]
         if it["rating"] and e["rating"] is None:
             e["rating"] = _rating(it["rating"])
+        elif it["rating"] and _rating(it["rating"]) != e["rating"]:   # two rows on one entry, two ratings: keep both
+            e["notes"] = (e["notes"] + f"\nRating from {it['name']}: {it['rating']}").strip()
+            plan.notes.append(f"{it['name']}: its rating {it['rating']} shares an entry with another rating; kept in the notes")
         if it["notes"]:
             e["notes"] = (e["notes"] + "\n" + it["notes"]).strip()
     # Links: "1=url; 2=url" go to the first part of each season; the main row's win.
+    no_season = 0
     for it in [main] + [x for x in rows if x is not main]:
         e, movie = row_entry[id(it)]
         for k, url in parse_links(it["links"]):
@@ -515,14 +521,20 @@ def plan_anime_group(v1, plan, rows, now):
                 target = (season_parts.get(k) or [None])[0]
                 if target is None:
                     notes_extra.append(f"Watch link for season {k}: {url}")
+                    no_season += 1
                     continue
             elif e["kind"] == "season" and e["media_id"] is None and k is not None and k != (e["season"] or 1):
                 notes_extra.append(f"Watch link for season {k}: {url}")
+                no_season += 1
                 continue
             else:
                 target = e
             if not target["link"]:
                 target["link"] = url
+            elif target["link"] != url:   # another row (or the same row twice) had a different link here: keep it
+                where = f" for season {k}" if k is not None else ""
+                notes_extra.append(f"Watch link{where}: {url}")
+                plan.notes.append(f"{it['name']}: a second watch link{where} was kept in the notes")
     # Linked AniList entries not on the list: optional, once their media are known (format from info.json).
     on_list_ids = plan.listed_ids
     for i in rel_src:
@@ -547,9 +559,8 @@ def plan_anime_group(v1, plan, rows, now):
     notes = main["notes"]
     if notes_extra:
         notes = (notes + "\n" + "\n".join(notes_extra)).strip()
-        links = sum(1 for n in notes_extra if n.startswith("Watch link"))
-        if links:
-            plan.notes.append(f"{main['name']}: {links} watch link(s) had no season to go on; kept in the notes")
+        if no_season:
+            plan.notes.append(f"{main['name']}: {no_season} watch link(s) had no season to go on; kept in the notes")
     override = {"on hold": "hold", "dropped": "dropped"}.get(main["status"])
     if override is None and finished_unknown:
         override = "finished"
@@ -714,8 +725,19 @@ def write_plan(c, plan, merge):
         cols = {k: v for k, v in cols.items() if k in cols_ok}
         c.execute(f"INSERT INTO media(id, {', '.join(cols)}) VALUES(?, {', '.join('?' * len(cols))})", (mid, *cols.values()))
     show_ids = []
-    entry_count = 0
+    stats = {"entries": 0, "anime": 0, "manga": 0, "skipped": 0, "events": 0}
+    have = {"anime": set(), "manga": set()}
+    if merge:   # bringing in another folder: a show already on the list (by title or alias) isn't added twice
+        for r in c.execute("SELECT type, title, aliases FROM shows"):
+            names = have.setdefault(r["type"], set())
+            names.add(r["title"].strip().lower())
+            names.update(str(a).strip().lower() for a in db.jget(r["aliases"], []))
     for s in plan.shows:
+        if merge and {n.strip().lower() for n in [s["title"]] + s["aliases"]} & have.get(s["type"], set()):
+            show_ids.append(None)
+            stats["skipped"] += 1
+            continue
+        stats[s["type"]] += 1
         cur = c.execute("INSERT INTO shows(type, title, aliases, root_media, pinned, rec, rating, notes, with_who, override, "
                         "cover_url, added_at, updated_at, chain_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                         (s["type"], s["title"], db.jdump(s["aliases"]), s["root_media"], s["pinned"], s["rec"], s["rating"],
@@ -730,9 +752,13 @@ def write_plan(c, plan, merge):
                       (sid, e["media_id"], e["query"] or "", e["kind"], e["season"], e["part"], e["position"], e["counted"],
                        e["on_list"], e["watched"], e["link"] or "", e["rating"], e["notes"] or "", e["match_conf"],
                        e["match_manual"], e["match_ok"], e["match_search"], e["match_v"], e["match_at"]))
-            entry_count += 1
+            stats["entries"] += 1
     for ev in plan.events:
         sid = show_ids[ev["show"]] if ev["show"] is not None else None
+        if merge and (ev["show"] is not None and sid is None or c.execute(
+                "SELECT 1 FROM events WHERE source = 'v1' AND t = ? AND label = ?", (ev["t"], ev["label"])).fetchone()):
+            continue   # its show was skipped, or this history line is already in
+        stats["events"] += 1
         _insert_event(c, t=ev["t"], show_id=sid, show_type="anime", show_title=ev["show_title"], media_id=ev["media_id"],
                       kind=ev["kind"], label=ev["label"], delta=ev["delta"], source="v1")
     verb = "INSERT OR IGNORE" if merge else "INSERT OR REPLACE"
@@ -741,7 +767,7 @@ def write_plan(c, plan, merge):
     for who, f in plan.friends.items():
         c.execute(f"{verb} INTO friends(name, at, code, items) VALUES(?, ?, ?, ?)",
                   (who, f["at"], f["code"], db.jdump(f["items"])))
-    return entry_count
+    return stats
 
 
 @contextmanager
@@ -800,14 +826,36 @@ def _rename_sheets(v1):
     return notes
 
 
-def report_for(v1_dir, plan=None, entries=0, ok=True, error=None, notes=None):
+def report_for(v1_dir, plan=None, stats=None, ok=True, error=None, notes=None):
+    """MigrationReport. `stats` (from write_plan) gives what went in; without it, what the plan holds."""
     shows = [s for s in plan.shows if s["type"] == "anime"] if plan else []
-    return {"from": v1_dir, "at": int(time.time()), "shows": len(shows),
-            "entries": entries, "rows": plan.anime_rows if plan else 0,
-            "manga": sum(1 for s in plan.shows if s["type"] == "manga") if plan else 0,
-            "events": len(plan.events) if plan else 0, "friends": len(plan.friends) if plan else 0,
-            "unmatched": sum(1 for s in plan.shows for e in s["entries"] if e["media_id"] is None) if plan else 0,
-            "ok": ok, "error": error, "notes": list(notes or [])}
+    out = {"from": v1_dir, "at": int(time.time()), "shows": len(shows),
+           "entries": sum(len(s["entries"]) for s in plan.shows) if plan else 0, "rows": plan.anime_rows if plan else 0,
+           "manga": sum(1 for s in plan.shows if s["type"] == "manga") if plan else 0,
+           "events": len(plan.events) if plan else 0, "friends": len(plan.friends) if plan else 0,
+           "unmatched": sum(1 for s in plan.shows for e in s["entries"] if e["media_id"] is None) if plan else 0,
+           "ok": ok, "error": error, "notes": list(notes or [])}
+    if stats:
+        out.update(shows=stats["anime"], manga=stats["manga"], entries=stats["entries"], events=stats["events"])
+        if stats["skipped"]:
+            out["skipped"] = stats["skipped"]
+            out["notes"].append(f"{stats['skipped']} show(s) were already on your list and were left as they are")
+    return out
+
+
+def same_folder(a, b):
+    return bool(a) and bool(b) and os.path.normcase(os.path.realpath(a)) == os.path.normcase(os.path.realpath(b))
+
+
+def already_migrated(v1_dir, c=None):
+    """Whether this 1.x folder was brought in before (meta migrated_from / migrated_folders)."""
+    c = c or db.conn()
+    seen = []
+    for key in ("migrated_from", "migrated_folders"):
+        row = c.execute("SELECT value FROM meta WHERE key = ?", (key,)).fetchone()
+        v = db.jget(row[0]) if row else None
+        seen += v if isinstance(v, list) else [v]
+    return any(same_folder(v1_dir, x) for x in seen if isinstance(x, str))
 
 
 AUTO = object()
@@ -823,13 +871,18 @@ def migrate(v1_dir, conn=None, dry_run=False, data_dir=AUTO, rename=True):
     try:
         v1 = read_v1(v1_dir)
         plan = build_plan(v1)
-        merge = c.execute("SELECT 1 FROM shows LIMIT 1").fetchone() is not None
         with _write(c, dry_run):
-            entries = write_plan(c, plan, merge)
-            report = report_for(v1_dir, plan, entries, notes=plan.notes)
+            before = c.execute("SELECT COUNT(*) FROM shows").fetchone()[0]
+            merge = before > 0
+            stats = write_plan(c, plan, merge)
+            report = report_for(v1_dir, plan, stats, notes=plan.notes)
             n_shows = c.execute("SELECT COUNT(*) FROM shows").fetchone()[0]
-            if not merge and n_shows != len(plan.shows):
+            if n_shows - before != stats["anime"] + stats["manga"]:
                 raise MigrationError("the shows didn't all go in")
+            row = c.execute("SELECT value FROM meta WHERE key = 'migrated_folders'").fetchone()
+            folders = [f for f in (db.jget(row[0], []) if row else []) if isinstance(f, str)]
+            c.execute("INSERT OR REPLACE INTO meta(key, value) VALUES('migrated_folders', ?)",
+                      (db.jdump(folders + [os.path.realpath(v1_dir)]),))
             c.execute("INSERT OR REPLACE INTO meta(key, value) VALUES('migrated_from', ?)", (db.jdump(v1_dir),))
             c.execute("INSERT OR REPLACE INTO meta(key, value) VALUES('migration_report', ?)", (db.jdump(report),))
     except Exception as e:

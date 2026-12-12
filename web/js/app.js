@@ -22,7 +22,10 @@
 //                     the settings panel (gear button) or the import/export panel (arrows button); `update` is
 //                     GET /api/update (or null), loaded once at start; call onClose to close
 //   CardView, OpenedView are used by ListView only.
-// The library for a type is loaded (store.load) before its ListView / StatsView mounts; views read it with useStore / useShow.
+// The library for a type is loaded (store.load) before its ListView / StatsView mounts; views read it with useStore.
+// Cards: wrap with store.pure() and read with useShowView(id) -> {show, v}, where v = model.view(show, media). It redraws
+// when the show or any of its entries' media change (airing counts, released episodes), not on other shows' edits.
+// Plain useShow(id) only follows the show object, so a card using it would miss media-only updates.
 import { html, render, useState, useEffect, useRef } from "/web/vendor/preact-htm.js";
 import * as api from "./api.js";
 import { store, set, useStore, load, loadSettings } from "./store.js";

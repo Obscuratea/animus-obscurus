@@ -18,6 +18,7 @@ function arm(ms) { clearTimeout(timer); timer = setTimeout(hide, ms); }
 function hide() { clearTimeout(timer); current = null; draw(); }
 
 export function toast(text, { undo = null, error = false } = {}) {
+  if (typeof document === "undefined") return;   // node tests
   current = { text: String(text), undo, error };
   draw();
   arm(error || undo ? 4500 : 1800);

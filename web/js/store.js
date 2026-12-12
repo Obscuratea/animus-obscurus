@@ -1,5 +1,5 @@
 // The page's one store. Shows and media are replaced, never changed in place, so `===` tells what changed:
-// a card that reads its show with useShow(id) redraws only when that show object is replaced.
+// a card that reads its show with useShowView(id) redraws only when that show or one of its media objects is replaced.
 //
 //   store.settings                    GET /api/settings (kept in step by saveSettings)
 //   store.library.anime / .manga      {shows: Map(id -> Show), order: [id] (server order), loaded: bool}
@@ -10,7 +10,7 @@
 //   store.loadError                   {anime, manga}: why the last load failed (app.js shows it with Try again)
 import { useReducer, useEffect, useRef, Component } from "/web/vendor/preact-htm.js";
 import * as api from "./api.js";
-import { status as showStatus } from "./model.js";
+import { status as showStatus, view, mediaOf } from "./model.js";
 import { toast } from "./ui/toast.js";
 
 const lib = () => ({ shows: new Map(), order: [], loaded: false });
@@ -23,15 +23,17 @@ function emit() { for (const fn of [...subs]) fn(store); }
 // Replace top-level store fields (e.g. set({resolve})) and tell subscribers.
 export function set(patch) { Object.assign(store, patch); emit(); }
 
-// Hook: the selector's value; the component redraws only when that value changes (===).
-export function useStore(selector) {
+// Hook: the selector's value; the component redraws only when that value changes (=== unless `eq` is given).
+export function useStore(selector, eq = Object.is) {
   const [, force] = useReducer(n => n + 1, 0);
   const sel = useRef(selector);
   sel.current = selector;
   const value = selector(store);
   const last = useRef(value);
   last.current = value;
-  useEffect(() => subscribe(() => { if (sel.current(store) !== last.current) force(); }), []);
+  const same = useRef(eq);
+  same.current = eq;
+  useEffect(() => subscribe(() => { if (!same.current(sel.current(store), last.current)) force(); }), []);
   return value;
 }
 
@@ -41,8 +43,21 @@ export function findShow(id) {
 // Hook for one card: redraws only when this show changes.
 export const useShow = id => useStore(() => findShow(id));
 
+// What a card shows depends on its show and on its entries' media (released, next, …), which change on their own
+// (resolver reloads, Changes for other shows). showDeps(id) = [show, media of each entry]; sameItems compares item by item.
+export function showDeps(id) {
+  const show = findShow(id);
+  return show ? [show, ...show.entries.map(e => mediaOf(store.media, e.media_id))] : [null];
+}
+export const sameItems = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+// Hook for a card: {show, v} where v = model.view(show, store.media); redraws when the show or any of its media change.
+export function useShowView(id) {
+  const [show] = useStore(() => showDeps(id), sameItems);
+  return { show, v: show ? view(show, store.media) : null };
+}
+
 // Wrap a component so its parent redrawing doesn't redraw it unless its props change (shallow ===).
-// Use it for cards: <${PureCard} key=${id} id=${id} ... /> with the card reading its show via useShow(id).
+// Use it for cards: <${PureCard} key=${id} id=${id} ... /> with the card reading its show via useShowView(id).
 export function pure(Fn) {
   return class Pure extends Component {
     shouldComponentUpdate(next) {
@@ -68,7 +83,7 @@ export async function load(type) {
   const shows = new Map(), order = [], before = store.library[type].shows;
   for (const s of d.shows || []) {
     const old = before.get(s.id);
-    shows.set(s.id, old && (pending.has(s.id) || same(old, s)) ? old : s);   // a progress save on its way keeps the local copy
+    shows.set(s.id, old && (busy(s.id) || same(old, s)) ? old : s);   // a progress save on its way keeps the local copy
     order.push(s.id);
   }
   mergeMedia(d.media, true);
@@ -125,29 +140,41 @@ export async function act(promise, { quiet = false, skip } = {}) {
   }
 }
 
-// Progress edits show at once; the server's Change then replaces the show. A failed save puts the old show back.
-const pending = new Map();   // show id -> progress saves still on their way
+// Progress edits show at once; the server's Change then replaces the show.
+// Several saves for one show can be on their way, and their replies can come back in any order. Each save gets a
+// number; a reply's show is used only when no newer save is still on its way and nothing newer was shown already.
+// When the newest save fails, the page goes back to the newest show the server sent (or the show before these saves).
+const saves = new Map();   // show id -> {seq, inflight: Set(seq), shown: seq on screen, best: {seq, show} | null, base: show}
+const busy = id => (saves.get(id)?.inflight.size || 0) > 0;
 export async function progress(showId, sets) {
   const old = findShow(showId);
   if (!old || !sets?.length) return null;
-  const want = new Map(sets.map(s => [s.entry_id, s.watched]));
+  let st = saves.get(showId);
+  if (!st) saves.set(showId, st = { seq: 0, inflight: new Set(), shown: 0, best: null, base: old });
+  if (!st.inflight.size) { st.base = old; st.best = null; }
+  const seq = ++st.seq;
+  st.inflight.add(seq);
+  const want = new Map(sets.map(x => [x.entry_id, x.watched]));
   const local = { ...old, entries: old.entries.map(e => want.has(e.id) ? { ...e, watched: want.get(e.id) } : e) };
   local.status = showStatus(local, store.media);
   putLocal(local);
-  pending.set(showId, (pending.get(showId) || 0) + 1);
-  const call = api.progress(showId, sets);
   let change = null;
-  try {
-    change = await call;
-  } catch (e) {
-    toast(e.message, { error: true });
+  try { change = await api.progress(showId, sets); }
+  catch (e) { toast(e.message, { error: true }); }
+  st.inflight.delete(seq);
+  const newerOnWay = [...st.inflight].some(x => x > seq);
+  if (change) {
+    const mine = (change.shows || []).find(x => x.id === showId);
+    if (mine && (!st.best || seq > st.best.seq)) st.best = { seq, show: mine };
+    const use = !newerOnWay && seq > st.shown;
+    if (use) st.shown = seq;
+    applyChange(change, use ? null : new Set([showId]));
+    const ev = change.event;
+    if (ev) toast(ev.label, ev.undoable ? { undo: () => undo() } : {});
+  } else if (!newerOnWay && seq > st.shown) {
+    if (st.best) { st.shown = st.best.seq; putLocal(st.best.show); }
+    else putLocal(st.base);
   }
-  const left = pending.get(showId) - 1;
-  left ? pending.set(showId, left) : pending.delete(showId);
-  if (!change) { if (findShow(showId) === local) putLocal(old); return null; }
-  applyChange(change, left ? new Set([showId]) : null);
-  const ev = change.event;
-  if (ev) toast(ev.label, ev.undoable ? { undo: () => undo() } : {});
   return change;
 }
 function putLocal(show) { store.library = putShows([show]).next; emit(); }

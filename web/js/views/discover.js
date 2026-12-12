@@ -2,7 +2,7 @@
 import { html, useState, useEffect, useRef, useMemo, useCallback } from "/web/vendor/preact-htm.js";
 import * as api from "../api.js";
 import { store, useStore, act } from "../store.js";
-import { view, mediaOf, released, tabOf } from "../model.js";
+import { view, mediaOf, released, tabOf, listIds } from "../model.js";
 import { watchUrl, toTemplate } from "../links.js";
 import { Tabs } from "../ui/tabs.js";
 import { Dropdown } from "../ui/dropdown.js";
@@ -38,19 +38,24 @@ export const useLang = () => useStore(s => s.settings.titleLang) || "en";
 // "On your list": the ids the server knows (every entry plus relations of season media) or a title that matches (1.x onMyList).
 // add(sh) creates the show through the store, so the list page already has it when you go back.
 export function useOnList(type) {
-  const [ids, setIds] = useState(() => new Set());
+  const [extra, setExtra] = useState(() => new Set());   // anime only: relation ids from /api/ids (manga has none, and the two id spaces are separate)
   const shows = useStore(s => s.library[type].shows);
   const [adding, setAdding] = useState(() => new Set());
-  useEffect(() => { let on = true; api.ids().then(l => on && setIds(old => new Set([...old, ...l]))).catch(() => {}); return () => { on = false; }; }, []);
+  useEffect(() => {
+    if (type !== "anime") return;
+    let on = true;
+    api.ids().then(l => on && setExtra(new Set(l))).catch(() => {});
+    return () => { on = false; };
+  }, [type]);
+  const ids = useMemo(() => listIds(shows.values()), [shows]);
   const titles = useMemo(() => new Set([...shows.values()].map(s => s.title.toLowerCase())), [shows]);
-  const have = sh => ids.has(sh.id) || titles.has((sh.title || "").toLowerCase());
+  const have = useCallback(sh => ids.has(sh.id) || extra.has(sh.id) || titles.has((sh.title || "").toLowerCase()), [ids, extra, titles]);
   const add = async sh => {
     setAdding(a => new Set(a).add(sh.id));
-    const ch = await act(api.createShow({ type, media_id: sh.id, title: sh.title }));
+    await act(api.createShow({ type, media_id: sh.id, title: sh.title }));   // the store now holds the show, so `ids` picks it up
     setAdding(a => { const n = new Set(a); n.delete(sh.id); return n; });
-    if (ch) setIds(old => new Set(old).add(sh.id));
   };
-  return { have, add, adding };
+  return useMemo(() => ({ have, add, adding }), [have, adding]);
 }
 
 const Cover = ({ src, letter }) => html`<div class="poster">${letter}${src && html`<img src=${src} alt="" loading="lazy" onError=${e => e.currentTarget.remove()} />`}</div>`;

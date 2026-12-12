@@ -217,3 +217,10 @@ export function inTab(show, media, tab) {
   if (tab === "airing") return tabOf(show, media) !== "upcoming" && show.entries.some(e => mediaOf(media, e.media_id)?.next);
   return tabOf(show, media) === tab;
 }
+
+// Every AniList id on one type's list (entries of each show), for "On your list". `shows` is any iterable of shows.
+export function listIds(shows) {
+  const ids = new Set();
+  for (const s of shows) for (const e of s.entries) if (e.media_id != null) ids.add(e.media_id);
+  return ids;
+}

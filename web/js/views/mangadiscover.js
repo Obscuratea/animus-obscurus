@@ -58,9 +58,9 @@ export default function MangaDiscoverView() {
         <${Dropdown} options=${[["", "All genres"], ...GENRES.map(g => [g, g])]} value=${genre} label="Genre" class=${genre ? "on" : ""} onPick=${reset(setGenre)} />
       </div>`}
     ${state.error ? html`<div class="empty">${state.error}</div><${MoreButton} icon="refresh" onClick=${() => setRetry(retry + 1)}>Try again<//>`
-      : !shows.length ? html`<div class="empty">${state.loading ? "Loading…" : "No manga match."}</div>`
-      : html`<div class=${"dgrid" + (state.loading ? " busy" : "")}>${shows.map(sh => html`<${DCard} key=${sh.id} sh=${sh} lang=${lang} list=${list}
-            url=${sh.url} facts=${facts(sh)} air=${STATE[sh.status] || ""} />`)}</div>
+      : html`${!shows.length ? html`<div class="empty">${state.loading ? "Loading…" : "No manga match."}</div>`
+        : html`<div class=${"dgrid" + (state.loading ? " busy" : "")}>${shows.map(sh => html`<${DCard} key=${sh.id} sh=${sh} lang=${lang} list=${list}
+            url=${sh.url} facts=${facts(sh)} air=${STATE[sh.status] || ""} />`)}</div>`}
         ${state.more && mode !== "random" && html`<${MoreButton} disabled=${state.loading} onClick=${() => setPage(page + 1)}>${state.loading ? "Loading…" : "Show more"}<//>`}`}
   </section>`;
 }

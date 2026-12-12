@@ -17,6 +17,7 @@ update_lock = threading.Lock()
 swap_lock = threading.Lock()   # one apply or rollback at a time: they share .update-new and .update-backup
 update_state = {"at": 0, "latest": "", "notes": "", "zip": "", "sha": "", "error": ""}
 RESTART = False
+RESTART_PENDING = [False]   # an apply or rollback is done and the restart is on its way: refuse another one
 _boot = [None]
 BOOT_FILE = os.path.join(paths.APP_ROOT, "server.py")   # this copy's own server.py
 _thread = [None]
@@ -31,11 +32,19 @@ class Busy(Exception):
 
 
 def _one_at_a_time(fn):
-    def run(*a, **kw):
+    """One apply or rollback at a time. With restart=True (the page's buttons), a successful one also starts the
+    restart, and every later one is refused until then, so a second click can't replace .update-backup."""
+    def run(*a, restart=False, **kw):
         if not swap_lock.acquire(blocking=False):
             raise Busy("An update is already running.")
         try:
-            return fn(*a, **kw)
+            if RESTART_PENDING[0]:
+                raise Busy("Animus is restarting for the update. Reload the page in a moment.")
+            out = fn(*a, **kw)
+            if restart:
+                RESTART_PENDING[0] = True
+                restart_soon()
+            return out
         finally:
             swap_lock.release()
     run.__name__, run.__doc__ = fn.__name__, fn.__doc__

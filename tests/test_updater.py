@@ -353,6 +353,7 @@ class UpdateApiTest(unittest.TestCase):
         db.open_db(os.path.join(self.tmp.name, "animus.db"))
 
     def tearDown(self):
+        updater.RESTART_PENDING[0] = False   # this process "restarts" between tests
         db.close()
         self.tmp.cleanup()
 
@@ -383,6 +384,19 @@ class UpdateApiTest(unittest.TestCase):
                 self.assertTrue(os.path.exists(os.path.join(self.tmp.name, ".update-backup", "server.py")))
             resp = self.call("POST", "/api/update/rollback")   # the lock is free again
             self.assertEqual(resp.status, 200)
+
+    def test_nothing_more_once_a_restart_is_on_its_way(self):
+        write(self.tmp.name, ".update-backup/server.py", 'VERSION = "1.6.1"\n')
+        with mock.patch.object(updater.paths, "APP_ROOT", self.tmp.name), \
+                mock.patch.object(updater, "restart_soon") as restart:
+            self.assertEqual(self.call("POST", "/api/update/rollback").status, 200)
+            write(self.tmp.name, ".update-backup/server.py", 'VERSION = "2.0.0"\n')
+            for path in ("/api/update/apply", "/api/update/rollback"):
+                resp = self.call("POST", path)
+                self.assertEqual(resp.status, 409, path)
+                self.assertIn("restarting", json.loads(resp.body)["error"])
+        restart.assert_called_once()
+        self.assertEqual(read(self.tmp.name, ".update-backup/server.py"), 'VERSION = "2.0.0"\n')
 
     def test_rollback_restarts(self):
         write(self.tmp.name, ".update-backup/server.py", 'VERSION = "1.6.1"\n')

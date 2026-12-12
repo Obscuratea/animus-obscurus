@@ -95,9 +95,14 @@ test("changelogBlocks: headings, bullets, bold; never HTML", () => {
   assert.equal(changelogBlocks("")[0].parts[0].s, "No changelog found.");
 });
 
-test("doubtCount counts shows with a loose or missing match", () => {
-  const e = (media_id, conf, extra = {}) => ({ media_id, match: { conf, manual: false, ok: false, ...extra } });
-  const shows = [{ entries: [e(1, 1)] }, { entries: [e(2, 0.5)] }, { entries: [e(null, null)] }, { entries: [e(3, 0.5, { ok: true })] }, { entries: [e(4, 0.5, { manual: true })] },
-    { entries: [e(5, 0.9), e(6, 0.6)] }];
-  assert.equal(doubtCount(shows), 3);
+test("doubtCount counts shows Check matches lists (model.needsCheck)", () => {
+  const e = (media_id, conf, extra = {}) => ({ media_id, on_list: true, query: "Some Show", match: { conf, manual: false, ok: false, at: 1, ...extra } });
+  const media = new Map([1, 2, 3, 4, 5, 6].map(id => [id, { id, format: "TV" }]));
+  media.set(7, { id: 7, format: "SPECIAL" });
+  const shows = [{ entries: [e(1, 1)] }, { entries: [e(2, 0.5)] }, { entries: [e(null, null)] }, { entries: [e(3, 0.5, { ok: true })] },
+    { entries: [e(4, 0.5, { manual: true })] }, { entries: [e(5, 0.9), e(6, 0.6)] },
+    { entries: [e(7, 0.9)] },                                   // a special matched to a plain name
+    { entries: [e(null, null, { at: null })] },                 // not tried yet
+    { entries: [{ ...e(2, 0.5), on_list: false }] }];          // an extra off the list
+  assert.equal(doubtCount(shows, media), 4);
 });

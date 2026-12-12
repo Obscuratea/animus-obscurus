@@ -185,8 +185,9 @@ export async function undo() {
   return change;
 }
 
+// Returns the settings, or null when they couldn't be read (the copy already here is kept, so the theme stays).
 export async function loadSettings() {
-  try { store.settings = (await api.settings()) || {}; } catch { store.settings = {}; }
+  try { store.settings = (await api.settings()) || {}; } catch { return null; }
   emit();
   return store.settings;
 }

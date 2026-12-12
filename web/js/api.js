@@ -7,7 +7,7 @@ async function req(method, path, body, raw) {
     if (raw) opt.body = body;
     else {
       opt.body = JSON.stringify(body); opt.headers["Content-Type"] = "application/json";
-      if (opt.body.length < 60000) opt.keepalive = true;   // a save sent as the page closes (notes) still arrives
+      if (new Blob([opt.body]).size < 60000) opt.keepalive = true;   // a save sent as the page closes (notes) still arrives; the cap is in bytes
     }
   }
   let r;

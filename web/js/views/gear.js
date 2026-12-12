@@ -136,6 +136,7 @@ export default function GearView({ panel, nav, onClose, update, onUpdate }) {
   const s = useStore(st => st.settings);
   const { look, lookPick, theme } = themeNow();
   const anime = useStore(st => st.library.anime);
+  const dataDir = useStore(st => st.status?.data_dir || "");
   const gear = panel === "gear";
 
   useEffect(() => {
@@ -173,7 +174,7 @@ export default function GearView({ panel, nav, onClose, update, onUpdate }) {
   const me = s.me || "";
   const site = hostOf(s.search), msite = hostOf(s.msearch);
   const checked = upd?.checked ? new Date(upd.checked * 1000).toLocaleDateString() : "";
-  const doubts = anime.loaded ? doubtCount([...anime.shows.values()]) : 0;
+  const doubts = anime.loaded ? doubtCount([...anime.shows.values()], store.media) : 0;
 
   const actions = {
     look: pickLook, theme: pickTheme, me: () => setMe(me), share: shareCode, code: () => addCode(nav),
@@ -246,5 +247,6 @@ export default function GearView({ panel, nav, onClose, update, onUpdate }) {
     ${groups.map(([title, rows]) => html`<h4>${title}</h4>${rows.map(r => html`<${Row} key=${r[0]} r=${r} onGo=${go} />`)}`)}
     ${gear && html`<div class="foot"><span>${version ? `Animus Obscurus v${version}` : "Animus Obscurus"}</span>
       <span><button type="button" onClick=${() => { onClose(); showShortcuts(); }}>Shortcuts</button><button type="button" onClick=${() => { onClose(); showChangelog(); }}>What's new</button></span></div>`}
+    ${gear && dataDir && html`<div class="where">Your list is kept in <b>${dataDir}</b></div>`}
   </div>`;
 }

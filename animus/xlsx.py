@@ -242,38 +242,14 @@ def items_to_xlsx(items, headers=None, template=None):
 
 # ---- Export: the 2.0 library as a 1.x sheet
 
+SHEET_STATUS = {"watching": "started", "caught": "started", "plan": "not started", "upcoming": "not started",
+                "hold": "on hold", "finished": "finished", "dropped": "dropped"}
+
+
 def _status_label(show, entries, media):
-    """The 1.x status for a show, from design.md § Status rules (watching/caught → Started, plan/upcoming → Not started)."""
-    if show["override"] == "hold":
-        return "on hold"
-    if show["override"] == "dropped":
-        return "dropped"
-    if show["override"] == "finished":
-        return "finished"
-    counted = [e for e in entries if e["counted"]]
-    if not any(e["watched"] for e in counted):
-        return "not started"
-    for e in counted:
-        r = _released(e, media)
-        if r is None:
-            if e["watched"]:
-                return "started"
-            continue
-        if e["watched"] < r:
-            return "started"
-    if any(e["media_id"] in media and (media[e["media_id"]]["next_ep"] is not None or _released(e, media) is None)
-           for e in counted):
-        return "started"   # caught up with something still airing
-    return "finished"
-
-
-def _released(e, media):
-    m = media.get(e["media_id"])
-    if m is None:
-        return None
-    if m["type"] == "MANGA":
-        return m["chapters"] if m["status"] == "FINISHED" else None
-    return m["released"]
+    """The 1.x status for a show: library.show_status (design.md § Status rules) in the sheet's words."""
+    from .library import show_status
+    return SHEET_STATUS[show_status(show, entries, media)]
 
 
 def _progress_text(show, entries):

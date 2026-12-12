@@ -14,6 +14,7 @@ from . import VERSION, db, paths
 
 UPDATE_EVERY = 24 * 3600
 update_lock = threading.Lock()
+swap_lock = threading.Lock()   # one apply or rollback at a time: they share .update-new and .update-backup
 update_state = {"at": 0, "latest": "", "notes": "", "zip": "", "sha": "", "error": ""}
 RESTART = False
 _boot = [None]
@@ -23,6 +24,22 @@ _thread = [None]
 
 class NoBackup(Exception):
     """There is no .update-backup to go back to."""
+
+
+class Busy(Exception):
+    """Another apply or rollback is running."""
+
+
+def _one_at_a_time(fn):
+    def run(*a, **kw):
+        if not swap_lock.acquire(blocking=False):
+            raise Busy("An update is already running.")
+        try:
+            return fn(*a, **kw)
+        finally:
+            swap_lock.release()
+    run.__name__, run.__doc__ = fn.__name__, fn.__doc__
+    return run
 
 
 def boot():
@@ -83,6 +100,7 @@ def _swap(root, names, src_dir, keep_dir):
         raise
 
 
+@_one_at_a_time
 def apply_update(root=None):
     """Download, verify and install the update, keeping the current app in .update-backup. Returns the new version."""
     b = boot()
@@ -116,6 +134,7 @@ def has_backup(root=None):
     return any(os.path.lexists(os.path.join(back, n)) for n in boot().APP_ITEMS)
 
 
+@_one_at_a_time
 def rollback(root=None, data_dir=None):
     """Put back the app files saved in .update-backup. Only what is there is restored, so going back to 1.x (whose
     backup has no animus/ or web/) leaves those folders alone; 1.x ignores them."""

@@ -1,5 +1,28 @@
 # Animus Obscurus: what's new since your first copy
 
+## 2.0.0
+A rebuilt Animus. Everything from 1.6 is still here; what's underneath is new.
+
+**New**
+- **Undo.** Every change shows a small note with **Undo** for a few seconds.
+- **Progress per season.** Each season (and each part of a split season) keeps its own episode count, so a new season or a renamed one no longer moves your place.
+- **New cards.** A bar shows each season, and opening a card lists every season and the movies, OVAs and specials that go with the show. Tick **Counts** off for any you don't plan to watch.
+- **Fix how shows are grouped.** Move a season or movie to another show or onto its own card, or combine two shows into one.
+- **Save your list as a spreadsheet** (anime or manga), with the same columns as before.
+- **Bring in an older Animus folder** (import and export menu) copies its list, history and friends.
+- Shows you add appear at once, even when AniList is slow or down. Covers and seasons fill in as soon as it answers.
+
+**What moved**
+- Your list is now kept in one file, `animus.db`, in your own data folder instead of next to the app. On Windows that is `%APPDATA%\Animus Obscurus`. Updates never touch it. The bottom of the gear menu shows where it is.
+- A portable copy still works: put an empty file named `portable` next to `server.py` and the list stays in the app's `data` folder.
+- Updates now replace the whole app at once, and keep the old version so you can go back.
+
+**Your 1.x list**
+- The first start of 2.0 brings your list over by itself: shows, progress, ratings, notes, links, watch history, settings and friends.
+- Your old sheet is kept, renamed to `Anime Watch List (before 2.0).xlsx` (and `Manga List (before 2.0).xlsx`). Nothing else in the old folder is changed.
+- Going back works: gear → **Go back to the previous version** puts 1.6 back, and it finds its sheet again. Updating to 2.0 again later picks up where you left off.
+- If bringing your list over ever fails, nothing is changed and the page offers to go back to the old version.
+
 ## 1.6.1
 **New**
 - **A simpler menu.** The top bar is now **Anime | Manga | Friends**, and Friends turns the sliding pill gold. Under Anime you get **My anime, Discover, Calendar and Stats**; under Manga, **My manga, Discover and Stats**. Anime remembers the page you were last on.

@@ -264,18 +264,24 @@ def _restore(c, snap):
     return rescued
 
 
+def has_user_data(e):
+    """Whether an entry holds something of the user's (on the list, placed by hand, progress, notes, link, rating)."""
+    return bool(e["on_list"] or e["user_placed"] or e["watched"] or e["notes"] or e["link"] or e["rating"] is not None)
+
+
 def _rescue(c, show_id, snap_entries):
     """Before undo deletes a show the change created, entries that came into it later (the resolver gathered another
     show into it) move to a show of their own, with their progress, links and notes. Returns that show's id or None."""
     others = [e for e in _entries(c, show_id) if e["id"] not in snap_entries]
-    listed = [e for e in others if e["on_list"]]
-    if not listed:
+    kept = [e for e in others if has_user_data(e)]
+    if not kept:
         return None
+    first = next((e for e in kept if e["on_list"]), kept[0])
     show = c.execute("SELECT * FROM shows WHERE id = ?", (show_id,)).fetchone()
-    m = get_media(c, [listed[0]["media_id"]]).get(listed[0]["media_id"])
-    title = media_title(m) or listed[0]["query"] or show["title"]
+    m = get_media(c, [first["media_id"]]).get(first["media_id"])
+    title = media_title(m) or first["query"] or show["title"]
     cols = {k: show[k] for k in show.keys() if k not in ("id", "title", "chain_at")}
-    cols.update(title=title, root_media=listed[0]["media_id"], updated_at=now())
+    cols.update(title=title, root_media=first["media_id"], updated_at=now())
     new = c.execute(f"INSERT INTO shows({', '.join(cols)}) VALUES({', '.join('?' * len(cols))})", list(cols.values())).lastrowid
     for e in others:
         c.execute("UPDATE entries SET show_id = ? WHERE id = ?", (new, e["id"]))
@@ -640,8 +646,10 @@ def set_progress(show_id, sets):
         if not isinstance(s, dict):
             raise ApiError(400, "bad request")
         w = _int(s.get("watched"), "Watched")
-        if not 0 <= w <= MAX_COUNT:
+        if w < 0:
             raise ApiError(400, "Watched can't be below 0.")
+        if w > MAX_COUNT:
+            raise ApiError(400, f"Watched can't be over {MAX_COUNT}.")
         want[_int(s.get("entry_id"), "The entry id")] = w
     with db.tx() as c:
         show = _show(c, show_id)
@@ -931,6 +939,17 @@ def apply_auto_match(c, entry_id, media_id, conf):
     return True
 
 
+def fix_guessed_kinds(c, show_id):
+    """An entry added while AniList was down was taken for a season. Once its media row says it is a movie, OVA or
+    other extra (never a season format), give it the right kind."""
+    ents = [e for e in _entries(c, show_id) if e["kind"] == "season" and e["media_id"] is not None]
+    media = get_media(c, [e["media_id"] for e in ents])
+    for e in ents:
+        m = media.get(e["media_id"])
+        if m is not None and m["format"] and m["format"] not in SEASON_FORMATS:
+            c.execute("UPDATE entries SET kind = ?, season = NULL, part = NULL WHERE id = ?", (kind_of("anime", m), e["id"]))
+
+
 def _gather(c, show, chain_ids, related_all):
     """Shows the resolver put together on their own (no entry placed by hand) that belong to this chain become one:
     a lone later season, or a lone movie/OVA linked to it. Returns the id of the show that stays."""
@@ -979,6 +998,8 @@ def sync_chain(show_id, chain, related):
             return
         chain_ids = [p["media_id"] for p in chain]
         related = [i for i in dict.fromkeys(related) if i not in chain_ids]
+        if show["type"] == "anime":
+            fix_guessed_kinds(c, show_id)
         keep = _gather(c, show, chain_ids, related)
         if keep != show_id:   # this show joined another one; that one is synced on its own chain next
             return
@@ -1018,8 +1039,7 @@ def sync_chain(show_id, chain, related):
                       "VALUES(?,?,?,?,?,0,0,?,?)", (show_id, mid, media_title(m) or "", KIND_OF_FORMAT.get(f, "other"),
                                                     MAX_COUNT, MATCH_V, now()))
         for e in ents.values():
-            if (not e["on_list"] and e["media_id"] not in group and not e["user_placed"] and not e["watched"]
-                    and not e["notes"] and not e["link"] and e["rating"] is None):
+            if e["media_id"] not in group and not has_user_data(e):
                 c.execute("DELETE FROM entries WHERE id = ?", (e["id"],))
         _renumber(c, show_id, chain_ids)
         first = next((e for e in _entries(c, show_id) if e["media_id"] is not None and e["on_list"]), None)

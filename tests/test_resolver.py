@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import contextlib
+import io
+import time
 import unittest
 from unittest import mock
 
@@ -87,8 +90,10 @@ class Resolver(unittest.TestCase):
     def test_resolver_offline(self):
         sid = library.create_show("anime", title="Frieren")["shows"][0]["id"]
         before = h.entries(sid)
-        with mock.patch("animus.anilist.gql", side_effect=OSError("network is down")):
+        with mock.patch("animus.anilist.gql", side_effect=OSError("network is down")), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
             resolver.run_once()
+        self.assertIn("resolve failed: network is down", out.getvalue())
         self.assertIn("network is down", resolver.resolve_state["error"])
         self.assertFalse(resolver.resolve_state["running"])
         self.assertEqual(h.entries(sid), before)
@@ -153,6 +158,73 @@ class Resolver(unittest.TestCase):
         self.assertEqual((es[0]["id"], es[0]["watched"]), (eid, 28))
         self.assertTrue(any(not e["on_list"] for e in es))
         self.assertIsNotNone(db.conn().execute("SELECT relations FROM media WHERE id = 154587").fetchone()[0])
+
+
+def plain_node(i, format="TV"):
+    return {"id": i, "format": format, "status": "FINISHED", "episodes": 12, "nextAiringEpisode": None,
+            "title": {"romaji": f"Alone {i}", "english": f"Alone {i}", "native": None}, "relations": {"edges": []}}
+
+
+class ResolverOwnData(unittest.TestCase):
+    """Resolver cases that need no recorded AniList answers."""
+
+    def setUp(self):
+        self.tmp = h.open_temp()
+        for p in (mock.patch.object(ratings, "want_rating"), mock.patch.object(resolver, "wake"),
+                  mock.patch.object(library, "wake_resolver"), mock.patch.object(library, "wake_friends")):
+            p.start()
+            self.addCleanup(p.stop)
+        resolver.resolve_state.update(running=False, phase="", done=0, total=0, error="")
+
+    def tearDown(self):
+        db.close()
+        self.tmp.cleanup()
+
+    def run_with(self, nodes, seen=None):
+        """One pass where AniList knows `nodes` ({id: node}); every batch call is noted in `seen` as (phase, done, ids)."""
+        def batch(field, keys, size):
+            if seen is not None:
+                seen.append((resolver.resolve_state["phase"], resolver.resolve_state["done"], list(keys)))
+            return {k: nodes.get(k) if "relations" in field(k) else None for k in keys}
+
+        def one(query, variables, key="Media", background=False, cost=1):
+            return nodes.get(variables["id"])
+        with mock.patch("animus.anilist.gql_batch", side_effect=batch), mock.patch("animus.anilist.gql", side_effect=one), \
+                contextlib.redirect_stdout(io.StringIO()):   # "seasons failed" for ids AniList doesn't know
+            resolver.run_once()
+        self.assertEqual(resolver.resolve_state["error"], "")
+
+    def test_movie_added_offline_gets_its_kind(self):
+        with mock.patch("animus.anilist.gql", side_effect=OSError("down")), contextlib.redirect_stdout(io.StringIO()):
+            sid = library.create_show("anime", media_id=900)["shows"][0]["id"]
+        self.assertEqual(h.entries(sid)[0]["kind"], "season")   # nothing to go on yet
+        self.run_with({900: plain_node(900, "MOVIE")})
+        e = h.entries(sid)[0]
+        self.assertEqual((e["kind"], e["season"], e["part"]), ("movie", None, None))
+        self.run_with({900: plain_node(900, "MOVIE")})   # and it stays a movie
+        self.assertEqual(h.entries(sid)[0]["kind"], "movie")
+
+    def test_linking_counts_while_it_asks(self):
+        for i in range(1, 31):
+            h.show(f"Alone {i}", entries=[{"media_id": i, "on_list": 1}])
+        seen = []
+        self.run_with({i: plain_node(i) for i in range(1, 31)}, seen)
+        linking = [(done, ids) for phase, done, ids in seen if phase == "Linking seasons"]
+        self.assertEqual([done for done, _ in linking], [0, resolver.CHAIN_GROUP])
+        self.assertEqual(len(linking[1][1]), 30 - resolver.CHAIN_GROUP)
+
+    def test_gone_ids_wait_a_day(self):
+        h.show("Gone", entries=[{"media_id": 777, "on_list": 1}])
+        seen = []
+        self.run_with({}, seen)
+        self.assertTrue(any(777 in ids for _, _, ids in seen))
+        seen.clear()
+        self.run_with({}, seen)
+        self.assertFalse(any(777 in ids for _, _, ids in seen))
+        later = time.time() + 86400 + 5
+        with mock.patch("animus.resolver.time.time", return_value=later):
+            self.run_with({}, seen)
+        self.assertTrue(any(777 in ids for _, _, ids in seen))
 
 
 if __name__ == "__main__":

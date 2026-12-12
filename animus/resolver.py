@@ -16,6 +16,7 @@ from .media import NODE_TTL, get_media, info_stale, node_stale, upsert_info, ups
 EVERY = 3600     # hourly, for airing shows
 SETTLE = 4       # after a wake, let a burst of edits settle
 GROUP = 20       # names per round of searches (1.x)
+CHAIN_GROUP = 25  # shows whose season chains are walked together
 resolve_state = {"running": False, "phase": "", "done": 0, "total": 0, "error": ""}
 wake_event = threading.Event()
 _thread = [None]
@@ -68,6 +69,27 @@ def resolve_all():
 
 def _phase(name, total):
     resolve_state.update(phase=name, total=total, done=0)
+
+
+# ---- Ids AniList has nothing for (deleted or merged entries): asked about again after a day, not every pass
+
+def _missing():
+    t = time.time()
+    return {int(k): v for k, v in (db.meta("missing_media") or {}).items() if t - v < NEG_RETRY}
+
+
+def _skip_missing(ids):
+    gone = _missing()
+    return [i for i in ids if i not in gone]
+
+
+def _note_missing(got):
+    """Remember the ids a batch got nothing back for."""
+    miss = [i for i, m in got.items() if not m]
+    if miss:
+        gone = _missing()
+        gone.update({i: int(time.time()) for i in miss})
+        db.put_meta("missing_media", {str(k): v for k, v in gone.items()})
 
 
 # ---- Matching (1.x resolve_matches)
@@ -162,6 +184,7 @@ class Nodes:
                 if m:
                     upsert_node(c, m, "ANIME")
                     self.nodes[i] = m
+        _note_missing(got)
 
     def load(self, ids, t):
         ids = [i for i in dict.fromkeys(ids) if i not in self.nodes]
@@ -172,11 +195,14 @@ class Nodes:
                 self.nodes[i] = node_from_row(rows[i])
             else:
                 missing.append(i)
+        missing = _skip_missing(missing)
         if missing:
             self.save(anilist.gql_batch(lambda i: f"Media(id:{i}){{{anilist.SEASON_FIELDS}}}", missing, 25))
 
     def get(self, i):
         if i not in self.nodes:
+            if not _skip_missing([i]):
+                raise KeyError(i)
             node = anilist.gql(library.ANIME_NODE_QUERY, {"id": i}, background=True)
             if not node:
                 raise KeyError(i)
@@ -238,10 +264,12 @@ def sync_chains():
         if not todo:
             return
         _phase("Linking seasons", len(todo))
-        nodes.walk([r["media_id"] for _, r in todo], t)
-        for sid, root in todo:
+        for k, (sid, root) in enumerate(todo):
+            if k % CHAIN_GROUP == 0:   # walk a group of chains at a time, so the count moves while AniList is asked
+                nodes.walk([r["media_id"] for _, r in todo[k:k + CHAIN_GROUP]], t)
             try:
-                if root["kind"] == "season":
+                fmt = nodes.get(root["media_id"]).get("format")
+                if root["kind"] == "season" and (fmt is None or fmt in SEASON_FORMATS):   # not a movie taken for a season
                     chain = build_chain(root["media_id"], nodes.get)
                 else:
                     chain = []
@@ -264,7 +292,7 @@ def refresh_nodes():
     ids = [r[0] for r in c.execute("SELECT DISTINCT e.media_id FROM entries e JOIN shows s ON s.id = e.show_id "
                                    "WHERE s.type = 'anime' AND e.media_id IS NOT NULL")]
     rows = get_media(c, ids)
-    stale = [i for i in ids if not _fresh_node(rows.get(i), t)]
+    stale = _skip_missing([i for i in ids if not _fresh_node(rows.get(i), t)])
     if not stale:
         return
     _phase("Linking seasons", len(stale))
@@ -281,17 +309,18 @@ def fetch_info():
     ids = [r[0] for r in c.execute("SELECT DISTINCT e.media_id FROM entries e JOIN shows s ON s.id = e.show_id "
                                    "WHERE s.type = 'anime' AND e.on_list = 1 AND e.media_id IS NOT NULL")]
     rows = get_media(c, ids)
-    ids = [i for i in ids if info_stale(rows.get(i), t)]
+    ids = _skip_missing([i for i in ids if info_stale(rows.get(i), t)])
     if not ids:
         return
     _phase("Getting details", len(ids))
-    for k in range(0, len(ids), 40):
-        chunk = ids[k:k + 40]
+    for k in range(0, len(ids), 20):   # one AniList call each, so the count moves as it goes
+        chunk = ids[k:k + 20]
         got = anilist.gql_batch(lambda i: f"Media(id:{i}){{{anilist.INFO_FIELDS}}}", chunk, 20)
         with db.tx() as w:
             for i, m in got.items():
                 if m:
                     upsert_info(w, m)
+        _note_missing(got)
         resolve_state["done"] += len(chunk)
         for i in chunk:
             try:
@@ -333,7 +362,7 @@ def refresh_manga():
     ids = [r[0] for r in c.execute("SELECT DISTINCT e.media_id FROM entries e JOIN shows s ON s.id = e.show_id "
                                    "WHERE s.type = 'manga' AND e.media_id IS NOT NULL")]
     rows = get_media(c, ids)
-    stale = [i for i in ids if rows.get(i) is None or rows[i]["type"] != "MANGA" or node_stale(rows[i], t)]
+    stale = _skip_missing([i for i in ids if rows.get(i) is None or rows[i]["type"] != "MANGA" or node_stale(rows[i], t)])
     if not stale:
         return
     _phase("Finding your manga", len(stale))
@@ -343,4 +372,5 @@ def refresh_manga():
             for i, m in got.items():
                 if m:
                     upsert_node(w, m, "MANGA")
+        _note_missing(got)
         resolve_state["done"] += len(stale[k:k + 25])

@@ -61,6 +61,7 @@ function ListMenu({ anchor, options, value, onPick, notes }) {
   useEffect(() => {
     const n = options.length;
     const key = ev => {
+      if (!n) return;   // nothing to move to or pick
       if (ev.key === "ArrowDown") { setAt(i => (i + 1) % n); ev.preventDefault(); }
       else if (ev.key === "ArrowUp") { setAt(i => (i + n - 1) % n); ev.preventDefault(); }
       else if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(options[atRef.current][0]); }

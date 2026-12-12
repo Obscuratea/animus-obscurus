@@ -1,4 +1,5 @@
 // Plain logic for the Friends page and the gear / import-export panels (no DOM, no store), so node can test it.
+import { needsCheck } from "./model.js";
 
 export const TITLE_LANGS = [["en", "English"], ["ro", "Japanese (romaji)"], ["jp", "Japanese (日本語)"]];
 export const langName = k => (TITLE_LANGS.find(([x]) => x === k) || TITLE_LANGS[0])[1];
@@ -146,9 +147,10 @@ export function changelogBlocks(text) {
 }
 
 // ---- Check matches hint: shows with a match worth a look (not confirmed, not picked by hand, loose or missing)
-export function doubtCount(shows) {
+// Shows with at least one entry Check matches lists (model.needsCheck, the one rule).
+export function doubtCount(shows, media) {
   let n = 0;
-  for (const s of shows) if (s.entries.some(e => !e.match?.ok && !e.match?.manual && (e.media_id == null || (e.match?.conf ?? 1) < 0.72))) n++;
+  for (const s of shows) if (s.entries.some(e => needsCheck(e, media))) n++;
   return n;
 }
 

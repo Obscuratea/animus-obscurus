@@ -15,7 +15,7 @@ let S;
 const calls = [];   // {body, resolve(json), reject(status, json)}
 globalThis.fetch = (url, opt = {}) => new Promise(res => {
   const reply = (status, json) => res({ ok: status < 400, status, text: async () => JSON.stringify(json) });
-  calls.push({ url, body: opt.body ? JSON.parse(opt.body) : null, ok: json => reply(200, json), fail: (status, json) => reply(status, json) });
+  calls.push({ url, opt, body: opt.body ? JSON.parse(opt.body) : null, ok: json => reply(200, json), fail: (status, json) => reply(status, json) });
 });
 const tick = () => new Promise(r => setTimeout(r, 0));
 
@@ -107,4 +107,20 @@ test("useStore with sameItems redraws on media-only changes (subscriber check)",
   S.applyChange({ shows: [], removed: [], media: { 2: { ...media[2], released: 8 } }, event: null });
   assert.equal(redraws, 1);
   off();
+});
+
+test("a failed settings load keeps the settings already here", async () => {
+  const ok = S.loadSettings();
+  calls.pop().ok({ theme: { h: 120, s: 50 }, look: "8bin" });
+  assert.equal((await ok).look, "8bin");
+  const bad = S.loadSettings();
+  calls.pop().fail(500, { error: "down" });
+  assert.equal(await bad, null);
+  assert.deepEqual(S.store.settings.theme, { h: 120, s: 50 });
+});
+
+test("keepalive only for bodies under 60000 bytes, not characters", async () => {
+  const send = notes => { S.saveSettings({ notes }); const c = calls.pop(); c.ok({}); return c.opt.keepalive; };
+  assert.equal(send("a".repeat(50000)), true);
+  assert.equal(send("é".repeat(40000)), undefined);   // 40000 characters, 80000 bytes
 });

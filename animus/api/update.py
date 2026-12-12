@@ -20,6 +20,8 @@ def check(req):
 def apply(req):
     try:
         ver = updater.apply_update()
+    except updater.Busy as e:
+        raise ApiError(409, str(e))
     except Exception as e:
         raise ApiError(400, str(e) or "the update failed")
     updater.restart_soon()
@@ -30,7 +32,7 @@ def apply(req):
 def rollback(req):
     try:
         updater.rollback()
-    except updater.NoBackup as e:
+    except (updater.NoBackup, updater.Busy) as e:
         raise ApiError(409, str(e))
     except Exception as e:
         raise ApiError(400, str(e) or "going back failed")

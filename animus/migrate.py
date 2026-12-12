@@ -143,6 +143,8 @@ def build_media(v1):
         return media.setdefault(int(i), {"type": mtype})
 
     for ent in v1["seasons"].values():
+        if not _seasons_ok(ent):
+            continue
         at = _int(ent.get("at"))
         for s in ent.get("seasons") or []:
             nxt_id = _next_part(s)
@@ -245,9 +247,23 @@ def match_of(v1, name):
     return v1["covers"].get(name)
 
 
+def _seasons_ok(ent):
+    """A seasons.json entry 1.x wrote: v4 (1.5+), v3 (1.4.2), v2 (1.4.0-1.4.1) or no "v" (1.3.x). They all hold
+    seasons -> parts -> {id, episodes}; only v4 has "rel"."""
+    v = ent.get("v")
+    if v is not None and (isinstance(v, bool) or not isinstance(v, int) or not 1 <= v <= SEASONS_V):
+        return False
+    ss = ent.get("seasons")
+    return isinstance(ss, list) and all(
+        isinstance(s, dict) and isinstance(s.get("parts") or [], list)
+        and all(isinstance(p, dict) and isinstance(p.get("id"), int) and not isinstance(p.get("id"), bool)
+                and (p.get("episodes") is None or isinstance(p.get("episodes"), int)) for p in s.get("parts") or [])
+        for s in ss)
+
+
 def seasons_of(v1, name):
     ent = v1["seasons"].get(name)
-    if ent and ent.get("v") == SEASONS_V and v1["covers"].get(name) is not None:
+    if ent and _seasons_ok(ent) and v1["covers"].get(name) is not None:
         ss = [s for s in ent.get("seasons") or [] if s.get("parts")]
         return ss or None
     return None
@@ -255,7 +271,7 @@ def seasons_of(v1, name):
 
 def rel_of(v1, name):
     ent = v1["seasons"].get(name)
-    if ent and ent.get("v") == SEASONS_V and v1["covers"].get(name) is not None:
+    if ent and _seasons_ok(ent) and v1["covers"].get(name) is not None:
         return [i for i in (ent.get("rel") or []) if isinstance(i, int)]
     return []
 
@@ -564,6 +580,14 @@ def plan_anime_group(v1, plan, rows, now):
     override = {"on hold": "hold", "dropped": "dropped"}.get(main["status"])
     if override is None and finished_unknown:
         override = "finished"
+    # Progress past the seasons 1.x had saved (or a show it never linked seasons for): kept per show until the resolver
+    # links the seasons, then spread over them (library.sync_chain), as step 4 does here.
+    v1_progress = None
+    main_e, mp = row_entry[id(main)][0], parse_prog(main["progress"])
+    if main_e["kind"] == "season" and main_e["media_id"] is not None and mp and mp[0] > len(chain) \
+            and (chain or mp[0] > 1 or mp[1] > 0 or main["status"] == "finished"):
+        v1_progress = {"prog": main["progress"], "status": main["status"],
+                       "override": "finished" if override == "finished" and finished_unknown else None}
     root = chain[0]["parts"][0]["id"] if chain else next((mid_of[it["name"]] for it in [main] + rows if mid_of[it["name"]]), None)
     show = {"type": "anime", "title": main["name"], "aliases": [n for n in dict.fromkeys(names) if n != main["name"]],
             "root_media": root, "pinned": int(any(it["pinned"] for it in rows)), "rec": int(any(it["rec"] for it in rows)),
@@ -571,7 +595,7 @@ def plan_anime_group(v1, plan, rows, now):
             "override": override,
             "cover_url": main["cover"] or next((it["cover"] for it in rows if it["cover"]), "") or None,
             "added_at": first or now, "updated_at": last or now, "chain_at": chain_at if chain else None,
-            "entries": entries, "chain": chain}
+            "entries": entries, "chain": chain, "v1_progress": v1_progress}
     idx = len(plan.shows)
     plan.shows.append(show)
     for n in names:
@@ -745,6 +769,9 @@ def write_plan(c, plan, merge):
                          s["chain_at"]))
         sid = cur.lastrowid
         show_ids.append(sid)
+        if s.get("v1_progress"):
+            c.execute("INSERT OR REPLACE INTO meta(key, value) VALUES(?, ?)",
+                      (f"v1_progress:{sid}", db.jdump(dict(s["v1_progress"], t=int(time.time())))))
         for e in s["entries"]:
             c.execute("INSERT INTO entries(show_id, media_id, query, kind, season, part, position, counted, on_list, "
                       "user_placed, watched, link, rating, notes, match_conf, match_manual, match_ok, match_search, match_v, "

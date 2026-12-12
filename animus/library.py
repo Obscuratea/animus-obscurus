@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib
 import importlib.util
+import re
 import time
 
 from . import anilist, db
@@ -854,6 +855,8 @@ def absorb(c, into, frm, by_user):
             if first is not None and e["id"] == first["id"]:
                 landed = e["id"]
     _carry(c, into, frm, landed)
+    c.execute("UPDATE OR IGNORE meta SET key = ? WHERE key = ?", (v1_progress_key(into["id"]), v1_progress_key(frm["id"])))
+    c.execute("DELETE FROM meta WHERE key = ?", (v1_progress_key(frm["id"]),))
     c.execute("DELETE FROM shows WHERE id = ?", (frm["id"],))
     _renumber(c, into["id"])
 
@@ -1111,3 +1114,79 @@ def sync_chain(show_id, chain, related):
         first = next((e for e in _entries(c, show_id) if e["media_id"] is not None and e["on_list"]), None)
         root = chain_ids[0] if chain_ids else (first["media_id"] if first else show["root_media"])
         c.execute("UPDATE shows SET root_media = ?, chain_at = ? WHERE id = ?", (root, now(), show_id))
+        if show["type"] == "anime":
+            _spread_v1_progress(c, show_id)
+
+
+V1_PROG_RE = re.compile(r"^S(\d+)(?:\s*E(\d+))?$", re.I)   # 1.x "S3 E4" (migrate.PROG_RE)
+
+
+def v1_progress_key(show_id):
+    return f"v1_progress:{show_id}"
+
+
+def _spread_v1_progress(c, show_id):
+    """A migrated 1.x row said "S3 E4" but its seasons weren't linked then (migrate.py keeps it in meta). Once the chain
+    reaches that season, and nothing was watched on the show since, spread it the way the migration does: seasons
+    before n fully watched (or not counted, for a row added at season n), m episodes over season n's parts."""
+    key = v1_progress_key(show_id)
+    row = c.execute("SELECT value FROM meta WHERE key = ?", (key,)).fetchone()
+    if row is None:
+        return
+    want = jget(row[0], {}) or {}
+    m = V1_PROG_RE.match(str(want.get("prog") or "").strip())
+    seasons = {}
+    for e in _entries(c, show_id):
+        if e["kind"] == "season" and e["media_id"] is not None and e["season"]:
+            seasons.setdefault(e["season"], []).append(e)
+    if m and seasons and max(seasons) < int(m.group(1)):
+        return   # the chain doesn't reach that season yet
+    since = c.execute("SELECT 1 FROM events WHERE show_id = ? AND source != 'v1' AND undone = 0 AND kind IN "
+                      "('progress', 'started', 'finished') AND t >= ? LIMIT 1", (show_id, int(want.get("t") or 0))).fetchone()
+    c.execute("DELETE FROM meta WHERE key = ?", (key,))
+    if not m or not seasons or since:
+        return
+    n, ep = int(m.group(1)), int(m.group(2) or 0)
+    status = want.get("status")
+    media = get_media(c, [e["media_id"] for es in seasons.values() for e in es])
+    for es in seasons.values():
+        es.sort(key=lambda e: (e["part"] or 0, e["position"]))
+    unknown = False
+
+    def put(e, w):
+        c.execute("UPDATE entries SET watched = ? WHERE id = ?", (w, e["id"]))
+
+    for sn in range(1, n):
+        for e in seasons.get(sn, []):
+            if ep > 0 or status != "not started":
+                r = released(e, media, "anime")
+                if r is None:
+                    unknown = True
+                else:
+                    put(e, r)
+            elif not e["watched"]:
+                c.execute("UPDATE entries SET counted = 0 WHERE id = ?", (e["id"],))
+    parts = seasons.get(n, [])
+    if ep > 0:
+        rem = ep
+        for k, e in enumerate(parts):
+            r = released(e, media, "anime")
+            take = rem if (k == len(parts) - 1 or r is None) else min(rem, r)
+            put(e, take)
+            rem -= take
+            if rem <= 0:
+                break
+    if status == "finished":
+        for e in parts:
+            r = released(e, media, "anime")
+            if r is None:
+                unknown = True
+            else:
+                put(e, max(r, ep if len(parts) == 1 else 0))
+    show = c.execute("SELECT notes, override FROM shows WHERE id = ?", (show_id,)).fetchone()
+    line = f"1.x progress: {want.get('prog')}"
+    notes = "\n".join(x for x in (show["notes"] or "").split("\n") if x.strip() != line)
+    override = show["override"]
+    if want.get("override") == "finished" and override == "finished" and not unknown:
+        override = None   # it was only set because the season lengths weren't known
+    c.execute("UPDATE shows SET notes = ?, override = ? WHERE id = ?", (notes, override, show_id))

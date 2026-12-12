@@ -41,7 +41,7 @@ web/tests/                node --test
 
 ```sql
 CREATE TABLE settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);            -- value is JSON
-CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);                -- 'created_at', 'migrated_from', 'migration_report'
+CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);                -- 'created_at', 'migrated_from', 'migration_report', 'v1_progress:<show id>'
 CREATE TABLE media(
   id INTEGER PRIMARY KEY,            -- AniList id
   type TEXT NOT NULL,                -- 'ANIME' | 'MANGA'

@@ -770,8 +770,10 @@ def write_plan(c, plan, merge):
         sid = cur.lastrowid
         show_ids.append(sid)
         if s.get("v1_progress"):
+            left = {str(e["media_id"]): e["watched"] for e in s["entries"] if e["media_id"] is not None}
             c.execute("INSERT OR REPLACE INTO meta(key, value) VALUES(?, ?)",
-                      (f"v1_progress:{sid}", db.jdump(dict(s["v1_progress"], t=int(time.time())))))
+                      (f"v1_progress:{sid}", db.jdump(dict(s["v1_progress"], t=int(time.time()), root=s["root_media"],
+                                                           left=left))))
         for e in s["entries"]:
             c.execute("INSERT INTO entries(show_id, media_id, query, kind, season, part, position, counted, on_list, "
                       "user_placed, watched, link, rating, notes, match_conf, match_manual, match_ok, match_search, match_v, "

@@ -261,7 +261,7 @@ def _restore(c, snap):
             new = _rescue(c, sid, entries)
             if new is not None:
                 rescued.append(new)
-            c.execute("DELETE FROM shows WHERE id = ?", (sid,))
+            _delete_show(c, sid)
     return rescued
 
 
@@ -636,7 +636,7 @@ def remove_show(show_id):
         show = _show(c, show_id)
         snap = _Snap(c)
         snap.watch(show_id)
-        c.execute("DELETE FROM shows WHERE id = ?", (show_id,))
+        _delete_show(c, show_id)
         ev = _event(c, snap, show, "remove", f"Removed {show['title']}")
         out = _change(c, [], [show_id], ev)
     wake_friends()
@@ -721,7 +721,7 @@ def _emptied(c, show_id):
     """A show with nothing the user put on the list is removed (its AniList-linked extras go with it)."""
     if c.execute("SELECT 1 FROM entries WHERE show_id = ? AND on_list = 1", (show_id,)).fetchone():
         return False
-    c.execute("DELETE FROM shows WHERE id = ?", (show_id,))
+    _delete_show(c, show_id)
     return True
 
 
@@ -771,6 +771,12 @@ def move_entry(entry_id, to):
 def _join(a, b):
     a, b = (a or "").strip(), (b or "").strip()
     return a if not b or b == a else b if not a else f"{a} · {b}"
+
+
+def _delete_show(c, show_id):
+    """Every show deletion goes here: ids are used again, so what is kept about a show by id goes with it."""
+    c.execute("DELETE FROM meta WHERE key = ?", (v1_progress_key(show_id),))
+    c.execute("DELETE FROM shows WHERE id = ?", (show_id,))
 
 
 def _join_names(a, b):
@@ -860,8 +866,7 @@ def absorb(c, into, frm, by_user):
                 landed = e["id"]
     _carry(c, into, frm, landed)
     c.execute("UPDATE OR IGNORE meta SET key = ? WHERE key = ?", (v1_progress_key(into["id"]), v1_progress_key(frm["id"])))
-    c.execute("DELETE FROM meta WHERE key = ?", (v1_progress_key(frm["id"]),))
-    c.execute("DELETE FROM shows WHERE id = ?", (frm["id"],))
+    _delete_show(c, frm["id"])
     _renumber(c, into["id"])
 
 
@@ -1150,6 +1155,13 @@ def _spread_v1_progress(c, show_id):
     c.execute("DELETE FROM meta WHERE key = ?", (key,))
     if not m or not seasons or since:
         return
+    left = want.get("left") or {}
+    root = want.get("root")
+    if root is None or str(root) not in left or root not in {e["media_id"] for e in _entries(c, show_id)}:
+        return   # not the show the migration kept this for
+    if any(e["watched"] > (left.get(str(e["media_id"])) or 0) for e in _entries(c, show_id)):
+        return   # watched further since (gathered in, imported): leave it, and the note
+
     n, ep = int(m.group(1)), int(m.group(2) or 0)
     status = want.get("status")
     media = get_media(c, [e["media_id"] for es in seasons.values() for e in es])
@@ -1157,8 +1169,8 @@ def _spread_v1_progress(c, show_id):
         es.sort(key=lambda e: (e["part"] or 0, e["position"]))
     unknown = False
 
-    def put(e, w):
-        c.execute("UPDATE entries SET watched = ? WHERE id = ?", (w, e["id"]))
+    def put(e, w):   # never lowers
+        c.execute("UPDATE entries SET watched = MAX(watched, ?) WHERE id = ?", (w, e["id"]))
 
     for sn in range(1, n):
         for e in seasons.get(sn, []):

@@ -446,6 +446,45 @@ class ProgressAfterSeasonsLinked(Base):
         self.assertIsNotNone(db.meta(f"v1_progress:{other}"))
         self.assertIsNone(db.meta(f"v1_progress:{mob}"))
 
+    def test_progress_gathered_in_after_migration_is_kept(self):
+        mob = self.show("Mob")[0]["id"]
+        other, _ = self.h.show("Mob III", entries=[{"media_id": 3, "watched": 10}])   # added in 2.0, no event
+        with db.tx() as c:
+            self.library.absorb(c, mob, other, False)
+        self.assertEqual(self.sync("Mob", self.chain(1)), [(1, 0, 1), (2, 0, 1), (3, 10, 1)])
+        self.assertIsNone(self.key("Mob"))
+        self.assertIn("1.x progress: S3 E4", self.show("Mob")[0]["notes"])   # not applied: the note stays
+
+    def test_key_goes_with_a_removed_show(self):
+        last = db.conn().execute("SELECT MAX(id) FROM shows").fetchone()[0]
+        self.assertEqual(self.show("Past the end")[0]["id"], last)
+        self.assertIsNotNone(db.meta(f"v1_progress:{last}"))
+        self.library.remove_show(last)
+        self.assertIsNone(db.meta(f"v1_progress:{last}"))
+        for i in (50, 51, 52, 53):
+            self.h.media(i)
+        ch = self.library.create_show("anime", media_id=50)
+        self.assertEqual(ch["shows"][0]["id"], last)   # the id is used again
+        self.assertEqual(self.sync(ch["shows"][0]["title"], self.chain(50, 4)), [(1, 0, 1), (2, 0, 1), (3, 0, 1), (4, 0, 1)])
+
+    def test_key_goes_when_the_last_entry_moves(self):
+        mob, (e,) = self.show("Mob")
+        other, _ = self.h.show("Elsewhere", entries=[{"media_id": 60}])
+        self.library.move_entry(e["id"], other)
+        self.assertIsNone(db.meta(f"v1_progress:{mob['id']}"))
+
+    def test_key_of_another_show_is_not_used(self):
+        # a key left behind by some other path: the show under that id now isn't the migrated one
+        mob = self.show("Mob")[0]["id"]
+        with db.tx() as c:
+            c.execute("DELETE FROM entries WHERE show_id = ?", (mob,))
+            c.execute("INSERT INTO entries(show_id, media_id, kind, season, part, position) VALUES(?, 40, 'season', 1, 1, 0)",
+                      (mob,))
+        for i in (40, 41, 42):
+            self.h.media(i)
+        self.assertEqual(self.sync("Mob", self.chain(40)), [(1, 0, 1), (2, 0, 1), (3, 0, 1)])
+        self.assertIsNone(self.key("Mob"))
+
     def test_watched_since_migration_is_left_alone(self):
         s, (e,) = self.show("Watched since")
         self.library.set_progress(s["id"], [{"entry_id": e["id"], "watched": 2}])

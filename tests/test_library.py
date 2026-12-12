@@ -381,6 +381,17 @@ class Create(Base):
             library.create_show("anime", media_id=51)
         self.assertEqual(e.exception.status, 409)
 
+    def test_slow_anilist_doesnt_hold_up_adding(self):
+        import socket
+        with mock.patch("animus.anilist.gql", side_effect=socket.timeout("timed out")) as g, \
+                mock.patch("sys.stdout", new_callable=__import__("io").StringIO):
+            ch = library.create_show("anime", media_id=77, title="Picked")
+        self.assertLessEqual(g.call_args.kwargs["timeout"], 6)
+        self.assertLessEqual(g.call_args.kwargs["max_wait"], 6)
+        s = ch["shows"][0]
+        self.assertEqual((s["title"], s["entries"][0]["media_id"]), ("Picked", 77))   # the resolver fills it in
+        self.assertTrue(self.wake.called)
+
     def test_create_by_title_and_undo(self):
         ch = library.create_show("manga", title="Berserk")
         s = ch["shows"][0]

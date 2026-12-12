@@ -486,14 +486,18 @@ def _new_show(c, type, title, root=None, aliases=None):
                      (type, title, jdump(aliases or []), root, t, t)).lastrowid
 
 
+LOOKUP_WAIT = 6   # seconds an add or a pick waits for AniList before going on without its data
+
+
 def ensure_media(media_id, show_type):
-    """Make sure a media row exists for an id the page picked (asks AniList once; best effort, the resolver fills it later)."""
+    """Make sure a media row exists for an id the page picked (asks AniList once, briefly; best effort, the resolver
+    fills it in later)."""
     c = db.conn()
     if c.execute("SELECT 1 FROM media WHERE id = ?", (media_id,)).fetchone():
         return
     try:
         q = MANGA_NODE_QUERY if show_type == "manga" else ANIME_NODE_QUERY
-        node = anilist.gql(q, {"id": media_id})
+        node = anilist.gql(q, {"id": media_id}, timeout=LOOKUP_WAIT, max_wait=LOOKUP_WAIT)
     except Exception as e:
         print("media lookup failed:", media_id, e)
         return

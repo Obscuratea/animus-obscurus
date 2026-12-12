@@ -48,8 +48,10 @@ next_slot = [0.0]
 limit_state = {"remaining": None, "reset": 0.0, "paused_until": 0.0}
 
 
-def gql(query, variables, key="Media", background=False, cost=1):
-    """One AniList call, spaced out to stay under their rate limit (retrying on 429)."""
+def gql(query, variables, key="Media", background=False, cost=1, timeout=20, max_wait=None):
+    """One AniList call, spaced out to stay under their rate limit (retrying on 429). A foreground call fails rather
+    than wait out a lockout longer than FOREGROUND_WAIT; with `max_wait`, rather than wait longer than that for its
+    turn at all. `timeout` is per try."""
     body = json.dumps({"query": query, "variables": variables}).encode()
     req = urllib.request.Request(URL, body, {"Content-Type": "application/json", "User-Agent": "anime-list"})
     tries = 6 if background else 3
@@ -65,13 +67,15 @@ def gql(query, variables, key="Media", background=False, cost=1):
                     wait = next_slot[0] - now
                     next_slot[0] = max(now, next_slot[0]) + ANILIST_GAP
                     break
-            if not background and hold > FOREGROUND_WAIT:
+            if not background and hold > (FOREGROUND_WAIT if max_wait is None else max_wait):
                 raise RuntimeError("AniList is busy, try again in a minute")
             time.sleep(min(hold, 5))   # wake now and then: a reset or a fresh count may free us sooner
+        if not background and max_wait is not None and wait > max_wait:
+            raise RuntimeError("AniList is busy, try again in a minute")
         if wait > 0:
             time.sleep(wait)
         try:
-            with urllib.request.urlopen(req, timeout=20) as resp:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
                 note_limit(resp.headers)
                 data = json.load(resp)["data"]
             return data if key is None else data[key]

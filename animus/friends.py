@@ -46,15 +46,30 @@ def remove_friend(name):
 
 # ---- the recs file ----
 
-def _cover_lookup(media_id):
-    try:
-        return anilist.gql("query($id:Int){Media(id:$id){coverImage{large}}}", {"id": media_id})["coverImage"]["large"] or ""
-    except Exception:
+_cover_misses = set()   # media ids AniList gave no cover for in a background push (asked once per run)
+
+
+def _cover_lookup(media_id, background=False):
+    """The cover URL of a media row that has none yet, saved to the row so later exports don't ask again."""
+    if background and media_id in _cover_misses:
         return ""
+    try:
+        url = anilist.gql("query($id:Int){Media(id:$id){coverImage{large}}}", {"id": media_id},
+                          background=background)["coverImage"]["large"] or ""
+    except Exception:
+        url = ""
+    if not url:
+        if background:
+            _cover_misses.add(media_id)
+        return ""
+    with db.tx() as c:
+        c.execute("UPDATE media SET cover_url = ? WHERE id = ? AND (cover_url IS NULL OR cover_url = '')", (url, media_id))
+    return url
 
 
-def export_recs():
-    """(me, doc): my recommended anime as the 1.x recs file. Title = the show's name, id = its first season."""
+def export_recs(background=False):
+    """(me, doc): my recommended anime as the 1.x recs file. Title = the show's name, id = its first season.
+    `background` (the relay push) uses AniList's background tries for missing covers."""
     me = db.setting("me") or "A friend"
     rows = db.conn().execute(
         "SELECT s.title, s.rating, s.root_media, m.year, m.cover_url FROM shows s LEFT JOIN media m ON m.id = s.root_media "
@@ -62,7 +77,7 @@ def export_recs():
     out = []
     for r in rows:
         mid = r["root_media"]
-        cover = (r["cover_url"] or _cover_lookup(mid)) if mid else ""
+        cover = (r["cover_url"] or _cover_lookup(mid, background)) if mid else ""
         out.append({"name": r["title"], "id": mid, "year": r["year"], "rating": clean_rating(r["rating"] or ""),
                     "cover": cover})
     return me, {"app": "animus-recs", "v": 1, "from": me, "items": out}
@@ -141,7 +156,7 @@ def relay_push(force=False):
     """Send my recommendations when they changed (or once a day, so the relay keeps them)."""
     if not db.setting("share") or not db.setting("relay_id"):
         return False
-    _, doc = export_recs()
+    _, doc = export_recs(background=True)
     body = json.dumps(doc, separators=(",", ":")).encode()
     h = hashlib.sha256(body).hexdigest()
     if not force and h == relay_state["hash"] and time.time() - relay_state["pushed"] < 86400:

@@ -18,7 +18,9 @@ _locks_lock = threading.Lock()
 
 
 def covers_dir():
-    d = os.path.join(paths.DATA_DIR or ".", "covers")
+    if not paths.DATA_DIR:
+        raise RuntimeError("the data folder isn't set, so covers have nowhere to go")
+    d = os.path.join(paths.DATA_DIR, "covers")
     os.makedirs(d, exist_ok=True)
     return d
 

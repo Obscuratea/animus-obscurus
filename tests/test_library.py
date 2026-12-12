@@ -5,7 +5,7 @@ import os
 import unittest
 from unittest import mock
 
-from animus import db, library, resolver
+from animus import db, library, resolver, xlsx
 from animus.http import ApiError
 from tests import libhelp as h
 
@@ -34,6 +34,8 @@ class Status(unittest.TestCase):
                 media = {int(k): v for k, v in case["media"].items()}
                 got = library.show_status(case["show"], case["show"]["entries"], media)
                 self.assertEqual(got, case["status"])
+                self.assertEqual(xlsx._status_label(case["show"], case["show"]["entries"], media),
+                                 xlsx.SHEET_STATUS[case["status"]])   # the export uses the same rule
 
 
 class Progress(Base):
@@ -83,7 +85,10 @@ class Progress(Base):
         self.assertEqual(e.exception.status, 404)
         with self.assertRaises(ApiError) as e:
             library.set_progress(sid, [{"entry_id": eid, "watched": -1}])
-        self.assertEqual(e.exception.status, 400)
+        self.assertEqual((e.exception.status, str(e.exception)), (400, "Watched can't be below 0."))
+        with self.assertRaises(ApiError) as e:
+            library.set_progress(sid, [{"entry_id": eid, "watched": library.MAX_COUNT + 1}])
+        self.assertEqual((e.exception.status, str(e.exception)), (400, f"Watched can't be over {library.MAX_COUNT}."))
         with self.assertRaises(ApiError) as e:
             library.set_progress(999, [{"entry_id": eid, "watched": 1}])
         self.assertEqual(e.exception.status, 404)
@@ -158,6 +163,19 @@ class UndoAfterResolver(Base):
         self.assertIn(sid, ch["removed"])
         self.assertIsNone(db.conn().execute("SELECT id FROM entries WHERE media_id = 1").fetchone())
         self.check_movie_kept(ch)
+
+    def test_undo_add_keeps_off_list_entry_with_notes(self):
+        ch = library.create_show("anime", media_id=1)
+        sid = ch["shows"][0]["id"]
+        with db.tx() as c:   # the resolver brought in an extra the user had notes on, not on the list
+            c.execute("UPDATE entries SET show_id = ?, on_list = 0, watched = 0, rating = NULL WHERE id = ?", (sid, self.me))
+            c.execute("DELETE FROM shows WHERE id = ?", (self.movie,))
+        ch = library.undo()
+        self.assertIn(sid, ch["removed"])
+        row = db.conn().execute("SELECT * FROM entries WHERE id = ?", (self.me,)).fetchone()
+        self.assertIsNotNone(row)
+        self.assertEqual(row["notes"], "loved it")
+        self.assertIn(row["show_id"], [s["id"] for s in ch["shows"]])
 
     def test_undo_move_new_after_gather(self):
         h.media(2)

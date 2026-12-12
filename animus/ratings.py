@@ -37,8 +37,10 @@ def jikan_data(mal_id):
         time.sleep(JIKAN_GAP)
         req = urllib.request.Request(f"https://api.jikan.moe/v4/anime/{mal_id}", headers={"User-Agent": "anime-list"})
         try:
-            return json.load(urllib.request.urlopen(req, timeout=6))["data"]
+            with urllib.request.urlopen(req, timeout=6) as r:
+                return json.load(r)["data"]
         except urllib.error.HTTPError as e:
+            e.close()
             if e.code == 404:
                 return None
             pause = float(e.headers.get("Retry-After") or 0) if e.code == 429 else 0
@@ -78,7 +80,8 @@ def kitsu_rating(mal_id):
     with kitsu_lock:
         time.sleep(KITSU_GAP)
         req = urllib.request.Request(url, headers={"Accept": "application/vnd.api+json", "User-Agent": "anime-list"})
-        data = json.load(urllib.request.urlopen(req, timeout=8))
+        with urllib.request.urlopen(req, timeout=8) as r:
+            data = json.load(r)
     for item in data.get("included", []):
         a = item.get("attributes", {})
         text = kitsu_text(a.get("ageRating"), a.get("ageRatingGuide"))

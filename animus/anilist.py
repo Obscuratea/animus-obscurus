@@ -71,9 +71,9 @@ def gql(query, variables, key="Media", background=False, cost=1):
         if wait > 0:
             time.sleep(wait)
         try:
-            resp = urllib.request.urlopen(req, timeout=20)
-            note_limit(resp.headers)
-            data = json.load(resp)["data"]
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                note_limit(resp.headers)
+                data = json.load(resp)["data"]
             return data if key is None else data[key]
         except urllib.error.HTTPError as e:
             note_limit(e.headers)
@@ -82,8 +82,11 @@ def gql(query, variables, key="Media", background=False, cost=1):
                     return json.load(e).get("data") or {}
                 except ValueError:
                     raise e
+                finally:
+                    e.close()
             if e.code != 429 or attempt == tries - 1:
                 raise
+            e.close()
             with rate_lock:   # everyone waits out the lockout, so no one keeps it going by asking again
                 limit_state["paused_until"] = max(limit_state["paused_until"],
                                                   time.time() + float(e.headers.get("Retry-After") or 5))

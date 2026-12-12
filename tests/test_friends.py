@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import contextlib
 import importlib.util
+import io
 import json
 import os
 import tempfile
@@ -108,11 +110,25 @@ class RecsTest(unittest.TestCase):
         with db.tx() as c:
             c.execute("INSERT INTO media(id, type) VALUES(5, 'ANIME')")
             add_show(c, "No cover yet", root=5)
-        with mock.patch.object(friends.anilist, "gql", return_value={"coverImage": {"large": "https://x.test/5.jpg"}}) as g:
-            self.assertEqual(friends.export_recs()[1]["items"][0]["cover"], "https://x.test/5.jpg")
-        g.assert_called_once()
         with mock.patch.object(friends.anilist, "gql", side_effect=RuntimeError("down")):
             self.assertEqual(friends.export_recs()[1]["items"][0]["cover"], "")
+        with mock.patch.object(friends.anilist, "gql", return_value={"coverImage": {"large": "https://x.test/5.jpg"}}) as g:
+            self.assertEqual(friends.export_recs()[1]["items"][0]["cover"], "https://x.test/5.jpg")
+            self.assertEqual(friends.export_recs()[1]["items"][0]["cover"], "https://x.test/5.jpg")   # saved: no new call
+        g.assert_called_once()
+        self.assertFalse(g.call_args.kwargs.get("background"))
+        self.assertEqual(db.conn().execute("SELECT cover_url FROM media WHERE id = 5").fetchone()[0], "https://x.test/5.jpg")
+
+    def test_relay_push_looks_up_covers_in_the_background(self):
+        with db.tx() as c:
+            c.execute("INSERT INTO media(id, type) VALUES(6, 'ANIME')")
+            add_show(c, "No cover either", root=6)
+        friends._cover_misses.clear()
+        with mock.patch.object(friends.anilist, "gql", side_effect=RuntimeError("down")) as g:
+            friends.export_recs(background=True)
+            friends.export_recs(background=True)   # a miss is asked once per run
+        g.assert_called_once()
+        self.assertTrue(g.call_args.kwargs["background"])
 
 
 def load_mock_relay():
@@ -211,8 +227,10 @@ class RelayTest(unittest.TestCase):
 
     def test_unreachable(self):
         db.put_setting("me", "Sam")
-        with mock.patch.dict(os.environ, {"ANIMUS_RELAY": "http://127.0.0.1:9"}):
+        with mock.patch.dict(os.environ, {"ANIMUS_RELAY": "http://127.0.0.1:9"}), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
             status, body = self.post("/api/relay/share", {"on": True})
+        self.assertIn("sharing service unreachable", out.getvalue())
         self.assertEqual(status, 400)
         self.assertTrue(body["error"].startswith("couldn't reach the sharing service: "))
         self.assertFalse(friends.relay_status()["sharing"])   # turned back off

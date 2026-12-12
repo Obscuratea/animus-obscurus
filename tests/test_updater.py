@@ -334,6 +334,21 @@ class UpdateApiTest(unittest.TestCase):
         self.assertEqual(json.loads(resp.body), {"error": "There's no older version to go back to."})
         restart.assert_not_called()
 
+    def test_second_update_while_one_runs_is_409(self):
+        write(self.tmp.name, ".update-backup/server.py", 'VERSION = "1.6.1"\n')
+        with mock.patch.object(updater.paths, "APP_ROOT", self.tmp.name), \
+                mock.patch.object(updater, "restart_soon") as restart:
+            with updater.swap_lock:
+                for path in ("/api/update/apply", "/api/update/rollback"):
+                    resp = self.call("POST", path)
+                    self.assertEqual((resp.status, json.loads(resp.body)), (409, {"error": "An update is already running."}))
+                with self.assertRaises(updater.Busy):
+                    updater.apply_update(self.tmp.name)
+                restart.assert_not_called()
+                self.assertTrue(os.path.exists(os.path.join(self.tmp.name, ".update-backup", "server.py")))
+            resp = self.call("POST", "/api/update/rollback")   # the lock is free again
+            self.assertEqual(resp.status, 200)
+
     def test_rollback_restarts(self):
         write(self.tmp.name, ".update-backup/server.py", 'VERSION = "1.6.1"\n')
         with mock.patch.object(updater.paths, "APP_ROOT", self.tmp.name), \

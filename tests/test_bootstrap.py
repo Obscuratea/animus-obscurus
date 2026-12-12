@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import http.client
 import importlib.util
+import io
 import json
 import os
 import shutil
@@ -55,6 +56,10 @@ class BootstrapTest(unittest.TestCase):
         tu.write(self.root, "data/settings.json", '{"search": ""}')
         self.server = load_server()
         self.release = None
+        self.out = io.StringIO()   # the bootstrap prints its progress; keep the test output clean
+        quiet = mock.patch("sys.stdout", self.out)
+        quiet.start()
+        self.addCleanup(quiet.stop)
 
     def tearDown(self):
         if self.release:

@@ -99,7 +99,7 @@ async function importList(format, nav) {
 async function restoreBackup() {
   const f = await pickFile(".zip,application/zip");
   if (!f) return;
-  if (!await confirmAsk(`Replace your whole list with “${f.name}”?\nYour current list is kept next to it as a copy first.`, { okText: "Restore", danger: true })) return;
+  if (!await confirmAsk(`Replace your whole list with “${f.name}”?\nYour current list is saved as animus.db.before-restore in your data folder first.`, { okText: "Restore", danger: true })) return;
   try {
     const d = await api.restore(f);
     await Promise.all([reloadLibraries(), loadSettings(), loadFriends()]);
@@ -113,8 +113,8 @@ async function bringInFolder() {
   toast("Bringing it in…");
   try {
     const r = await api.migrate(folder.trim());
-    await Promise.all([reloadLibraries(), loadSettings(), loadFriends()]);
     if (r.ok === false) return toast(r.error || "That didn't work. Nothing was changed", { error: true });
+    await Promise.all([reloadLibraries(), loadSettings(), loadFriends()]);
     toast(`Brought in ${plural(r.shows || 0, "show")}` + (r.manga ? ` and ${r.manga} manga` : "") + (r.skipped ? `. ${r.skipped} were already here` : ""));
   } catch (e) { toast(e.message, { error: true }); }
 }

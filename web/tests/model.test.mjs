@@ -189,3 +189,10 @@ test("status labels for both types", () => {
   assert.equal(STATUS_LABELS.manga.plan, "Plan to read");
   assert.equal(STATUS_LABELS.anime.caught, "Caught up");
 });
+
+import { listIds } from "../js/model.js";
+test("listIds: media ids of every entry, unmatched ones skipped", () => {
+  const ids = listIds([{ entries: [{ media_id: 5 }, { media_id: null }] }, { entries: [{ media_id: 9 }, { media_id: 5 }] }]);
+  assert.deepEqual([...ids].sort(), [5, 9]);
+  assert.equal(listIds([]).size, 0);
+});

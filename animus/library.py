@@ -136,7 +136,7 @@ def _latest_undoable(c):
 def event_json(row, latest_id=None):
     return {"id": row["id"], "t": row["t"], "show_id": row["show_id"], "show_type": row["show_type"],
             "show_title": row["show_title"], "entry_id": row["entry_id"], "media_id": row["media_id"], "kind": row["kind"],
-            "label": row["label"], "delta": row["delta"], "source": row["source"],
+            "label": row["label"], "delta": row["delta"], "source": row["source"], "undone": bool(row["undone"]),
             "undoable": bool(latest_id is not None and row["id"] == latest_id and row["source"] == "app"
                              and not row["undone"] and row["before"] is not None)}
 
@@ -167,14 +167,18 @@ def list_shows(type):
 
 
 def all_ids():
-    """Every media id on the list, plus everything their seasons link to (for "On your list" in Discover)."""
+    """Every anime media id on the list, plus everything their seasons link to (for "On your list" in Discover).
+    Manga ids are left out: anime and manga ids are separate id spaces."""
     c = db.conn()
-    ids = [r[0] for r in c.execute("SELECT DISTINCT media_id FROM entries WHERE media_id IS NOT NULL")]
+    ids = [r[0] for r in c.execute("SELECT DISTINCT e.media_id FROM entries e JOIN shows s ON s.id = e.show_id "
+                                   "WHERE e.media_id IS NOT NULL AND s.type = 'anime'")]
     out = dict.fromkeys(ids)
     for r in c.execute("SELECT m.relations FROM media m WHERE m.id IN "
-                       "(SELECT media_id FROM entries WHERE kind = 'season' AND media_id IS NOT NULL)"):
+                       "(SELECT e.media_id FROM entries e JOIN shows s ON s.id = e.show_id "
+                       "WHERE e.kind = 'season' AND e.media_id IS NOT NULL AND s.type = 'anime')"):
         for rel in jget(r[0], []):
-            out.setdefault(rel["id"])
+            if rel.get("format") not in ("MANGA", "NOVEL", "ONE_SHOT"):   # manga-side relations are another id space
+                out.setdefault(rel["id"])
     return list(out)
 
 

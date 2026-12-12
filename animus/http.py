@@ -9,6 +9,8 @@ import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, unquote, urlparse
 
+from . import db
+
 ROUTES = []   # [(method, compiled pattern, converters, handler)] in registration order
 CONVERTERS = {"int": (r"\d+", int), "str": (r"[^/]+", str), "path": (r".+", str)}
 
@@ -116,6 +118,12 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     def _handle(self):
+        try:
+            self._answer()
+        finally:
+            db.close()   # every request runs on its own thread: close its connection, or one leaks per request
+
+    def _answer(self):
         url = urlparse(self.path)
         query = {k: v[0] for k, v in parse_qs(url.query, keep_blank_values=True).items()}
         try:

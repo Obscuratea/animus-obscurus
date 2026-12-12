@@ -1,0 +1,48 @@
+/* Special looks (gear → Special look): big style changes. Palettes come from LOOKS in web/js/theme.js; this file holds the structure.
+   Views: a list card is `.card` (1.x `li`) with `.cover`, `.name`, `.ctrl`, `.blk`, `a.play`; `.fresh` marks new episodes. */
+.looks { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin: 16px 0; }
+.lookopt { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; padding: 12px 14px; border-radius: 18px; background: var(--raised); }
+.lookopt.on { box-shadow: 0 0 0 2px var(--accent); }
+.lookopt small { color: var(--dim); font-weight: 400; }
+.lk-sw { display: flex; gap: 4px; } .lk-sw i { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1px #0003; }
+.lookpick { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; cursor: pointer; }
+.lookpick input { width: 18px; height: 18px; padding: 0; accent-color: var(--accent); }
+
+html[data-look] *:not(img):not(svg):not(path):not(.dot):not(.mascot) { border-radius: var(--lk-r) !important; }
+html[data-look] .card, html[data-look] .menu, html[data-look] .modal .panel, html[data-look] .gearpanel, html[data-look] .shelf, html[data-look] .tabs,
+html[data-look] input:not([type=checkbox]):not([type=radio]), html[data-look] .bar button, html[data-look] .addbtn, html[data-look] .ctrl button,
+html[data-look] .blk, html[data-look] a.play, html[data-look] .fab { border: var(--lk-bw) solid var(--lk-line) !important; }
+html[data-look] .card, html[data-look] .menu, html[data-look] .modal .panel, html[data-look] .gearpanel { backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: var(--lk-shadow); }
+html[data-look] .card:hover { transform: translate(-2px, -2px); box-shadow: var(--lk-shadow-hover); }
+html[data-look] .wordmark { letter-spacing: var(--lk-track); }
+html[data-look] .logo { filter: none; }
+
+/* Paper / Manga: ink on cream, halftone dots, hard shadows, one red spot colour */
+html[data-look=paper] { --lk-r: 0px; --lk-bw: 2px; --lk-line: #111; --lk-track: .04em; --lk-shadow: 4px 4px 0 #111; --lk-shadow-hover: 7px 7px 0 #111; }
+html[data-look=paper] body { background-image: radial-gradient(#11111122 1.2px, transparent 1.6px); background-size: 7px 7px; background-attachment: fixed; }
+html[data-look=paper] .wordmark { background: none; color: #111; -webkit-text-fill-color: #111; text-shadow: 4px 4px 0 var(--mat-accent); font-family: Impact, "Arial Narrow Bold", "Arial Black", sans-serif; font-weight: 900; }
+html[data-look=paper] .tabs .thumb { box-shadow: 3px 3px 0 var(--mat-accent); }
+html[data-look=paper] .card .cover img { filter: grayscale(1) contrast(1.15); }
+html[data-look=paper] .card:hover .cover img, html[data-look=paper] .card.fresh .cover img { filter: none; }
+html[data-look=paper] h2, html[data-look=paper] .name { font-family: Impact, "Arial Narrow Bold", "Arial Black", sans-serif; letter-spacing: .02em; font-weight: 700; }
+
+/* Neon Tokyo: dark blue-black, glowing pink and cyan edges */
+html[data-look=neon] { --lk-r: 6px; --lk-bw: 1px; --lk-line: #ff3cc7; --lk-track: .12em; --lk-shadow: 0 0 0 1px #19f0ff44, 0 0 18px #ff3cc733; --lk-shadow-hover: 0 0 0 1px #19f0ff, 0 0 26px #ff3cc7aa; }
+html[data-look=neon] body { background-image: linear-gradient(#19f0ff0d 1px, transparent 1px), linear-gradient(90deg, #19f0ff0d 1px, transparent 1px), radial-gradient(ellipse at 20% 0, #ff3cc722, transparent 55%), radial-gradient(ellipse at 90% 100%, #19f0ff1f, transparent 55%);
+  background-size: 46px 46px, 46px 46px, auto, auto; background-attachment: fixed; }
+html[data-look=neon] .wordmark { text-shadow: 0 0 22px #ff3cc788; text-transform: uppercase; }
+html[data-look=neon] .name, html[data-look=neon] .tabs button, html[data-look=neon] .bar button { text-transform: uppercase; letter-spacing: .06em; }
+html[data-look=neon] .card, html[data-look=neon] .bar button, html[data-look=neon] .blk, html[data-look=neon] input:not([type=checkbox]):not([type=radio]) { border-color: #ff3cc799 !important; }
+html[data-look=neon] .blk, html[data-look=neon] .addbtn, html[data-look=neon] .ctrl button:hover { box-shadow: 0 0 12px #ff3cc766; }
+html[data-look=neon] .tabs .thumb { box-shadow: 0 0 16px #ff3cc788; }
+
+/* Retro 90s anime: cream paper, navy outlines, sticker buttons, sunburst + scanlines */
+html[data-look=retro] { --lk-r: 14px; --lk-bw: 3px; --lk-line: #1d1b3a; --lk-track: .02em; --lk-shadow: 5px 5px 0 #1d1b3a; --lk-shadow-hover: 8px 8px 0 #1d1b3a; }
+html[data-look=retro] body { background-image: repeating-conic-gradient(from 0deg at 50% -10%, #ffd23f33 0deg 6deg, transparent 6deg 12deg); background-attachment: fixed; }
+html[data-look=retro] body::after { content: ""; position: fixed; inset: 0; z-index: 40; pointer-events: none; background: repeating-linear-gradient(0deg, #0000 0 2px, #1d1b3a0d 2px 3px); }
+html[data-look=retro] .wordmark { background: none; color: #ee2e6b; -webkit-text-fill-color: #ee2e6b; -webkit-text-stroke: 3px #1d1b3a; paint-order: stroke fill; text-shadow: 5px 5px 0 #1d1b3a; font-family: "Arial Black", "Trebuchet MS", sans-serif; font-weight: 900; }
+html[data-look=retro] .card:nth-child(odd) { transform: rotate(-.5deg); }
+html[data-look=retro] .card:nth-child(even) { transform: rotate(.5deg); }
+html[data-look=retro] .card:hover { transform: translate(-2px, -2px) rotate(0); }
+html[data-look=retro] .name, html[data-look=retro] button { font-weight: 800; }
+html[data-look=retro] .tabs .thumb { box-shadow: 0 0 0 3px #1d1b3a; }

@@ -1,0 +1,2254 @@
+[
+ {
+  "name": "override hold wins over progress",
+  "show": {
+   "id": 1,
+   "type": "anime",
+   "title": "Held",
+   "aliases": [],
+   "root": 11,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": "hold",
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 101,
+     "media_id": 11,
+     "kind": "season",
+     "season": 1,
+     "part": 1,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 5,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {
+   "11": {
+    "id": 11,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "FINISHED",
+    "titles": {
+     "en": "Show 11",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 12,
+    "released": 12,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/11",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   }
+  },
+  "status": "hold",
+  "posText": {
+   "season": "E5 / 12",
+   "overall": "Ep 5 / 12"
+  }
+ },
+ {
+  "name": "override dropped wins over progress",
+  "show": {
+   "id": 2,
+   "type": "anime",
+   "title": "Dropped",
+   "aliases": [],
+   "root": 21,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": "dropped",
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 102,
+     "media_id": 21,
+     "kind": "season",
+     "season": 1,
+     "part": 1,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 3,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {
+   "21": {
+    "id": 21,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "FINISHED",
+    "titles": {
+     "en": "Show 21",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 12,
+    "released": 12,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/21",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   }
+  },
+  "status": "dropped",
+  "posText": {
+   "season": "E3 / 12",
+   "overall": "Ep 3 / 12"
+  }
+ },
+ {
+  "name": "override finished with unknown lengths",
+  "show": {
+   "id": 3,
+   "type": "anime",
+   "title": "Old favourite",
+   "aliases": [],
+   "root": 31,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": "finished",
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 103,
+     "media_id": 31,
+     "kind": "season",
+     "season": 1,
+     "part": 1,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 0,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {
+   "31": {
+    "id": 31,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "FINISHED",
+    "titles": {
+     "en": "Show 31",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": null,
+    "released": null,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/31",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   }
+  },
+  "status": "finished",
+  "posText": {
+   "season": "E0",
+   "overall": "Ep 0"
+  }
+ },
+ {
+  "name": "upcoming: nothing watched, nothing out",
+  "show": {
+   "id": 4,
+   "type": "anime",
+   "title": "Soon",
+   "aliases": [],
+   "root": 41,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": null,
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 104,
+     "media_id": 41,
+     "kind": "season",
+     "season": 1,
+     "part": 1,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 0,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {
+   "41": {
+    "id": 41,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "NOT_YET_RELEASED",
+    "titles": {
+     "en": "Show 41",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 12,
+    "released": null,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/41",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   }
+  },
+  "status": "upcoming",
+  "posText": {
+   "season": "E0",
+   "overall": "Ep 0"
+  }
+ },
+ {
+  "name": "upcoming ignores optional entries that are out",
+  "show": {
+   "id": 5,
+   "type": "anime",
+   "title": "Sequel soon",
+   "aliases": [],
+   "root": 51,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": null,
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 105,
+     "media_id": 51,
+     "kind": "season",
+     "season": 1,
+     "part": 1,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 0,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    },
+    {
+     "id": 106,
+     "media_id": 52,
+     "kind": "ova",
+     "season": null,
+     "part": null,
+     "position": 1,
+     "counted": false,
+     "on_list": false,
+     "user_placed": false,
+     "watched": 0,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {
+   "51": {
+    "id": 51,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "NOT_YET_RELEASED",
+    "titles": {
+     "en": "Show 51",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 12,
+    "released": null,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/51",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   },
+   "52": {
+    "id": 52,
+    "type": "ANIME",
+    "format": "OVA",
+    "status": "FINISHED",
+    "titles": {
+     "en": "Show 52",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 2,
+    "released": 2,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/52",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   }
+  },
+  "status": "upcoming",
+  "posText": {
+   "season": "E0",
+   "overall": "Ep 0"
+  }
+ },
+ {
+  "name": "plan: out but nothing watched",
+  "show": {
+   "id": 6,
+   "type": "anime",
+   "title": "Later",
+   "aliases": [],
+   "root": 61,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": null,
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 107,
+     "media_id": 61,
+     "kind": "season",
+     "season": 1,
+     "part": 1,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 0,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {
+   "61": {
+    "id": 61,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "FINISHED",
+    "titles": {
+     "en": "Show 61",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 12,
+    "released": 12,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/61",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   }
+  },
+  "status": "plan",
+  "posText": {
+   "season": "E0 / 12",
+   "overall": "Ep 0 / 12"
+  }
+ },
+ {
+  "name": "plan: one season out, the next not out yet",
+  "show": {
+   "id": 23,
+   "type": "anime",
+   "title": "Mixed",
+   "aliases": [],
+   "root": 231,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": null,
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 108,
+     "media_id": 231,
+     "kind": "season",
+     "season": 1,
+     "part": 1,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 0,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    },
+    {
+     "id": 109,
+     "media_id": 232,
+     "kind": "season",
+     "season": 2,
+     "part": 1,
+     "position": 1,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 0,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {
+   "231": {
+    "id": 231,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "FINISHED",
+    "titles": {
+     "en": "Show 231",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 12,
+    "released": 12,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/231",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   },
+   "232": {
+    "id": 232,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "NOT_YET_RELEASED",
+    "titles": {
+     "en": "Show 232",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 12,
+    "released": null,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/232",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   }
+  },
+  "status": "plan",
+  "posText": {
+   "season": "S1 · E0 / 12",
+   "overall": "Ep 0 / 12"
+  }
+ },
+ {
+  "name": "plan: no counted entries",
+  "show": {
+   "id": 7,
+   "type": "anime",
+   "title": "Only extras",
+   "aliases": [],
+   "root": 71,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": null,
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 110,
+     "media_id": 71,
+     "kind": "movie",
+     "season": null,
+     "part": null,
+     "position": 0,
+     "counted": false,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 1,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {
+   "71": {
+    "id": 71,
+    "type": "ANIME",
+    "format": "MOVIE",
+    "status": "FINISHED",
+    "titles": {
+     "en": "Show 71",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 1,
+    "released": 1,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/71",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   }
+  },
+  "status": "plan",
+  "posText": {
+   "season": "Nothing to track",
+   "overall": "Nothing to track"
+  }
+ },
+ {
+  "name": "watching: second season in progress",
+  "show": {
+   "id": 8,
+   "type": "anime",
+   "title": "Two seasons",
+   "aliases": [],
+   "root": 81,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": null,
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 111,
+     "media_id": 81,
+     "kind": "season",
+     "season": 1,
+     "part": 1,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 12,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    },
+    {
+     "id": 112,
+     "media_id": 82,
+     "kind": "season",
+     "season": 2,
+     "part": 1,
+     "position": 1,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 5,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {
+   "81": {
+    "id": 81,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "FINISHED",
+    "titles": {
+     "en": "Show 81",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 12,
+    "released": 12,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/81",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   },
+   "82": {
+    "id": 82,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "FINISHED",
+    "titles": {
+     "en": "Show 82",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 12,
+    "released": 12,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/82",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   }
+  },
+  "status": "watching",
+  "posText": {
+   "season": "S2 · E5 / 12",
+   "overall": "Ep 17 / 24"
+  }
+ },
+ {
+  "name": "watching: split cour counts as one season",
+  "show": {
+   "id": 9,
+   "type": "anime",
+   "title": "Split",
+   "aliases": [],
+   "root": 91,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": null,
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 113,
+     "media_id": 91,
+     "kind": "season",
+     "season": 1,
+     "part": 1,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 12,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    },
+    {
+     "id": 114,
+     "media_id": 92,
+     "kind": "season",
+     "season": 1,
+     "part": 2,
+     "position": 1,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 3,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {
+   "91": {
+    "id": 91,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "FINISHED",
+    "titles": {
+     "en": "Show 91",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 12,
+    "released": 12,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/91",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   },
+   "92": {
+    "id": 92,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "FINISHED",
+    "titles": {
+     "en": "Show 92",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 11,
+    "released": 11,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/92",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   }
+  },
+  "status": "watching",
+  "posText": {
+   "season": "E15 / 23",
+   "overall": "Ep 15 / 23"
+  }
+ },
+ {
+  "name": "watching: unknown length with episodes watched",
+  "show": {
+   "id": 10,
+   "type": "anime",
+   "title": "Long runner",
+   "aliases": [],
+   "root": 101,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": null,
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 115,
+     "media_id": 101,
+     "kind": "season",
+     "season": 1,
+     "part": 1,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 3,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {
+   "101": {
+    "id": 101,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "RELEASING",
+    "titles": {
+     "en": "Show 101",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": null,
+    "released": null,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/101",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   }
+  },
+  "status": "watching",
+  "posText": {
+   "season": "E3",
+   "overall": "Ep 3"
+  }
+ },
+ {
+  "name": "caught up on an airing season",
+  "show": {
+   "id": 11,
+   "type": "anime",
+   "title": "Weekly",
+   "aliases": [],
+   "root": 111,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": null,
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 116,
+     "media_id": 111,
+     "kind": "season",
+     "season": 1,
+     "part": 1,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 6,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {
+   "111": {
+    "id": 111,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "RELEASING",
+    "titles": {
+     "en": "Show 111",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 12,
+    "released": 6,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": {
+     "episode": 7,
+     "at": 1793973600
+    },
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/111",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   }
+  },
+  "status": "caught",
+  "posText": {
+   "season": "E6 / 6 so far",
+   "overall": "Ep 6 / 6"
+  }
+ },
+ {
+  "name": "watching: behind on an airing season",
+  "show": {
+   "id": 12,
+   "type": "anime",
+   "title": "Weekly behind",
+   "aliases": [],
+   "root": 121,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": null,
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 117,
+     "media_id": 121,
+     "kind": "season",
+     "season": 1,
+     "part": 1,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 4,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {
+   "121": {
+    "id": 121,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "RELEASING",
+    "titles": {
+     "en": "Show 121",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 12,
+    "released": 6,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": {
+     "episode": 7,
+     "at": 1793973600
+    },
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/121",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   }
+  },
+  "status": "watching",
+  "posText": {
+   "season": "E4 / 6 so far",
+   "overall": "Ep 4 / 6"
+  }
+ },
+ {
+  "name": "caught up with an announced season",
+  "show": {
+   "id": 13,
+   "type": "anime",
+   "title": "Season 2 announced",
+   "aliases": [],
+   "root": 131,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": null,
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 118,
+     "media_id": 131,
+     "kind": "season",
+     "season": 1,
+     "part": 1,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 12,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    },
+    {
+     "id": 119,
+     "media_id": 132,
+     "kind": "season",
+     "season": 2,
+     "part": 1,
+     "position": 1,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 0,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {
+   "131": {
+    "id": 131,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "FINISHED",
+    "titles": {
+     "en": "Show 131",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 12,
+    "released": 12,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/131",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   },
+   "132": {
+    "id": 132,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "NOT_YET_RELEASED",
+    "titles": {
+     "en": "Show 132",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 12,
+    "released": null,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/132",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   }
+  },
+  "status": "caught",
+  "posText": {
+   "season": "S1 · E12 / 12",
+   "overall": "Ep 12 / 12"
+  }
+ },
+ {
+  "name": "finished: every counted entry done",
+  "show": {
+   "id": 14,
+   "type": "anime",
+   "title": "Done",
+   "aliases": [],
+   "root": 141,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": null,
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 120,
+     "media_id": 141,
+     "kind": "season",
+     "season": 1,
+     "part": 1,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 12,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    },
+    {
+     "id": 121,
+     "media_id": 142,
+     "kind": "season",
+     "season": 2,
+     "part": 1,
+     "position": 1,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 12,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    },
+    {
+     "id": 122,
+     "media_id": 143,
+     "kind": "movie",
+     "season": null,
+     "part": null,
+     "position": 2,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 1,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {
+   "141": {
+    "id": 141,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "FINISHED",
+    "titles": {
+     "en": "Show 141",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 12,
+    "released": 12,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/141",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   },
+   "142": {
+    "id": 142,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "FINISHED",
+    "titles": {
+     "en": "Show 142",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 12,
+    "released": 12,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/142",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   },
+   "143": {
+    "id": 143,
+    "type": "ANIME",
+    "format": "MOVIE",
+    "status": "FINISHED",
+    "titles": {
+     "en": "Show 143",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 1,
+    "released": 1,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/143",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   }
+  },
+  "status": "finished",
+  "posText": {
+   "season": "S2 · E12 / 12",
+   "overall": "Ep 24 / 24"
+  }
+ },
+ {
+  "name": "finished: optional entries are ignored",
+  "show": {
+   "id": 15,
+   "type": "anime",
+   "title": "With OVAs",
+   "aliases": [],
+   "root": 151,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": null,
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 123,
+     "media_id": 151,
+     "kind": "season",
+     "season": 1,
+     "part": 1,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 12,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    },
+    {
+     "id": 124,
+     "media_id": 152,
+     "kind": "ova",
+     "season": null,
+     "part": null,
+     "position": 1,
+     "counted": false,
+     "on_list": false,
+     "user_placed": false,
+     "watched": 0,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    },
+    {
+     "id": 125,
+     "media_id": 153,
+     "kind": "special",
+     "season": null,
+     "part": null,
+     "position": 2,
+     "counted": false,
+     "on_list": false,
+     "user_placed": false,
+     "watched": 0,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {
+   "151": {
+    "id": 151,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "FINISHED",
+    "titles": {
+     "en": "Show 151",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 12,
+    "released": 12,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/151",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   },
+   "152": {
+    "id": 152,
+    "type": "ANIME",
+    "format": "OVA",
+    "status": "FINISHED",
+    "titles": {
+     "en": "Show 152",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 2,
+    "released": 2,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/152",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   },
+   "153": {
+    "id": 153,
+    "type": "ANIME",
+    "format": "SPECIAL",
+    "status": "NOT_YET_RELEASED",
+    "titles": {
+     "en": "Show 153",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 12,
+    "released": null,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/153",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   }
+  },
+  "status": "finished",
+  "posText": {
+   "season": "E12 / 12",
+   "overall": "Ep 12 / 12"
+  }
+ },
+ {
+  "name": "movie not watched yet",
+  "show": {
+   "id": 16,
+   "type": "anime",
+   "title": "A movie",
+   "aliases": [],
+   "root": 161,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": null,
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 126,
+     "media_id": 161,
+     "kind": "movie",
+     "season": null,
+     "part": null,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 0,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {
+   "161": {
+    "id": 161,
+    "type": "ANIME",
+    "format": "MOVIE",
+    "status": "FINISHED",
+    "titles": {
+     "en": "Show 161",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 1,
+    "released": 1,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/161",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   }
+  },
+  "status": "plan",
+  "posText": {
+   "season": "Not watched",
+   "overall": "Not watched"
+  }
+ },
+ {
+  "name": "manga finished and fully read",
+  "show": {
+   "id": 17,
+   "type": "manga",
+   "title": "Read it all",
+   "aliases": [],
+   "root": 171,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": null,
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 127,
+     "media_id": 171,
+     "kind": "manga",
+     "season": null,
+     "part": null,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 100,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {
+   "171": {
+    "id": 171,
+    "type": "MANGA",
+    "format": "MANGA",
+    "status": "FINISHED",
+    "titles": {
+     "en": "Manga 171",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": null,
+    "released": null,
+    "chapters": 100,
+    "volumes": 10,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/manga/171",
+    "year": 2015,
+    "start": {
+     "year": 2015,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   }
+  },
+  "status": "finished",
+  "posText": {
+   "season": "Ch 100 / 100",
+   "overall": "Ch 100 / 100"
+  }
+ },
+ {
+  "name": "manga finished, partly read",
+  "show": {
+   "id": 18,
+   "type": "manga",
+   "title": "Halfway",
+   "aliases": [],
+   "root": 181,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": null,
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 128,
+     "media_id": 181,
+     "kind": "manga",
+     "season": null,
+     "part": null,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 40,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {
+   "181": {
+    "id": 181,
+    "type": "MANGA",
+    "format": "MANGA",
+    "status": "FINISHED",
+    "titles": {
+     "en": "Manga 181",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": null,
+    "released": null,
+    "chapters": 100,
+    "volumes": 10,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/manga/181",
+    "year": 2015,
+    "start": {
+     "year": 2015,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   }
+  },
+  "status": "watching",
+  "posText": {
+   "season": "Ch 40 / 100",
+   "overall": "Ch 40 / 100"
+  }
+ },
+ {
+  "name": "manga ongoing: chapter count is not a total",
+  "show": {
+   "id": 19,
+   "type": "manga",
+   "title": "Ongoing",
+   "aliases": [],
+   "root": 191,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": null,
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 129,
+     "media_id": 191,
+     "kind": "manga",
+     "season": null,
+     "part": null,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 40,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {
+   "191": {
+    "id": 191,
+    "type": "MANGA",
+    "format": "MANGA",
+    "status": "RELEASING",
+    "titles": {
+     "en": "Manga 191",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": null,
+    "released": null,
+    "chapters": 150,
+    "volumes": 10,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/manga/191",
+    "year": 2015,
+    "start": {
+     "year": 2015,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   }
+  },
+  "status": "watching",
+  "posText": {
+   "season": "Ch 40",
+   "overall": "Ch 40"
+  }
+ },
+ {
+  "name": "manga ongoing, nothing read",
+  "show": {
+   "id": 20,
+   "type": "manga",
+   "title": "Ongoing unread",
+   "aliases": [],
+   "root": 201,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": null,
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 130,
+     "media_id": 201,
+     "kind": "manga",
+     "season": null,
+     "part": null,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 0,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {
+   "201": {
+    "id": 201,
+    "type": "MANGA",
+    "format": "MANGA",
+    "status": "RELEASING",
+    "titles": {
+     "en": "Manga 201",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": null,
+    "released": null,
+    "chapters": null,
+    "volumes": 10,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/manga/201",
+    "year": 2015,
+    "start": {
+     "year": 2015,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   }
+  },
+  "status": "plan",
+  "posText": {
+   "season": "Ch 0",
+   "overall": "Ch 0"
+  }
+ },
+ {
+  "name": "unmatched only, nothing watched",
+  "show": {
+   "id": 21,
+   "type": "anime",
+   "title": "Typed name",
+   "aliases": [],
+   "root": null,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": null,
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 131,
+     "media_id": null,
+     "kind": "other",
+     "season": null,
+     "part": null,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 0,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "Typed name",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {},
+  "status": "plan",
+  "posText": {
+   "season": "E0",
+   "overall": "E0"
+  }
+ },
+ {
+  "name": "unmatched only, some watched",
+  "show": {
+   "id": 22,
+   "type": "anime",
+   "title": "Typed name 2",
+   "aliases": [],
+   "root": null,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": null,
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 132,
+     "media_id": null,
+     "kind": "other",
+     "season": null,
+     "part": null,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 4,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "Typed name 2",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {},
+  "status": "watching",
+  "posText": {
+   "season": "E4",
+   "overall": "E4"
+  }
+ }
+]

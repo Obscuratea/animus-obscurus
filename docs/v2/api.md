@@ -215,7 +215,7 @@ Library (new):
 | Method | Path | Body / query | Response |
 |---|---|---|---|
 | GET | `/api/library` | `type=anime\|manga` | `{"shows": [Show], "media": {id: Media}, "resolve": Resolve}` |
-| GET | `/api/status` | | `{"version", "resolve": Resolve, "migration": MigrationReport \| null, "data_dir"}` |
+| GET | `/api/status` | | `{"version", "resolve": Resolve, "migration": MigrationReport \| null, "has_shows": bool, "data_dir"}`. `migration` is the first-start migration's report; the page shows the failure screen only while `has_shows` is false |
 | GET | `/api/ids` | | `[int]` every media id in any anime entry plus every relation id of season media (anime only; for "On your list") |
 | POST | `/api/shows` | `{"type", "media_id"?, "title"?}` | Change (show created at once with one entry; chain filled in by the resolver) |
 | PATCH | `/api/shows/<id>` | any of `title, aliases, pinned, rec, rating, notes, with, override, cover_url` | Change |
@@ -231,7 +231,7 @@ Library (new):
 | POST | `/api/import` | `{"format": "mal"\|"animeplanet", "text"}` (MAL `.gz` is unzipped by the page) | `{"added", "merged", "skipped", "wont", "events", "note"}` |
 | GET | `/api/export.xlsx` | `type=anime\|manga` | xlsx download, 1.x sheet columns |
 | POST | `/api/update/rollback` | | `{ok}` then restart; 409 `{error}` when there is no `.update-backup` or an update is already running |
-| POST | `/api/migrate` | `{"folder"}` (bring in an older Animus folder) | `MigrationReport` |
+| POST | `/api/migrate` | `{"folder"}` (bring in an older Animus folder) | `MigrationReport`. Not kept for `/api/status`, unless it is "Try again" for a failed first-start migration of that folder |
 
 Kept from 1.x (same shapes unless noted): `GET /api/settings`, `PUT /api/settings` (same keys and validation; also `layout`, `titleLang` are now saved server-side too), `GET /api/random`, `GET /api/discover`, `GET /api/calendar`, `GET /api/find`, `GET /api/img?url=`, `GET /api/cover?media=<id>` (was `?name=`), `GET /api/mascots`, `GET /assets/<file>`, `GET /api/about`, `GET /api/update`, `POST /api/update/check`, `POST /api/update/apply` (409 while another apply or rollback runs), `GET /api/changelog`, `GET /api/friends`, `POST /api/friends/remove`, `GET /api/relay`, `POST /api/relay/share|follow|sync`, `GET /api/recs/export`, `POST /api/recs/import`, `GET /api/backup` (zip now holds `animus.db` + `about.txt`), `POST /api/restore` (accepts a 2.0 or a 1.x backup), `GET /api/manga/browse`, `GET /api/manga/random`.
 Gone: `/api/items`, `/api/known`, `/api/seasons`, `/api/info`, `/api/history*`, `/api/rename`, `/api/match/ok`, `/api/cover` POST, `/api/search`, `/api/manga/items|known|search|pick|rename` (replaced above).

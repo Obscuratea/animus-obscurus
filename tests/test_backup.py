@@ -154,5 +154,52 @@ class Endpoints(Base):
         self.assertEqual(paths.legacy_dir(app, self.data), None)   # renamed: it won't be picked up again
 
 
+class BringInFailure(Base):
+    """A failed "Bring in an older Animus folder" answers with its error only; it doesn't lock the page (final review C2)."""
+
+    def bad_folder(self):
+        bad = os.path.join(self.tmp.name, "bad")
+        os.makedirs(bad)
+        with open(os.path.join(bad, migrate.ANIME_SHEET), "wb") as f:
+            f.write(b"not a zip")
+        return bad
+
+    def status(self):
+        return json.loads(call("GET", "/api/status").body)
+
+    def test_failed_bring_in_keeps_the_first_report(self):
+        self.migrate_dev()
+        first = db.meta("migration_report")
+        with redirect_stdout(self.out), redirect_stderr(self.out):
+            r = call("POST", "/api/migrate", json.dumps({"folder": self.bad_folder()}).encode())
+        rep = json.loads(r.body)
+        self.assertEqual((r.status, rep["ok"]), (200, False))
+        self.assertIn("couldn't be read", rep["error"])
+        self.assertEqual(db.meta("migration_report"), first)
+        st = self.status()
+        self.assertTrue(st["migration"]["ok"])
+        self.assertTrue(st["has_shows"])
+
+    def test_failed_bring_in_on_an_empty_list_writes_no_report(self):
+        with redirect_stdout(self.out), redirect_stderr(self.out):
+            r = call("POST", "/api/migrate", json.dumps({"folder": self.bad_folder()}).encode())
+        self.assertFalse(json.loads(r.body)["ok"])
+        self.assertIsNone(db.meta("migration_report"))
+        self.assertEqual(self.status()["has_shows"], False)
+
+    def test_try_again_after_a_failed_first_start(self):
+        bad = self.bad_folder()
+        with redirect_stdout(self.out), redirect_stderr(self.out):
+            self.assertFalse(migrate.migrate(bad, data_dir=None)["ok"])   # the automatic first-start migration
+        self.assertFalse(self.status()["migration"]["ok"])
+        shutil.copy(os.path.join(self.src, migrate.ANIME_SHEET), os.path.join(bad, migrate.ANIME_SHEET))   # fixed
+        with redirect_stdout(self.out), redirect_stderr(self.out):
+            r = call("POST", "/api/migrate", json.dumps({"folder": bad}).encode())
+        self.assertTrue(json.loads(r.body)["ok"], r.body)
+        st = self.status()
+        self.assertTrue(st["migration"]["ok"])   # the failed report is replaced
+        self.assertTrue(st["has_shows"])
+
+
 if __name__ == "__main__":
     unittest.main()

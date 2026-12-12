@@ -50,7 +50,7 @@ def post_migrate(req):
         raise ApiError(400, "there's no Animus list in that folder")
     if migrate.already_migrated(v1):
         raise ApiError(409, "that folder was already brought in")
-    report = migrate.migrate(v1)
+    report = migrate.migrate(v1, record=migrate.retrying_first_start(v1))
     if report["ok"]:
         migrate.wake_resolver()
     return report

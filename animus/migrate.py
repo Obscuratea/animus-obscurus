@@ -861,10 +861,12 @@ def already_migrated(v1_dir, c=None):
 AUTO = object()
 
 
-def migrate(v1_dir, conn=None, dry_run=False, data_dir=AUTO, rename=True):
+def migrate(v1_dir, conn=None, dry_run=False, data_dir=AUTO, rename=True, record=True):
     """Move a 1.x data folder into the database in one transaction and return a MigrationReport.
     Cover images go to <data_dir>/covers (default: the app's data folder; None skips them).
-    On any error nothing is written (except the report itself, kept in meta for the page) and the 1.x files are untouched."""
+    `record`: keep the report in meta for the page (the automatic first-start migration). "Bring in an older Animus
+    folder" passes False: its report is only its answer.
+    On any error nothing is written (except a recorded report) and the 1.x files are untouched."""
     v1_dir = os.path.abspath(v1_dir)
     c = conn if conn is not None else db.conn()
     plan = None
@@ -884,12 +886,13 @@ def migrate(v1_dir, conn=None, dry_run=False, data_dir=AUTO, rename=True):
             c.execute("INSERT OR REPLACE INTO meta(key, value) VALUES('migrated_folders', ?)",
                       (db.jdump(folders + [os.path.realpath(v1_dir)]),))
             c.execute("INSERT OR REPLACE INTO meta(key, value) VALUES('migrated_from', ?)", (db.jdump(v1_dir),))
-            c.execute("INSERT OR REPLACE INTO meta(key, value) VALUES('migration_report', ?)", (db.jdump(report),))
+            if record:
+                c.execute("INSERT OR REPLACE INTO meta(key, value) VALUES('migration_report', ?)", (db.jdump(report),))
     except Exception as e:
         traceback.print_exc()
         msg = str(e) if isinstance(e, MigrationError) else f"{type(e).__name__}: {e}"
         report = report_for(v1_dir, plan, ok=False, error=msg, notes=plan.notes if plan else [])
-        if not dry_run:
+        if not dry_run and record:
             try:
                 with _write(c, False):
                     c.execute("INSERT OR REPLACE INTO meta(key, value) VALUES('migration_report', ?)", (db.jdump(report),))
@@ -913,6 +916,7 @@ def migrate(v1_dir, conn=None, dry_run=False, data_dir=AUTO, rename=True):
         extra += _rename_sheets(v1)
     if extra:
         report["notes"] += extra
+    if extra and record:
         with _write(c, False):
             c.execute("INSERT OR REPLACE INTO meta(key, value) VALUES('migration_report', ?)", (db.jdump(report),))
     return report
@@ -927,6 +931,12 @@ def wake_resolver():
             mod.wake()
     except Exception:
         traceback.print_exc()
+
+
+def retrying_first_start(v1_dir):
+    """Whether bringing in this folder is "Try again" after the automatic migration of it failed."""
+    rep = db.meta("migration_report")
+    return isinstance(rep, dict) and rep.get("ok") is False and same_folder(rep.get("from"), v1_dir)
 
 
 def find_v1(app_root, data_dir):

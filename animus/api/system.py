@@ -36,8 +36,9 @@ def about(req):
 
 @route("GET", "/api/status")
 def status(req):
+    has_shows = db.conn().execute("SELECT 1 FROM shows LIMIT 1").fetchone() is not None
     return {"version": VERSION, "resolve": resolve_state(), "migration": db.meta("migration_report"),
-            "data_dir": paths.DATA_DIR}
+            "has_shows": has_shows, "data_dir": paths.DATA_DIR}
 
 
 def changelog_file():

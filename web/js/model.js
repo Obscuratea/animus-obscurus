@@ -241,3 +241,14 @@ export function needsCheck(e, media, name) {
   if (typeof conf === "number" && conf < 0.72) return "Title is only a loose fit";
   return "";
 }
+
+// ---- The 1.x migration report from /api/status: {lockout, notice}.
+// lockout: the first-start migration failed and the list is still empty, so the page shows "Your list wasn't changed".
+// notice: notes from a migration that worked, shown once; `dismissedAt` is the report's `at` the user closed.
+export function migrationView(status, dismissedAt) {
+  const m = status?.migration;
+  if (!m) return { lockout: null, notice: null };
+  if (m.ok === false) return { lockout: status.has_shows ? null : m, notice: null };
+  const notice = m.ok && m.notes?.length && String(m.at) !== String(dismissedAt ?? "") ? m : null;
+  return { lockout: null, notice };
+}

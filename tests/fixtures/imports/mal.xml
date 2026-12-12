@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<myanimelist>
+  <myinfo><user_id>1</user_id><user_name>tester</user_name><user_export_type>1</user_export_type></myinfo>
+  <anime>
+    <series_animedb_id>1001</series_animedb_id>
+    <series_title><![CDATA[Alpha Quest]]></series_title>
+    <series_type>TV</series_type>
+    <series_episodes>12</series_episodes>
+    <my_id>0</my_id>
+    <my_watched_episodes>12</my_watched_episodes>
+    <my_start_date>2021-01-03</my_start_date>
+    <my_finish_date>2021-03-20</my_finish_date>
+    <my_score>9</my_score>
+    <my_status>Completed</my_status>
+    <update_on_import>0</update_on_import>
+  </anime>
+  <anime>
+    <series_animedb_id>1002</series_animedb_id>
+    <series_title><![CDATA[Beta Days]]></series_title>
+    <series_type>TV</series_type>
+    <series_episodes>24</series_episodes>
+    <my_id>0</my_id>
+    <my_watched_episodes>5</my_watched_episodes>
+    <my_start_date>2022-04-01</my_start_date>
+    <my_finish_date>0000-00-00</my_finish_date>
+    <my_score>0</my_score>
+    <my_status>Watching</my_status>
+    <update_on_import>0</update_on_import>
+  </anime>
+  <anime>
+    <series_animedb_id>1003</series_animedb_id>
+    <series_title><![CDATA[Gamma Break]]></series_title>
+    <series_type>TV</series_type>
+    <series_episodes>12</series_episodes>
+    <my_id>0</my_id>
+    <my_watched_episodes>3</my_watched_episodes>
+    <my_start_date>0000-00-00</my_start_date>
+    <my_finish_date>0000-00-00</my_finish_date>
+    <my_score>6</my_score>
+    <my_status>On-Hold</my_status>
+    <update_on_import>0</update_on_import>
+  </anime>
+  <anime>
+    <series_animedb_id>1004</series_animedb_id>
+    <series_title><![CDATA[Delta Fall]]></series_title>
+    <series_type>TV</series_type>
+    <series_episodes>13</series_episodes>
+    <my_id>0</my_id>
+    <my_watched_episodes>2</my_watched_episodes>
+    <my_start_date>0000-00-00</my_start_date>
+    <my_finish_date>0000-00-00</my_finish_date>
+    <my_score>4</my_score>
+    <my_status>Dropped</my_status>
+    <update_on_import>0</update_on_import>
+  </anime>
+  <anime>
+    <series_animedb_id>1005</series_animedb_id>
+    <series_title><![CDATA[Epsilon Plans]]></series_title>
+    <series_type>TV</series_type>
+    <series_episodes>12</series_episodes>
+    <my_id>0</my_id>
+    <my_watched_episodes>0</my_watched_episodes>
+    <my_start_date>0000-00-00</my_start_date>
+    <my_finish_date>0000-00-00</my_finish_date>
+    <my_score>0</my_score>
+    <my_status>Plan to Watch</my_status>
+    <update_on_import>0</update_on_import>
+  </anime>
+  <anime>
+    <series_animedb_id>1006</series_animedb_id>
+    <series_title><![CDATA[Zeta Movie]]></series_title>
+    <series_type>Movie</series_type>
+    <series_episodes>1</series_episodes>
+    <my_id>0</my_id>
+    <my_watched_episodes>1</my_watched_episodes>
+    <my_start_date>0000-00-00</my_start_date>
+    <my_finish_date>2020-07-10</my_finish_date>
+    <my_score>8</my_score>
+    <my_status>Completed</my_status>
+    <update_on_import>0</update_on_import>
+  </anime>
+  <anime>
+    <series_animedb_id>1007</series_animedb_id>
+    <series_title><![CDATA[Eta Unknown]]></series_title>
+    <series_type>TV</series_type>
+    <series_episodes>26</series_episodes>
+    <my_id>0</my_id>
+    <my_watched_episodes>26</my_watched_episodes>
+    <my_start_date>2019-05-01</my_start_date>
+    <my_finish_date>2019-05-01</my_finish_date>
+    <my_score>7</my_score>
+    <my_status>Completed</my_status>
+    <update_on_import>0</update_on_import>
+  </anime>
+  <anime>
+    <series_animedb_id>1008</series_animedb_id>
+    <series_title><![CDATA[Theta Film]]></series_title>
+    <series_type>Movie</series_type>
+    <series_episodes>1</series_episodes>
+    <my_id>0</my_id>
+    <my_watched_episodes>0</my_watched_episodes>
+    <my_start_date>0000-00-00</my_start_date>
+    <my_finish_date>0000-00-00</my_finish_date>
+    <my_score>0</my_score>
+    <my_status>Plan to Watch</my_status>
+    <update_on_import>0</update_on_import>
+  </anime>
+  <anime>
+    <series_animedb_id>1009</series_animedb_id>
+    <series_title><![CDATA[Iota Existing]]></series_title>
+    <series_type>TV</series_type>
+    <series_episodes>12</series_episodes>
+    <my_id>0</my_id>
+    <my_watched_episodes>12</my_watched_episodes>
+    <my_start_date>2018-01-01</my_start_date>
+    <my_finish_date>2018-02-01</my_finish_date>
+    <my_score>0</my_score>
+    <my_status>Completed</my_status>
+    <update_on_import>0</update_on_import>
+  </anime>
+  <anime>
+    <series_animedb_id>1010</series_animedb_id>
+    <series_title><![CDATA[Kappa Linked]]></series_title>
+    <series_type>TV</series_type>
+    <series_episodes>12</series_episodes>
+    <my_id>0</my_id>
+    <my_watched_episodes>6</my_watched_episodes>
+    <my_start_date>0000-00-00</my_start_date>
+    <my_finish_date>0000-00-00</my_finish_date>
+    <my_score>5</my_score>
+    <my_status>Watching</my_status>
+    <update_on_import>0</update_on_import>
+  </anime>
+  <anime>
+    <series_animedb_id>1011</series_animedb_id>
+    <series_title><![CDATA[Lambda Undated]]></series_title>
+    <series_type>TV</series_type>
+    <series_episodes>12</series_episodes>
+    <my_id>0</my_id>
+    <my_watched_episodes>12</my_watched_episodes>
+    <my_start_date>0000-00-00</my_start_date>
+    <my_finish_date>0000-00-00</my_finish_date>
+    <my_score>10</my_score>
+    <my_status>Completed</my_status>
+    <update_on_import>0</update_on_import>
+  </anime>
+  <anime>
+    <series_animedb_id>1012</series_animedb_id>
+    <series_title><![CDATA[Mu Bad Date]]></series_title>
+    <series_type>TV</series_type>
+    <series_episodes>12</series_episodes>
+    <my_id>0</my_id>
+    <my_watched_episodes>12</my_watched_episodes>
+    <my_start_date>1850-01-01</my_start_date>
+    <my_finish_date>not a date</my_finish_date>
+    <my_score>3</my_score>
+    <my_status>Completed</my_status>
+    <update_on_import>0</update_on_import>
+  </anime>
+</myanimelist>

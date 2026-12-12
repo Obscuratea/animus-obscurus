@@ -2,10 +2,12 @@
 // whose replies the test releases in any order.
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { register } from "node:module";
+import * as nodeModule from "node:module";
 
 const WEB = new URL("../", import.meta.url).href;   // .../web/
-register("data:text/javascript," + encodeURIComponent(`
+const toWeb = spec => spec.startsWith("/web/") ? WEB + spec.slice(5) : spec;
+if (nodeModule.registerHooks) nodeModule.registerHooks({ resolve: (spec, ctx, next) => next(toWeb(spec), ctx) });
+else nodeModule.register("data:text/javascript," + encodeURIComponent(`
   export async function resolve(spec, ctx, next) {
     if (spec.startsWith("/web/")) return next(${JSON.stringify(WEB)} + spec.slice(5), ctx);
     return next(spec, ctx);

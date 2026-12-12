@@ -313,8 +313,8 @@ def fetch_info():
     if not ids:
         return
     _phase("Getting details", len(ids))
-    for k in range(0, len(ids), 40):
-        chunk = ids[k:k + 40]
+    for k in range(0, len(ids), 20):   # one AniList call each, so the count moves as it goes
+        chunk = ids[k:k + 20]
         got = anilist.gql_batch(lambda i: f"Media(id:{i}){{{anilist.INFO_FIELDS}}}", chunk, 20)
         with db.tx() as w:
             for i, m in got.items():

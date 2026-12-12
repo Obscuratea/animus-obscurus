@@ -62,6 +62,7 @@
 .dmore { display: block; margin: 22px auto 0; padding: 11px 26px; font: 600 14px var(--sans); }
 @media (max-width: 900px) { .dgrid { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .dcard { grid-template-columns: 120px 1fr; } .dhead h2 { font-size: 28px; } }
+@media (max-width: 520px) { .calendar .dhead h2 { flex: 1 1 0; min-width: 0; font-size: 24px; } }   /* the week title wraps between its arrows on phones */
 button.add { background: var(--grad); color: var(--on-accent); font-weight: 600; width: 100%; padding: 8px 12px; font-size: 13px; }
 button.add:disabled { background: var(--raised); color: var(--dim); cursor: default; }
 .dmore.has-i { display: flex; width: fit-content; }

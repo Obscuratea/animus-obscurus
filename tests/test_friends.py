@@ -219,6 +219,25 @@ class RelayTest(unittest.TestCase):
         self.assertNotIn(old[7:], self.relay.store)
         self.assertIn(new[7:], self.relay.store)
 
+    def test_only_the_relay_loop_pushes_in_the_background(self):
+        db.put_setting("me", "Josh")
+        real = friends.export_recs
+        seen = []
+
+        def spy(background=False):
+            seen.append(background)
+            return real(background=background)
+        with mock.patch.object(friends, "export_recs", spy):
+            self.assertEqual(self.post("/api/relay/share", {"on": True})[0], 200)
+            self.assertEqual(self.post("/api/relay/sync", {})[0], 200)
+            self.assertEqual(seen, [False, False])   # a click on the page doesn't wait on background AniList tries
+            friends.relay_state["hash"] = ""
+            with mock.patch.object(friends.relay_state["wake"], "wait", side_effect=[False, KeyboardInterrupt]), \
+                    mock.patch.object(friends, "relay_refresh", return_value=(0, [])):
+                with self.assertRaises(KeyboardInterrupt):
+                    friends.relay_loop()
+        self.assertEqual(seen[-1], True)
+
     def test_push_skips_unchanged(self):
         db.put_setting("me", "Sam")
         self.post("/api/relay/share", {"on": True})

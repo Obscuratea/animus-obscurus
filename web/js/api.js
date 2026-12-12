@@ -5,7 +5,10 @@ async function req(method, path, body, raw) {
   const opt = { method, headers: {} };
   if (body !== undefined) {
     if (raw) opt.body = body;
-    else { opt.body = JSON.stringify(body); opt.headers["Content-Type"] = "application/json"; }
+    else {
+      opt.body = JSON.stringify(body); opt.headers["Content-Type"] = "application/json";
+      if (opt.body.length < 60000) opt.keepalive = true;   // a save sent as the page closes (notes) still arrives
+    }
   }
   let r;
   try { r = await fetch(path, opt); }

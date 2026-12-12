@@ -179,9 +179,9 @@ def record_event(c, **fields) -> int                            # used by migrat
  "entries": [{"id": 40, "media_id": 154587, "kind": "season", "season": 1, "part": 1, "position": 0,
               "counted": true, "on_list": true, "user_placed": false, "watched": 14, "link": "",
               "rating": null, "notes": "", "query": "Frieren",
-              "match": {"conf": 1.0, "manual": false, "ok": false, "search": null}}]}
+              "match": {"conf": 1.0, "manual": false, "ok": false, "search": null, "at": 1790000000}}]}
 ```
-`status` is computed by the server with the shared rules (the page recomputes it the same way after optimistic edits).
+`match.at` is when matching last ran for the entry (null = not tried yet). `status` is computed by the server with the shared rules (the page recomputes it the same way after optimistic edits).
 
 **Media** (`media_json`)
 ```json

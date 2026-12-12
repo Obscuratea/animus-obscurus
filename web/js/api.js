@@ -58,6 +58,7 @@ export const about = () => get("/api/about");
 export const update = () => get("/api/update");
 export const updateCheck = () => req("POST", "/api/update/check");
 export const updateApply = () => req("POST", "/api/update/apply");
+export const updateRollback = () => req("POST", "/api/update/rollback");   // {ok}, then the server restarts; 409 {error} with no backup
 export const changelog = async () => {
   const r = await fetch("/api/changelog").catch(() => null);
   return r && r.ok ? r.text() : "";

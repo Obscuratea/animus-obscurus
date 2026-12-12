@@ -122,16 +122,28 @@ export function placeArt() {
   art?.classList.toggle("right", !!m && !m.hidden);
 }
 
+// The theme picture; an address that doesn't load (an old 1.x link, a cover gone) just means no picture.
+function showArt(url) {
+  const art = document.getElementById("themeArt");
+  if (!art) return;
+  art.hidden = true;
+  art.dataset.url = url;
+  if (!url) return;
+  const probe = new Image();
+  probe.onload = () => {
+    if (art.dataset.url !== url) return;   // another theme was picked meanwhile
+    art.style.setProperty("--art", `url("${url}")`);
+    art.hidden = false;
+  };
+  probe.src = url;
+}
+
 export function applyTheme(t, save) {
   const st = styleTag("themeStyle");
   if (!st.parentNode) document.head.append(st);
   st.textContent = t ? themeCss(t.h, t.s) : "";
   curTheme = t || null;
-  const art = document.getElementById("themeArt");
-  if (art) {
-    art.hidden = !t?.art;
-    if (t?.art) art.style.setProperty("--art", `url("${t.art}")`);
-  }
+  showArt(t?.art || "");
   placeArt();
   ls.set("theme", JSON.stringify(curTheme));
   ls.set("themeCss", st.textContent);

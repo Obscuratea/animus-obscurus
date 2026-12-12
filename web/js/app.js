@@ -32,6 +32,7 @@ import { installShortcuts } from "./shortcuts.js";
 import { Tabs } from "./ui/tabs.js";
 import { Icon } from "./ui/icon.js";
 import { toast } from "./ui/toast.js";
+import { confirmAsk } from "./ui/confirm.js";
 import ListView from "./views/list.js";
 import DiscoverView from "./views/discover.js";
 import CalendarView from "./views/calendar.js";
@@ -119,7 +120,24 @@ function ToTop() {
 }
 
 // Shown instead of the app when moving the 1.x list into 2.0 failed. Nothing was written; the old files are as they were.
+// "Go back to the old version" puts the app files from before the update back (POST /api/update/rollback), then the server restarts.
 function MigrationError({ m }) {
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState("");
+  const goBack = async () => {
+    if (!await confirmAsk("Go back to the version of Animus you had before? Your list stays as it is.", { okText: "Go back" })) return;
+    setBusy(true); setMsg("");
+    try { await api.updateRollback(); }
+    catch (e) { setBusy(false); setMsg(e.message); return; }
+    setMsg("Going back… the page reloads when the old version is up.");
+    let tries = 0;
+    const wait = async () => {
+      try { if ((await fetch("/", { cache: "no-store" })).ok && tries > 2) return location.reload(); } catch {}
+      if (++tries < 40) setTimeout(wait, 750);
+      else setMsg("It's taking a while. Close the black window and start Animus again.");
+    };
+    setTimeout(wait, 1000);
+  };
   return html`<main><section class="soon">
     <div class="soon-art">✦</div>
     <h2>Your list wasn't changed</h2>
@@ -127,8 +145,11 @@ function MigrationError({ m }) {
     ${m.error && html`<pre>${m.error}</pre>`}
     ${m.from && html`<p class="dim">Your list is still in ${m.from}</p>`}
     ${(m.notes || []).map(n => html`<p class="dim">${n}</p>`)}
-    <p class="dim">You can keep using the older version of Animus until this is fixed.</p>
-    <div class="row"><button type="button" onClick=${() => location.reload()}>Try again</button></div>
+    <div class="row">
+      <button type="button" disabled=${busy} onClick=${() => location.reload()}>Try again</button>
+      <button type="button" class="addbtn" disabled=${busy} onClick=${goBack}>Go back to the old version</button>
+    </div>
+    ${msg && html`<p class="dim" role="status">${msg}</p>`}
   </section></main>`;
 }
 

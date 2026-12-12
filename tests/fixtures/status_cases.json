@@ -532,6 +532,138 @@
   }
  },
  {
+  "name": "plan: one season out, the next not out yet",
+  "show": {
+   "id": 23,
+   "type": "anime",
+   "title": "Mixed",
+   "aliases": [],
+   "root": 231,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": null,
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 108,
+     "media_id": 231,
+     "kind": "season",
+     "season": 1,
+     "part": 1,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 0,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    },
+    {
+     "id": 109,
+     "media_id": 232,
+     "kind": "season",
+     "season": 2,
+     "part": 1,
+     "position": 1,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 0,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {
+   "231": {
+    "id": 231,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "FINISHED",
+    "titles": {
+     "en": "Show 231",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 12,
+    "released": 12,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/231",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   },
+   "232": {
+    "id": 232,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "NOT_YET_RELEASED",
+    "titles": {
+     "en": "Show 232",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 12,
+    "released": null,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/232",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   }
+  },
+  "status": "plan",
+  "posText": {
+   "season": "S1 · E0 / 12",
+   "overall": "Ep 0 / 12"
+  }
+ },
+ {
   "name": "plan: no counted entries",
   "show": {
    "id": 7,
@@ -550,7 +682,7 @@
    "updated_at": 1790000000,
    "entries": [
     {
-     "id": 108,
+     "id": 110,
      "media_id": 71,
      "kind": "movie",
      "season": null,
@@ -630,7 +762,7 @@
    "updated_at": 1790000000,
    "entries": [
     {
-     "id": 109,
+     "id": 111,
      "media_id": 81,
      "kind": "season",
      "season": 1,
@@ -652,7 +784,7 @@
      }
     },
     {
-     "id": 110,
+     "id": 112,
      "media_id": 82,
      "kind": "season",
      "season": 2,
@@ -762,7 +894,7 @@
    "updated_at": 1790000000,
    "entries": [
     {
-     "id": 111,
+     "id": 113,
      "media_id": 91,
      "kind": "season",
      "season": 1,
@@ -784,7 +916,7 @@
      }
     },
     {
-     "id": 112,
+     "id": 114,
      "media_id": 92,
      "kind": "season",
      "season": 1,
@@ -894,7 +1026,7 @@
    "updated_at": 1790000000,
    "entries": [
     {
-     "id": 113,
+     "id": 115,
      "media_id": 101,
      "kind": "season",
      "season": 1,
@@ -974,7 +1106,7 @@
    "updated_at": 1790000000,
    "entries": [
     {
-     "id": 114,
+     "id": 116,
      "media_id": 111,
      "kind": "season",
      "season": 1,
@@ -1057,7 +1189,7 @@
    "updated_at": 1790000000,
    "entries": [
     {
-     "id": 115,
+     "id": 117,
      "media_id": 121,
      "kind": "season",
      "season": 1,
@@ -1140,7 +1272,7 @@
    "updated_at": 1790000000,
    "entries": [
     {
-     "id": 116,
+     "id": 118,
      "media_id": 131,
      "kind": "season",
      "season": 1,
@@ -1162,7 +1294,7 @@
      }
     },
     {
-     "id": 117,
+     "id": 119,
      "media_id": 132,
      "kind": "season",
      "season": 2,
@@ -1272,7 +1404,7 @@
    "updated_at": 1790000000,
    "entries": [
     {
-     "id": 118,
+     "id": 120,
      "media_id": 141,
      "kind": "season",
      "season": 1,
@@ -1294,7 +1426,7 @@
      }
     },
     {
-     "id": 119,
+     "id": 121,
      "media_id": 142,
      "kind": "season",
      "season": 2,
@@ -1316,7 +1448,7 @@
      }
     },
     {
-     "id": 120,
+     "id": 122,
      "media_id": 143,
      "kind": "movie",
      "season": null,
@@ -1456,7 +1588,7 @@
    "updated_at": 1790000000,
    "entries": [
     {
-     "id": 121,
+     "id": 123,
      "media_id": 151,
      "kind": "season",
      "season": 1,
@@ -1478,7 +1610,7 @@
      }
     },
     {
-     "id": 122,
+     "id": 124,
      "media_id": 152,
      "kind": "ova",
      "season": null,
@@ -1500,7 +1632,7 @@
      }
     },
     {
-     "id": 123,
+     "id": 125,
      "media_id": 153,
      "kind": "special",
      "season": null,
@@ -1640,7 +1772,7 @@
    "updated_at": 1790000000,
    "entries": [
     {
-     "id": 124,
+     "id": 126,
      "media_id": 161,
      "kind": "movie",
      "season": null,
@@ -1720,7 +1852,7 @@
    "updated_at": 1790000000,
    "entries": [
     {
-     "id": 125,
+     "id": 127,
      "media_id": 171,
      "kind": "manga",
      "season": null,
@@ -1800,7 +1932,7 @@
    "updated_at": 1790000000,
    "entries": [
     {
-     "id": 126,
+     "id": 128,
      "media_id": 181,
      "kind": "manga",
      "season": null,
@@ -1880,7 +2012,7 @@
    "updated_at": 1790000000,
    "entries": [
     {
-     "id": 127,
+     "id": 129,
      "media_id": 191,
      "kind": "manga",
      "season": null,
@@ -1942,7 +2074,7 @@
   }
  },
  {
-  "name": "manga ongoing, nothing read (no counted entry is released)",
+  "name": "manga ongoing, nothing read",
   "show": {
    "id": 20,
    "type": "manga",
@@ -1960,7 +2092,7 @@
    "updated_at": 1790000000,
    "entries": [
     {
-     "id": 128,
+     "id": 130,
      "media_id": 201,
      "kind": "manga",
      "season": null,
@@ -2015,7 +2147,7 @@
     "relations": []
    }
   },
-  "status": "upcoming",
+  "status": "plan",
   "posText": {
    "season": "Ch 0",
    "overall": "Ch 0"
@@ -2040,7 +2172,7 @@
    "updated_at": 1790000000,
    "entries": [
     {
-     "id": 129,
+     "id": 131,
      "media_id": null,
      "kind": "other",
      "season": null,
@@ -2064,7 +2196,7 @@
    ]
   },
   "media": {},
-  "status": "upcoming",
+  "status": "plan",
   "posText": {
    "season": "E0",
    "overall": "E0"
@@ -2089,7 +2221,7 @@
    "updated_at": 1790000000,
    "entries": [
     {
-     "id": 130,
+     "id": 132,
      "media_id": null,
      "kind": "other",
      "season": null,

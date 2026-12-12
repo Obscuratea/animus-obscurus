@@ -46,7 +46,7 @@ export function status(show, media) {
   if (!counted.length) return "plan";
   const rel = counted.map(e => released(e, media));
   const anyWatched = counted.some(e => e.watched > 0);
-  if (!anyWatched && rel.every(r => r == null)) return "upcoming";
+  if (!anyWatched && counted.every(e => mediaOf(media, e.media_id)?.status === "NOT_YET_RELEASED")) return "upcoming";
   if (!anyWatched) return "plan";
   const cur = counted.some((e, i) => rel[i] != null && e.watched < rel[i]);
   if (cur || counted.some((e, i) => rel[i] == null && e.watched > 0)) return "watching";

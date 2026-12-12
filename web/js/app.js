@@ -20,7 +20,7 @@
 //   MatchesView       {type, nav, onClose}               a window over the page (nav.openMatches)
 //   GearView          {panel: "gear" | "xfer", nav, onClose, update}
 //                     the settings panel (gear button) or the import/export panel (arrows button); `update` is
-//                     GET /api/update (or null), loaded once at start; call onClose to close
+//                     GET /api/update (or null), loaded once at start; onUpdate(info) hands a fresher one back (the red dot); call onClose to close
 //   CardView, OpenedView are used by ListView only.
 // The library for a type is loaded (store.load) before its ListView / StatsView mounts; views read it with useStore.
 // Cards: wrap with store.pure() and read with useShowView(id) -> {show, v}, where v = model.view(show, media). It redraws
@@ -235,7 +235,7 @@ function App() {
       <${Icon} name="xfer" class="" /></button>
     <${ToTop} />
     <${ResolvePill} />
-    ${panel && html`<${GearView} panel=${panel} nav=${nav} update=${update} onClose=${() => setPanel(null)} />`}
+    ${panel && html`<${GearView} panel=${panel} nav=${nav} update=${update} onUpdate=${setUpdate} onClose=${() => setPanel(null)} />`}
     ${adding && html`<${AddView} type=${adding} nav=${nav} onClose=${() => setAdding(null)} />`}
     ${matching && html`<${MatchesView} type=${matching} nav=${nav} onClose=${() => setMatching(null)} />`}
   `;

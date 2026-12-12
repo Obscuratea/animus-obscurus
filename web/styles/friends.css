@@ -1,1 +1,49 @@
-/* friends view styles: filled in by a later task. */
+/* Friends page: your friends box, switches, friend cards, Compare. */
+#friends { padding-bottom: 20px; }
+.fhead { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 0 12px; }
+.fhead h2 { margin: 0; font: 700 26px var(--sans); }
+.fhead .sub, #friends p.sub, #friends .fbar .sub { color: var(--dim); font-size: 14px; margin: 0; }
+#friends p.sub { margin: 4px 0 6px; }
+
+.fman { background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 24px; padding: 16px 20px 8px; margin: 0 0 18px; }
+.fman-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.fman-head h3 { margin: 0 auto 0 0; font: 700 18px var(--sans); }
+.fman-head button.add { background: var(--grad); color: var(--on-accent); font-weight: 600; padding: 9px 18px; font-size: 14px; }
+.frow { display: flex; align-items: center; gap: 14px; padding: 10px 2px; border-top: 1px solid color-mix(in srgb, var(--dim) 20%, transparent); }
+.frow .sw, .frow .av, .frow .who { transition: opacity .15s; }
+.frow.off .av, .frow.off .who { opacity: .45; }
+.frow .av { width: 38px; height: 38px; border-radius: 50%; background: var(--grad); color: var(--on-accent); display: grid; place-items: center; font: 700 16px var(--sans); flex: none; }
+.frow .who { flex: 1; min-width: 0; }
+.frow .who b { display: block; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.frow .who small { color: var(--dim); font-size: 12.5px; }
+.frow .live { color: var(--accent); }
+.fnone { padding: 14px 2px 18px; color: var(--dim); font-size: 14px; border-top: 1px solid color-mix(in srgb, var(--dim) 20%, transparent); }
+.sw { width: 44px; height: 26px; padding: 0; border-radius: 999px; position: relative; flex: none; background: color-mix(in srgb, var(--dim) 30%, transparent); }
+.sw::after { content: ""; position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--dim); transition: transform .2s, background .2s; }
+.sw[aria-checked=true] { background: var(--fill-tone); }
+.sw[aria-checked=true]::after { transform: translateX(18px); background: var(--accent); }
+
+#friends .ftabs { display: inline-flex; width: auto; margin: 0 0 14px; }
+#friends .fsearch { display: block; width: min(320px, 100%); margin: 0 0 14px; }
+#friends .fbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
+#friends .fbar button { background: var(--raised); }
+#friends .fbar button.on { background: var(--fill-tone); color: var(--on-tone); font-weight: 600; }
+#friends .cmphead { margin: 22px 0 10px; font: 700 18px var(--sans); }
+#friends .cmphead span { color: var(--dim); font-weight: 500; font-size: 14px; margin-left: 6px; }
+
+.fgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.fcard { display: flex; gap: 14px; padding: 12px; border-radius: 24px; background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  transition: box-shadow .2s, transform .2s; }
+.fcard:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent); }
+.fcover { position: relative; flex: none; width: 84px; aspect-ratio: 2 / 3; border-radius: 16px; overflow: hidden; background: var(--well); }
+.fcover .ph { position: absolute; inset: 0; display: grid; place-items: center; font: 800 34px var(--sans); color: var(--dim); }
+.fcover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fcover .chips { position: absolute; left: 4px; right: 4px; bottom: 4px; display: flex; }
+.fcover .chip { padding: 2px 8px; border-radius: 999px; font: 700 11px var(--sans); background: var(--fill-tone); color: var(--on-tone); }
+.fbody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.fbody .name { font: 600 15px/1.25 var(--sans); overflow-wrap: anywhere; }
+.fbody .meta { color: var(--dim); font-size: 12.5px; }
+.fbody .add { margin-top: auto; align-self: flex-start; padding: 7px 14px; font-size: 13px; background: var(--fill-tone); color: var(--on-tone); font-weight: 600; }
+.fbody .add:disabled { background: var(--raised); color: var(--dim); font-weight: 500; }
+
+@media (max-width: 700px) { .fgrid { grid-template-columns: 1fr; } }

@@ -3,7 +3,7 @@
 // Props: {type: "anime" | "manga", nav} (see app.js). The library for `type` is loaded before this mounts.
 import { html, useState, useEffect, useCallback, useMemo } from "/web/vendor/preact-htm.js";
 import * as api from "../api.js";
-import { store, useStore, act } from "../store.js";
+import { store, useStore, act, undo } from "../store.js";
 import { TABS, view, inTab } from "../model.js";
 import {
   SORTS, matchesSearch, passes, emptyFilters, filtersOn, filterOptions, sortShows, tabCounts, continuePicks, doubts, duplicateGroups,
@@ -35,12 +35,12 @@ function transition(change, cardEl) {
 }
 
 // Continue watching (1.x renderContinue): covers of the shows you moved forward most recently, each opening its next episode.
-function ContinueShelf({ picks, lang }) {
+function ContinueShelf({ picks, lang, env }) {
   if (!picks.length) return null;
   const media = store.media;
   return html`<div class="controw"><h3>Continue watching</h3><div class="strip">${picks.map(s => {
     const v = view(s, media), nx = v.next, src = coverSrc(s, v, media);
-    return html`<${PlayLink} key=${s.id} show=${s} v=${v} type="anime" class="cont">
+    return html`<${PlayLink} key=${s.id} show=${s} v=${v} type="anime" env=${env} class="cont">
       ${src ? html`<img src=${src} alt="" loading="lazy" />` : html`<span class="ph">${s.title[0]}</span>`}
       <b>${shownTitle(s, media, lang)}</b><span>${nx.entry.kind === "movie" ? "Movie" : `${nx.season ? `S${nx.season} ` : ""}E${nx.ep} next`}</span>
     <//>`;
@@ -55,8 +55,13 @@ function TabActions({ type, tab, shows, media, nav }) {
   const combine = async () => {
     const names = dups.map(g => g.map(s => `“${s.title}”`).join(" + ")).join("\n");
     if (!await confirmAsk(`Combine these into one card each? Progress, notes and links are kept.\n\n${names}`, { okText: "Combine" })) return;
-    for (const g of dups) for (const s of g.slice(1)) if (!await act(api.mergeShows(g[0].id, s.id), { quiet: true })) return;
-    toast("Combined");
+    // Each merge is its own change; only the newest app change can be undone, so the toast offers Undo for the last one.
+    const pairs = dups.flatMap(g => g.slice(1).map(s => [g[0].id, s.id]));
+    let last = null;
+    for (const [into, from] of pairs) if (!(last = await act(api.mergeShows(into, from), { quiet: true }))) return;
+    const ev = last?.event;
+    toast(pairs.length > 1 ? `Combined ${pairs.length + dups.length} shows into ${dups.length}. Only the last one can be undone.` : ev?.label || "Combined",
+      ev?.undoable ? { undo: () => undo() } : {});
   };
   const rec = tab === "rec";
   if (!rec && !nDoubt && !dups.length) return null;
@@ -76,6 +81,9 @@ export default function ListView({ type, nav }) {
   const media = useStore(s => s.media);
   const lang = useStore(s => s.settings.titleLang) || ls.get("titleLang") || "en";
   const running = useStore(s => !!s.resolve?.running);
+  const site = useStore(s => s.settings.search || "");
+  const msite = useStore(s => s.settings.msearch || "");
+  const env = useMemo(() => ({ site, msite, running }), [site, msite, running]);
   const recent = useStore(s => s.events);
   const keys = KEYS[type];
   const [tab, setTab] = useState(() => savedTab(ls.get(keys.tab), type));
@@ -147,10 +155,10 @@ export default function ListView({ type, nav }) {
     <div class="tabs-row"><${Tabs} id=${type + "tabs"} label="Status" value=${tab} onChange=${setTab} items=${tabs.map(([k, label]) =>
       ({ key: k, label, count: counts[k], kind: k === "airing" ? "air" : "", class: k === "airing" ? "airing-tab" : "" }))} /></div>
     <${TabActions} type=${type} tab=${tab} shows=${shows} media=${media} nav=${nav} />
-    <${ContinueShelf} picks=${picks} lang=${lang} />
-    ${shown.length ? html`<ul class="cards">${shown.map(s => html`<${PureCard} key=${s.id} id=${s.id} type=${type} lang=${lang} onOpen=${onOpen} />`)}</ul>`
+    <${ContinueShelf} picks=${picks} lang=${lang} env=${env} />
+    ${shown.length ? html`<ul class="cards">${shown.map(s => html`<${PureCard} key=${s.id} id=${s.id} type=${type} lang=${lang} site=${site} msite=${msite} running=${running} onOpen=${onOpen} />`)}</ul>`
       : html`<p class="empty">${empty}</p>`}
-    ${open != null && html`<${OpenedView} id=${open} type=${type} lang=${lang} onClose=${close} />`}
+    ${open != null && html`<${OpenedView} id=${open} type=${type} lang=${lang} env=${env} onClose=${close} />`}
   </section>`;
 }
 

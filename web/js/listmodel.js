@@ -200,3 +200,21 @@ export function savedTab(raw, type) {
   const k = OLD_TABS[raw] || raw;
   return TABS[type].some(([t]) => t === k) ? k : "watching";
 }
+
+// The autosave behind the notes / "watching with" boxes: input(v) saves v `ms` after the last call; flush() saves a
+// pending value now (leaving the box, closing the card, leaving the page). Only values that differ from the last one saved go out.
+export function saver(save, last, ms = 600, t = { set: (f, ms) => setTimeout(f, ms), clear: x => clearTimeout(x) }) {
+  let timer = 0, pending = false, value = last;
+  const flush = () => {
+    t.clear(timer);
+    if (!pending) return;
+    pending = false;
+    if (value !== last) { last = value; save(value); }
+  };
+  return {
+    input(v) { value = v; pending = true; t.clear(timer); timer = t.set(flush, ms); },
+    flush,
+    set(v) { if (!pending) value = last = v; },   // a new value from outside (undo, another tab)
+    get pending() { return pending; },
+  };
+}

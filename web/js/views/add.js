@@ -33,6 +33,7 @@ export default function AddView({ type, onClose }) {
   const [found, setFound] = useState(null);   // null = nothing searched yet
   const [hint, setHint] = useState(HINT);
   const [typedState, setTypedState] = useState("");
+  const [offline, setOffline] = useState(false);
   const tok = useRef(0), timer = useRef(0);
   const mine = new Set();
   for (const s of lib.shows.values()) for (const e of s.entries) if (e.on_list && e.media_id != null) mine.add(e.media_id);
@@ -45,10 +46,10 @@ export default function AddView({ type, onClose }) {
     try {
       const res = await api.find({ kind: type, q });
       if (me !== tok.current) return;
-      setFound(res);
+      setFound(res); setOffline(false);
       setHint(res.length ? "" : `Nothing found for “${q}”. Try another spelling, or the Japanese name.`);
     } catch {
-      if (me === tok.current) { setFound(null); setHint("Couldn't reach AniList. Check your internet and try again."); }
+      if (me === tok.current) { setFound([]); setOffline(true); setHint("Couldn't reach AniList. Check your internet and try again, or add the name as typed."); }
     }
   };
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -69,7 +70,7 @@ export default function AddView({ type, onClose }) {
       ${(found || []).map(r => html`<${Row} key=${r.id} r=${r} type=${type} lang=${lang} have=${mine.has(r.id)} onAdd=${addPick} />`)}
       ${found && !found.length && (!exists || typedState === "added") && html`<div class="arow typed">
         <div class="ph">+</div>
-        <div><b>Add “${q}” as typed</b><div class="sub">Not found on AniList, so it has no cover or details until you match it</div></div>
+        <div><b>Add “${q}” as typed</b><div class="sub">${offline ? "It has no cover or details until you match it" : "Not found on AniList, so it has no cover or details until you match it"}</div></div>
         <button type="button" class="go" disabled=${!!typedState} onClick=${addTyped}>
           ${typedState === "added" ? "On your list ✓" : typedState === "adding" ? "Adding…" : "Add anyway"}</button>
       </div>`}

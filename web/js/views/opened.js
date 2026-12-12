@@ -2,7 +2,7 @@
 // synopsis) on the left; on the right its Seasons / Movies / OVAs / Specials / More, one row per AniList entry with
 // its own progress, Counts and Move…. Flipped, it shows the back of the show and of every entry you put on the list.
 //
-//   <${OpenedView} id=${showId} type="anime" lang="en" onClose=${() => …} />
+//   <${OpenedView} id=${showId} type="anime" lang="en" env=${{site, msite, running}} onClose=${() => …} />
 import { html, useState, useEffect, useRef } from "/web/vendor/preact-htm.js";
 import * as api from "../api.js";
 import { store, useShowView, act, progress } from "../store.js";
@@ -118,7 +118,7 @@ function EntryBack({ show, e, type }) {
   </div>`;
 }
 
-export default function OpenedView({ id, type, lang, onClose }) {
+export default function OpenedView({ id, type, lang, env, onClose }) {
   const { show, v } = useShowView(id);
   const [tab, setTab] = useState("");
   const [back, setBack] = useState(false);
@@ -144,7 +144,7 @@ export default function OpenedView({ id, type, lang, onClose }) {
   return html`<${Modal} onClose=${onClose} class="opened">
     <div ref=${box} class=${"obox" + (back ? " backs" : "")}>
       ${!back && html`<div class="olead"><${Cover} show=${show} v=${v} type=${type} />
-        <div class="body front"><${Front} show=${show} v=${v} type=${type} lang=${lang} lead /></div></div>`}
+        <div class="body front"><${Front} show=${show} v=${v} type=${type} lang=${lang} env=${env} lead /></div></div>`}
       <div class="opane">
         <div class="bighead">
           <h2>${shownTitle(show, media, lang)}</h2>

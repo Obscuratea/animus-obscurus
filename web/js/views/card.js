@@ -2,12 +2,13 @@
 // The card reads its show with useShowView(id), and PureCard only redraws when its own show or media change.
 // The opened card (opened.js) reuses Cover, Front and Back, and the actions below.
 //
-//   <${PureCard} key=${id} id=${id} type="anime" lang="en" onOpen=${id => …} />
+//   <${PureCard} key=${id} id=${id} type="anime" lang="en" site=${settings.search} msite=${settings.msearch} running=${resolve.running} onOpen=${id => …} />
+// The card redraws on its own show; settings and resolver state come in as props so a change there redraws every card.
 import { html, useRef, useState, useEffect, useLayoutEffect } from "/web/vendor/preact-htm.js";
 import * as api from "../api.js";
 import { store, useShowView, pure, act, progress, saveSettings, applyChange } from "../store.js";
 import { STATUS_LABELS, KIND_LABEL, posText, status as statusOf, stepSets, setPosSets, seasonJumpSets, mediaOf, entryTitle, released } from "../model.js";
-import { UNC_RE, FMT_LABEL, M_STATE, leadMedia, leadEntry, shownTitle, mangaKind, premiereText, untilText, airText, hasNew, epOptions } from "../listmodel.js";
+import { saver, UNC_RE, FMT_LABEL, M_STATE, leadMedia, leadEntry, shownTitle, mangaKind, premiereText, untilText, airText, hasNew, epOptions } from "../listmodel.js";
 import { watchUrl, toTemplate, siteSearch } from "../links.js";
 import { Icon } from "../ui/icon.js";
 import { Dropdown } from "../ui/dropdown.js";
@@ -118,18 +119,26 @@ export function spinSwap(el, swap) {
   out.onfinish = () => { swap(); spin(-90, 0, "ease-out", "none"); out.cancel(); };
 }
 
-// A text box that saves itself 600 ms after typing stops (and on leaving it, trimmed). It keeps what you type
-// when the show is redrawn, and only takes a new value from outside (undo, another tab) while you aren't in it.
+// A text box that saves itself 600 ms after typing stops, on leaving it (trimmed), when it closes (Esc on the opened card,
+// flipping back) and when the page goes away. It keeps what you type when the show is redrawn, and only takes a new
+// value from outside (undo, another tab) while you aren't typing in it.
 export function SaveBox({ multiline, value, onSave, ...rest }) {
-  const ref = useRef(), timer = useRef(0), last = useRef(value);
+  const ref = useRef(), save = useRef(onSave);
+  save.current = onSave;
+  const s = useRef(null);
+  if (!s.current) s.current = saver(v => save.current(v), value);
   useLayoutEffect(() => { ref.current.value = value; }, []);
   useEffect(() => {
-    if (document.activeElement !== ref.current && ref.current.value !== value) ref.current.value = value;
-    last.current = value;
+    s.current.set(value);
+    if (document.activeElement !== ref.current && !s.current.pending && ref.current.value !== value) ref.current.value = value;
   }, [value]);
-  const save = v => { clearTimeout(timer.current); if (v !== last.current) { last.current = v; onSave(v); } };
-  const onInput = () => { clearTimeout(timer.current); timer.current = setTimeout(() => save(ref.current.value), 600); };
-  const onChange = () => { const v = ref.current.value.trim(); ref.current.value = v; save(v); };
+  useEffect(() => {
+    const flush = () => s.current.flush();
+    addEventListener("pagehide", flush);
+    return () => { removeEventListener("pagehide", flush); flush(); };
+  }, []);
+  const onInput = () => s.current.input(ref.current.value);
+  const onChange = () => { const v = ref.current.value.trim(); ref.current.value = v; s.current.input(v); s.current.flush(); };
   return multiline ? html`<textarea ref=${ref} ...${rest} onInput=${onInput} onChange=${onChange} />`
     : html`<input ref=${ref} ...${rest} onInput=${onInput} onChange=${onChange} />`;
 }
@@ -166,12 +175,14 @@ export function Cover({ show, v, type }) {
 }
 
 const inText = at => { const u = untilText(at); return u === "now" ? "out now" : "in " + u; };
-// The prototype's badge next to the position: how far behind, when the next one airs, or what's left.
-function Badge({ v }) {
+// The prototype's badge next to the position: how far behind, or what's left. When the next episode is airing,
+// its time is on the air line below (anime), so the badge doesn't repeat it.
+function Badge({ v, type }) {
+  const air = type === "anime" && v.airing && v.status !== "upcoming";
   if (v.behind > 0 && v.behind <= 13) return html`<span class="badge warm">${v.behind} behind</span>`;
-  if (v.behind > 13) return html`<span class="badge">${v.behind} to go · E${v.airing.next.episode} ${inText(v.airing.next.at)}</span>`;
-  if (v.airing && v.behind === 0) return html`<span class="badge">Caught up · next ${inText(v.airing.next.at)}</span>`;
-  if (v.airing && v.status !== "upcoming") return html`<span class="badge">Airing · E${v.airing.next.episode} ${inText(v.airing.next.at)}</span>`;
+  if (v.behind > 13) return html`<span class="badge">${v.behind} to go</span>`;
+  if (v.airing && v.behind === 0) return html`<span class="badge">Caught up</span>`;
+  if (v.airing && !air && v.status !== "upcoming") return html`<span class="badge">Airing · E${v.airing.next.episode} ${inText(v.airing.next.at)}</span>`;
   if (v.status === "caught" && v.upcoming) return html`<span class="badge">${entryTitle(v.upcoming, store.media) || "More"} announced</span>`;
   if (v.cur && v.pos?.total != null && v.status === "watching") return html`<span class="badge">${v.pos.total - v.pos.ep} left</span>`;
   return null;
@@ -190,7 +201,7 @@ function Bar({ show }) {
   })}</div>`;
 }
 
-function MetaLines({ show, v, type }) {
+function MetaLines({ show, v, type, env }) {
   const media = store.media, m = leadMedia(show, media), out = [];
   if (type === "manga") {
     if (m) {
@@ -209,18 +220,18 @@ function MetaLines({ show, v, type }) {
     if (v.status === "upcoming") out.push([premiereText(m), "air"]);
     else if (v.airing) out.push([airText(show, v, media), "air"]);
   }
-  if (!m) out.push(store.resolve?.running ? "Looking it up…" : "Not found on AniList. Flip the card and use Fix match");
+  if (!m) out.push(env.running ? "Looking it up…" : "Not found on AniList. Flip the card and use Fix match");
   if (show.with) out.push(`With ${show.with}`);
   if (show.notes) out.push([show.notes, UNC_RE.test(show.notes) ? "unc" : "notes"]);
   return out.map(x => Array.isArray(x) ? html`<div class=${"meta " + x[1]} title=${x[2] || null}>${x[0]}</div>` : html`<div class="meta">${x}</div>`);
 }
 
 // ▶: opens the next episode (or chapter) on your site; asks for a link when there's none; Shift+click changes it.
-export function PlayLink({ show, v, type, class: cls = "play", children }) {
+export function PlayLink({ show, v, type, env, class: cls = "play", children }) {
   const nx = v.next, manga = type === "manga";
   if (!nx) return html`<a class=${cls} aria-disabled="true" data-tip=${manga ? "No more chapters" : "No more episodes"}>${children || "▶"}</a>`;
   const link = nx.linkEntry?.link || "";
-  const url = link ? watchUrl(link, nx.ep) : manga ? siteSearch(store.settings.msearch, show.title) : "";
+  const url = link ? watchUrl(link, nx.ep) : manga ? siteSearch(env.msite, show.title) : "";
   const label = manga ? `chapter ${nx.ep}` : nx.entry.kind === "movie" ? "the movie" : `${nx.season ? `S${nx.season} ` : ""}E${nx.ep}`;
   const tip = url ? `${manga ? "Read" : "Watch"} ${label} · Shift+click to change link` : manga ? "Set your manga site or paste a chapter link" : `Paste a link to watch ${label}`;
   const click = async ev => {
@@ -242,15 +253,15 @@ function seasonTitle(show, v, media, lang) {
 
 // The title link: your site's search for the saved name (Ctrl+click renames; no site set asks for one).
 // Manga: the next chapter's link, else the manga site's search, else the AniList page.
-function TitleLink({ show, v, type, lang }) {
+function TitleLink({ show, v, type, lang, env }) {
   const media = store.media, st = seasonTitle(show, v, media, lang), name = shownTitle(show, media, lang);
   let href, tip;
   if (type === "manga") {
-    const link = v.next?.linkEntry?.link, site = store.settings.msearch;
+    const link = v.next?.linkEntry?.link, site = env.msite;
     href = link ? watchUrl(link, v.next.ep) : site ? siteSearch(site, show.title) : leadMedia(show, media)?.url || "";
     tip = link ? "Open on your site" : site ? "Search on your site" : "Set your manga site";
   } else {
-    const site = store.settings.search;
+    const site = env.site;
     href = site ? siteSearch(site, show.title) : "";
     tip = site ? "Search on your site" : "Set your streaming site";
   }
@@ -301,7 +312,7 @@ export function StatusPick({ show, type }) {
 
 // The front: status, title, position, bar, details, and the controls. `onFlip` null hides the flip button (opened card);
 // `lead` shows the synopsis always and leaves out the "2 Movies · OVA" chip.
-export function Front({ show, v, type, lang, onFlip, onOpen, lead }) {
+export function Front({ show, v, type, lang, env, onFlip, onOpen, lead }) {
   const media = store.media, p = v.pos, labels = STATUS_LABELS[type];
   const extras = Object.entries(v.extras);
   const m = leadMedia(show, media);
@@ -313,10 +324,10 @@ export function Front({ show, v, type, lang, onFlip, onOpen, lead }) {
         <span class=${"stchip st-" + v.status}>${labels[v.status]}</span>
         ${dev && html`<span class="draws">drawn ${dev.draws[show.id] || 0}×</span>`}
       </div>
-      <${TitleLink} show=${show} v=${v} type=${type} lang=${lang} />
-      <div class="prog"><span class="pos">${posText(v, "season", type)}</span><${Badge} v=${v} /></div>
+      <${TitleLink} show=${show} v=${v} type=${type} lang=${lang} env=${env} />
+      <div class="prog"><span class="pos">${posText(v, "season", type)}</span><${Badge} v=${v} type=${type} /></div>
       <${Bar} show=${show} />
-      <${MetaLines} show=${show} v=${v} type=${type} />
+      <${MetaLines} show=${show} v=${v} type=${type} env=${env} />
       ${!lead && extras.length > 0 && html`<button type="button" class="extras" data-tip="Open the show: every season, movie and OVA" onClick=${() => onOpen?.(show.id)}>
         <${Icon} name="grid" class="" />${extras.map(([k, n]) => (n > 1 ? n + " " : "") + KIND_LABEL[k] + (n > 1 ? "s" : "")).join(" · ")}</button>`}
       ${m?.desc && html`<div class=${"synopsis" + (lead ? " always" : "")}>${m.desc}</div>`}
@@ -327,7 +338,7 @@ export function Front({ show, v, type, lang, onFlip, onOpen, lead }) {
         : p && html`${seasons && type === "anime" && html`<${Picker} options=${seasons} value=${p.season} label="Choose season"
               onPick=${n => { const sets = seasonJumpSets(show, media, n); if (sets.length) progress(show.id, sets); }} />`}
             <${Stepper} show=${show} v=${v} type=${type} />`}
-        <${PlayLink} show=${show} v=${v} type=${type} />
+        <${PlayLink} show=${show} v=${v} type=${type} env=${env} />
         ${type === "anime" && html`<button type="button" class="icon" aria-label="Mark the next one watched"
           data-tip=${movie ? "Mark the movie watched" : v.next ? `Mark ${v.next.season ? `S${v.next.season} ` : ""}E${v.next.ep} watched` : "Nothing newer to mark"}
           onClick=${() => checkNext(show, v)}><${Icon} name="check" class="" /></button>`}
@@ -374,10 +385,11 @@ export function Back({ show, type, lang, onDone }) {
   </div>`;
 }
 
-function Card({ id, type, lang, onOpen }) {
+function Card({ id, type, lang, site, msite, running, onOpen }) {
   const { show, v } = useShowView(id);
   const li = useRef(), height = useRef(0);
   const [back, setBack] = useState(false);
+  const env = { site, msite, running };
   const dev = globalThis.__animusDev;
   if (dev) dev.draws[id] = (dev.draws[id] || 0) + 1;
   if (!show) return null;
@@ -393,7 +405,7 @@ function Card({ id, type, lang, onOpen }) {
   return html`<li ref=${li} class=${cls} data-id=${id} style=${back ? { minHeight: height.current + "px" } : null} onClick=${open}
       tabindex=${back ? null : "0"} onKeyDown=${ev => { if (ev.key === "Enter" && ev.target === ev.currentTarget) onOpen(id); }}>
     ${back ? html`<${Back} show=${show} type=${type} lang=${lang} onDone=${turn} />`
-      : html`<${Cover} show=${show} v=${v} type=${type} /><div class="body front"><${Front} show=${show} v=${v} type=${type} lang=${lang} onFlip=${turn} onOpen=${onOpen} /></div>`}
+      : html`<${Cover} show=${show} v=${v} type=${type} /><div class="body front"><${Front} show=${show} v=${v} type=${type} lang=${lang} env=${env} onFlip=${turn} onOpen=${onOpen} /></div>`}
   </li>`;
 }
 

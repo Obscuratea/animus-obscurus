@@ -100,7 +100,7 @@ def entry_json(e):
             "user_placed": bool(e["user_placed"]), "watched": e["watched"], "link": e["link"], "rating": e["rating"],
             "notes": e["notes"], "query": e["query"],
             "match": {"conf": e["match_conf"], "manual": bool(e["match_manual"]), "ok": bool(e["match_ok"]),
-                      "search": e["match_search"]}}
+                      "search": e["match_search"], "at": e["match_at"]}}
 
 
 def show_json(row, entries, media_rows):

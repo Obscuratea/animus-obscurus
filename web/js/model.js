@@ -225,7 +225,7 @@ const MINOR_RE = /\b(ova|oad|specials?|recap|shorts?|chibi|pilot|mini|music|pv|o
 const A_MINOR = { SPECIAL: "a special", OVA: "an OVA", MUSIC: "a music video", TV_SHORT: "a short" };
 export function needsCheck(e, media, name) {
   if (!e.on_list || e.match?.manual || e.match?.ok) return "";
-  if (e.media_id == null) return "Not found";
+  if (e.media_id == null) return e.match?.at ? "Not found" : "";   // only once matching has tried it (match.at), as 1.x
   const m = mediaOf(media, e.media_id), fmt = m?.format, conf = e.match?.conf;
   name = name || e.query || "";
   if (!name) return "";   // entries the chain added (no name of yours to compare)

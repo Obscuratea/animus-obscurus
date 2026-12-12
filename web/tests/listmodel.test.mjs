@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   matchesSearch, passes, emptyFilters, filtersOn, filterOptions, sortShows, tabCounts, continuePicks, matchDoubt, doubts,
-  duplicateGroups, shownTitle, premiereText, untilText, airText, epOptions, savedTab, leadEntry, mangaKind, hasNew,
+  duplicateGroups, saver, shownTitle, premiereText, untilText, airText, epOptions, savedTab, leadEntry, mangaKind, hasNew,
 } from "../js/listmodel.js";
 import { view } from "../js/model.js";
 
@@ -112,7 +112,8 @@ test("continue shelf: shows being watched with a next episode, newest activity f
 
 test("match doubts (1.x reasons); manual and approved matches are left alone", () => {
   const m = media(anime(1, { format: "OVA" }), anime(2, { format: "TV" }), anime(3, { format: "MOVIE" }));
-  assert.equal(matchDoubt(ent({ media_id: null, query: "X" }), m), "Not found");
+  assert.equal(matchDoubt(ent({ media_id: null, query: "X", match: { at: 1790000000 } }), m), "Not found");
+  assert.equal(matchDoubt(ent({ media_id: null, query: "X", match: { at: null } }), m), "");   // matching hasn't tried it yet
   assert.equal(matchDoubt(ent({ media_id: 1, query: "Bleach", match: { conf: 0.9 } }), m), "Matched to an OVA");
   assert.equal(matchDoubt(ent({ media_id: 1, query: "Bleach OVA", match: { conf: 0.9 } }), m), "");
   assert.equal(matchDoubt(ent({ media_id: 1, query: "Bleach", match: { conf: 0.96 } }), m), "");
@@ -172,4 +173,26 @@ test("air line counts season episodes across parts; lead entry is the root's", (
   assert.ok(hasNew(view(one, m)));
   const r = show([ent({ media_id: 9, on_list: false }), ent({ media_id: 7 })], { root: 7 });
   assert.equal(leadEntry(r).media_id, 7);
+});
+
+test("autosave: saves 600 ms after the last keystroke, flushes on close, skips unchanged values", () => {
+  let now = 0, q = [];
+  const t = { set: (fn, ms) => { const x = { at: now + ms, fn }; q.push(x); return x; }, clear: x => { q = q.filter(y => y !== x); } };
+  const tick = ms => { now += ms; for (const x of q.filter(x => x.at <= now)) { q = q.filter(y => y !== x); x.fn(); } };
+  const saved = [];
+  const s = saver(v => saved.push(v), "old", 600, t);
+  s.input("a"); tick(300); s.input("ab"); tick(599);
+  assert.deepEqual(saved, []);
+  tick(1);
+  assert.deepEqual(saved, ["ab"]);
+  s.input("abc"); s.flush();                       // the card closes before the timer
+  assert.deepEqual(saved, ["ab", "abc"]);
+  tick(1000);
+  assert.deepEqual(saved, ["ab", "abc"]);          // the timer was cleared: no second save
+  s.flush();
+  assert.deepEqual(saved, ["ab", "abc"]);          // nothing pending
+  s.input("abc"); s.flush();
+  assert.deepEqual(saved, ["ab", "abc"]);          // same as last saved
+  s.set("from undo"); s.input("from undo"); s.flush();
+  assert.deepEqual(saved, ["ab", "abc"]);
 });

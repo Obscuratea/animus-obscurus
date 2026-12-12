@@ -13,7 +13,9 @@ A personal anime and manga tracker that runs on your own computer. No account, n
 
 ## Latest release features
 
-![Animus Obscurus v1.6.0: a manga tracker with its own list, Discover and Stats](docs/latest-release.png)
+![Animus Obscurus 1.6.0, before 2.0: the manga tracker with its own list, Discover and Stats](docs/latest-release.png)
+
+*Screenshot from 1.6.0. The 2.0 cards look different.*
 
 **v2.0.0** is a rebuild: progress per season, Undo, new cards you can open to see every season, and your list in its own data folder. A 1.x list comes over by itself on the first start. **[Get the latest release](../../releases/latest)**. The full list of changes is in [CHANGELOG.md](CHANGELOG.md), and in the app under the gear menu → What's new.
 

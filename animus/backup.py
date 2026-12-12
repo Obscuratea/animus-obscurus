@@ -119,6 +119,7 @@ def restore(zip_bytes):
                 src.backup(live)
             finally:
                 src.close()
+            db.replaced()   # a resolver pass that began before this can't write into the restored list
     count = live.execute("SELECT COUNT(*) FROM shows WHERE type = 'anime'").fetchone()[0]
     manga = live.execute("SELECT COUNT(*) FROM shows WHERE type = 'manga'").fetchone()[0]
     migrate.wake_resolver()

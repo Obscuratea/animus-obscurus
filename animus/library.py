@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib
 import importlib.util
+import re
 import time
 
 from . import anilist, db
@@ -260,7 +261,7 @@ def _restore(c, snap):
             new = _rescue(c, sid, entries)
             if new is not None:
                 rescued.append(new)
-            c.execute("DELETE FROM shows WHERE id = ?", (sid,))
+            _delete_show(c, sid)
     return rescued
 
 
@@ -485,14 +486,18 @@ def _new_show(c, type, title, root=None, aliases=None):
                      (type, title, jdump(aliases or []), root, t, t)).lastrowid
 
 
+LOOKUP_WAIT = 6   # seconds an add or a pick waits for AniList before going on without its data
+
+
 def ensure_media(media_id, show_type):
-    """Make sure a media row exists for an id the page picked (asks AniList once; best effort, the resolver fills it later)."""
+    """Make sure a media row exists for an id the page picked (asks AniList once, briefly; best effort, the resolver
+    fills it in later)."""
     c = db.conn()
     if c.execute("SELECT 1 FROM media WHERE id = ?", (media_id,)).fetchone():
         return
     try:
         q = MANGA_NODE_QUERY if show_type == "manga" else ANIME_NODE_QUERY
-        node = anilist.gql(q, {"id": media_id})
+        node = anilist.gql(q, {"id": media_id}, timeout=LOOKUP_WAIT, max_wait=LOOKUP_WAIT)
     except Exception as e:
         print("media lookup failed:", media_id, e)
         return
@@ -631,7 +636,7 @@ def remove_show(show_id):
         show = _show(c, show_id)
         snap = _Snap(c)
         snap.watch(show_id)
-        c.execute("DELETE FROM shows WHERE id = ?", (show_id,))
+        _delete_show(c, show_id)
         ev = _event(c, snap, show, "remove", f"Removed {show['title']}")
         out = _change(c, [], [show_id], ev)
     wake_friends()
@@ -716,7 +721,7 @@ def _emptied(c, show_id):
     """A show with nothing the user put on the list is removed (its AniList-linked extras go with it)."""
     if c.execute("SELECT 1 FROM entries WHERE show_id = ? AND on_list = 1", (show_id,)).fetchone():
         return False
-    c.execute("DELETE FROM shows WHERE id = ?", (show_id,))
+    _delete_show(c, show_id)
     return True
 
 
@@ -751,6 +756,8 @@ def move_entry(entry_id, to):
                   (target, MAX_COUNT, entry_id))
         _renumber(c, target)
         c.execute("UPDATE shows SET chain_at = NULL, updated_at = ? WHERE id IN (?, ?)", (now(), target, src["id"]))
+        if not c.execute("SELECT 1 FROM entries WHERE show_id = ? AND on_list = 1", (src["id"],)).fetchone():
+            _carry(c, _show(c, target), src, entry_id)   # the old show goes: its rating, notes, people and pin come along
         removed = [src["id"]] if _emptied(c, src["id"]) else []
         if not removed:
             _renumber(c, src["id"])
@@ -766,29 +773,100 @@ def _join(a, b):
     return a if not b or b == a else b if not a else f"{a} · {b}"
 
 
+def _delete_show(c, show_id):
+    """Every show deletion goes here: ids are used again, so what is kept about a show by id goes with it."""
+    c.execute("DELETE FROM meta WHERE key = ?", (v1_progress_key(show_id),))
+    c.execute("DELETE FROM shows WHERE id = ?", (show_id,))
+
+
+def _join_names(a, b):
+    """"Ann, Sam" + "sam, Bob" -> "Ann, Sam, Bob" (names compared without case)."""
+    out = []
+    for w in f"{a or ''},{b or ''}".split(","):
+        w = w.strip()
+        if w and w.lower() not in [x.lower() for x in out]:
+            out.append(w)
+    return ", ".join(out)
+
+
+def _add_line(text, line):
+    text, line = (text or "").strip(), (line or "").strip()
+    if not line or line in text.split("\n"):
+        return text
+    return f"{text}\n{line}".strip()
+
+
+def _carry(c, into, frm, entry_id):
+    """Show `frm` goes away and its entries are now in show `into` (gathered, merged, or its last entry moved): `into`
+    keeps its own rating, notes and cover; where frm's differ they go on `entry_id` (frm's first entry on the list),
+    as the migration does with a second row's. Watching-with names are joined; pinned, recommended and an override
+    carry over; frm's names become other names of into."""
+    e = c.execute("SELECT * FROM entries WHERE id = ?", (entry_id,)).fetchone() if entry_id is not None else None
+    e_rating, e_notes = (e["rating"], e["notes"]) if e is not None else (None, "")
+    extra = []
+    rating = into["rating"]
+    if frm["rating"] is not None and frm["rating"] != rating:
+        if rating is None:
+            rating = frm["rating"]
+        elif e is not None and e_rating is None:
+            e_rating = frm["rating"]
+        elif e is None or e_rating != frm["rating"]:
+            extra.append(f"Rating from {frm['title']}: {frm['rating']}")
+    notes, fn = into["notes"] or "", (frm["notes"] or "").strip()
+    if fn and fn != notes.strip():
+        if not notes.strip():
+            notes = frm["notes"]
+        else:
+            extra.insert(0, fn)
+    cover = into["cover_url"]
+    if frm["cover_url"] and frm["cover_url"] != cover:
+        if not cover:
+            cover = frm["cover_url"]
+        else:
+            extra.append(f"Cover from {frm['title']}: {frm['cover_url']}")
+    for line in extra:
+        if e is not None:
+            e_notes = _add_line(e_notes, line)
+        else:
+            notes = _add_line(notes, line)
+    if e is not None and (e_rating, e_notes) != (e["rating"], e["notes"]):
+        c.execute("UPDATE entries SET rating = ?, notes = ? WHERE id = ?", (e_rating, e_notes, e["id"]))
+    aliases = [a for a in dict.fromkeys(jget(into["aliases"], []) + [frm["title"]] + jget(frm["aliases"], []))
+               if a != into["title"]]
+    c.execute("UPDATE shows SET aliases = ?, pinned = ?, rec = ?, rating = ?, notes = ?, with_who = ?, override = ?, "
+              "cover_url = ?, added_at = ?, updated_at = ?, chain_at = NULL WHERE id = ?",
+              (jdump(aliases), max(into["pinned"], frm["pinned"]), max(into["rec"], frm["rec"]), rating, notes,
+               _join_names(into["with_who"], frm["with_who"]), into["override"] or frm["override"], cover,
+               min(into["added_at"], frm["added_at"]), now(), into["id"]))
+
+
 def absorb(c, into, frm, by_user):
-    """Move every entry of show `frm` into show `into` and delete `frm` (1.x merge rules for the show's fields)."""
+    """Move every entry of show `frm` into show `into` and delete `frm`. The show's fields follow _carry."""
     into, frm = _show(c, into), _show(c, frm)
-    for e in _entries(c, frm["id"]):
+    ents = _entries(c, frm["id"])
+    first = next((e for e in ents if e["on_list"]), ents[0] if ents else None)
+    landed = None
+    for e in ents:
         d = _show_entry_with(c, into["id"], e["media_id"])
         if d is not None:
             c.execute("UPDATE entries SET watched = ?, on_list = ?, counted = ?, link = ?, notes = ?, rating = ? WHERE id = ?",
                       (max(d["watched"], e["watched"]), max(d["on_list"], e["on_list"]), max(d["counted"], e["counted"]),
                        d["link"] or e["link"], _join(d["notes"], e["notes"]),
                        d["rating"] if d["rating"] is not None else e["rating"], d["id"]))
+            if d["rating"] is not None and e["rating"] is not None and d["rating"] != e["rating"]:
+                c.execute("UPDATE entries SET notes = ? WHERE id = ?",
+                          (_add_line(_join(d["notes"], e["notes"]), f"Rating from {frm['title']}: {e['rating']}"), d["id"]))
             c.execute("DELETE FROM entries WHERE id = ?", (e["id"],))
+            if first is not None and e["id"] == first["id"]:
+                landed = d["id"]
         else:
             c.execute("UPDATE entries SET show_id = ?, position = ?, user_placed = ? WHERE id = ?",
                       (into["id"], MAX_COUNT + e["position"], 1 if by_user else e["user_placed"], e["id"]))
-    aliases = [a for a in dict.fromkeys(jget(into["aliases"], []) + [frm["title"]] + jget(frm["aliases"], []))
-               if a != into["title"]]
-    c.execute("UPDATE shows SET aliases = ?, pinned = ?, rec = ?, rating = ?, notes = ?, with_who = ?, override = ?, "
-              "cover_url = ?, added_at = ?, updated_at = ?, chain_at = NULL WHERE id = ?",
-              (jdump(aliases), max(into["pinned"], frm["pinned"]), max(into["rec"], frm["rec"]),
-               into["rating"] if into["rating"] is not None else frm["rating"], _join(into["notes"], frm["notes"]),
-               into["with_who"] or frm["with_who"], into["override"] or frm["override"], into["cover_url"] or frm["cover_url"],
-               min(into["added_at"], frm["added_at"]), now(), into["id"]))
-    c.execute("DELETE FROM shows WHERE id = ?", (frm["id"],))
+            if first is not None and e["id"] == first["id"]:
+                landed = e["id"]
+    _carry(c, into, frm, landed)
+    c.execute("UPDATE OR IGNORE meta SET key = ? WHERE key = ?", (v1_progress_key(into["id"]), v1_progress_key(frm["id"])))
+    _delete_show(c, frm["id"])
     _renumber(c, into["id"])
 
 
@@ -1045,3 +1123,86 @@ def sync_chain(show_id, chain, related):
         first = next((e for e in _entries(c, show_id) if e["media_id"] is not None and e["on_list"]), None)
         root = chain_ids[0] if chain_ids else (first["media_id"] if first else show["root_media"])
         c.execute("UPDATE shows SET root_media = ?, chain_at = ? WHERE id = ?", (root, now(), show_id))
+        if show["type"] == "anime":
+            _spread_v1_progress(c, show_id)
+
+
+V1_PROG_RE = re.compile(r"^S(\d+)(?:\s*E(\d+))?$", re.I)   # 1.x "S3 E4" (migrate.PROG_RE)
+
+
+def v1_progress_key(show_id):
+    return f"v1_progress:{show_id}"
+
+
+def _spread_v1_progress(c, show_id):
+    """A migrated 1.x row said "S3 E4" but its seasons weren't linked then (migrate.py keeps it in meta). Once the chain
+    reaches that season, and nothing was watched on the show since, spread it the way the migration does: seasons
+    before n fully watched (or not counted, for a row added at season n), m episodes over season n's parts."""
+    key = v1_progress_key(show_id)
+    row = c.execute("SELECT value FROM meta WHERE key = ?", (key,)).fetchone()
+    if row is None:
+        return
+    want = jget(row[0], {}) or {}
+    m = V1_PROG_RE.match(str(want.get("prog") or "").strip())
+    seasons = {}
+    for e in _entries(c, show_id):
+        if e["kind"] == "season" and e["media_id"] is not None and e["season"]:
+            seasons.setdefault(e["season"], []).append(e)
+    if m and seasons and max(seasons) < int(m.group(1)):
+        return   # the chain doesn't reach that season yet
+    since = c.execute("SELECT 1 FROM events WHERE show_id = ? AND source != 'v1' AND undone = 0 AND kind IN "
+                      "('progress', 'started', 'finished') AND t >= ? LIMIT 1", (show_id, int(want.get("t") or 0))).fetchone()
+    c.execute("DELETE FROM meta WHERE key = ?", (key,))
+    if not m or not seasons or since:
+        return
+    left = want.get("left") or {}
+    root = want.get("root")
+    if root is None or str(root) not in left or root not in {e["media_id"] for e in _entries(c, show_id)}:
+        return   # not the show the migration kept this for
+    if any(e["watched"] > (left.get(str(e["media_id"])) or 0) for e in _entries(c, show_id)):
+        return   # watched further since (gathered in, imported): leave it, and the note
+
+    n, ep = int(m.group(1)), int(m.group(2) or 0)
+    status = want.get("status")
+    media = get_media(c, [e["media_id"] for es in seasons.values() for e in es])
+    for es in seasons.values():
+        es.sort(key=lambda e: (e["part"] or 0, e["position"]))
+    unknown = False
+
+    def put(e, w):   # never lowers
+        c.execute("UPDATE entries SET watched = MAX(watched, ?) WHERE id = ?", (w, e["id"]))
+
+    for sn in range(1, n):
+        for e in seasons.get(sn, []):
+            if ep > 0 or status != "not started":
+                r = released(e, media, "anime")
+                if r is None:
+                    unknown = True
+                else:
+                    put(e, r)
+            elif not e["watched"]:
+                c.execute("UPDATE entries SET counted = 0 WHERE id = ?", (e["id"],))
+    parts = seasons.get(n, [])
+    if ep > 0:
+        rem = ep
+        for k, e in enumerate(parts):
+            r = released(e, media, "anime")
+            take = rem if (k == len(parts) - 1 or r is None) else min(rem, r)
+            put(e, take)
+            rem -= take
+            if rem <= 0:
+                break
+    if status == "finished":
+        for e in parts:
+            r = released(e, media, "anime")
+            if r is None:
+                unknown = True
+            else:
+                put(e, max(r, ep if len(parts) == 1 else 0))
+    show = c.execute("SELECT notes, override FROM shows WHERE id = ?", (show_id,)).fetchone()
+    line = f"1.x progress: {want.get('prog')}"
+    notes = "\n".join(x for x in (show["notes"] or "").split("\n") if x.strip() != line)
+    override = show["override"]
+    if want.get("override") == "finished" and override == "finished" and not unknown:
+        override = None   # it was only set because the season lengths weren't known
+    c.execute("UPDATE shows SET notes = ?, override = ? WHERE id = ?", (notes, override, show_id))

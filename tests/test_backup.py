@@ -154,5 +154,79 @@ class Endpoints(Base):
         self.assertEqual(paths.legacy_dir(app, self.data), None)   # renamed: it won't be picked up again
 
 
+class RestoreWhileResolving(Base):
+    """A resolver pass that started before a restore can't write into the restored list (final review M5)."""
+
+    def test_writes_of_an_older_pass_are_refused(self):
+        from unittest import mock
+        from animus import resolver
+        self.migrate_dev()
+        blob = backup.make_backup()
+        n = db.conn().execute("SELECT COUNT(*) FROM shows").fetchone()[0]
+        with db.pinned():   # the resolver's thread, mid-pass
+            with mock.patch.object(migrate, "wake_resolver"):
+                backup.restore(blob)
+            with self.assertRaises(db.Stale):
+                with db.tx() as c:
+                    c.execute("DELETE FROM shows")
+        self.assertEqual(db.conn().execute("SELECT COUNT(*) FROM shows").fetchone()[0], n)
+        with db.tx() as c:   # other writers go on as before
+            c.execute("UPDATE shows SET notes = 'x' WHERE id = (SELECT MIN(id) FROM shows)")
+        # the pass stops quietly and runs again on the restored list
+        resolver.wake_event.clear()
+        with mock.patch.object(resolver, "resolve_all", side_effect=db.Stale()), redirect_stdout(self.out):
+            resolver.run_once()
+        self.assertEqual(resolver.resolve_state["error"], "")
+        self.assertTrue(resolver.wake_event.is_set())
+        resolver.wake_event.clear()
+
+
+class BringInFailure(Base):
+    """A failed "Bring in an older Animus folder" answers with its error only; it doesn't lock the page (final review C2)."""
+
+    def bad_folder(self):
+        bad = os.path.join(self.tmp.name, "bad")
+        os.makedirs(bad)
+        with open(os.path.join(bad, migrate.ANIME_SHEET), "wb") as f:
+            f.write(b"not a zip")
+        return bad
+
+    def status(self):
+        return json.loads(call("GET", "/api/status").body)
+
+    def test_failed_bring_in_keeps_the_first_report(self):
+        self.migrate_dev()
+        first = db.meta("migration_report")
+        with redirect_stdout(self.out), redirect_stderr(self.out):
+            r = call("POST", "/api/migrate", json.dumps({"folder": self.bad_folder()}).encode())
+        rep = json.loads(r.body)
+        self.assertEqual((r.status, rep["ok"]), (200, False))
+        self.assertIn("couldn't be read", rep["error"])
+        self.assertEqual(db.meta("migration_report"), first)
+        st = self.status()
+        self.assertTrue(st["migration"]["ok"])
+        self.assertTrue(st["has_shows"])
+
+    def test_failed_bring_in_on_an_empty_list_writes_no_report(self):
+        with redirect_stdout(self.out), redirect_stderr(self.out):
+            r = call("POST", "/api/migrate", json.dumps({"folder": self.bad_folder()}).encode())
+        self.assertFalse(json.loads(r.body)["ok"])
+        self.assertIsNone(db.meta("migration_report"))
+        self.assertEqual(self.status()["has_shows"], False)
+
+    def test_try_again_after_a_failed_first_start(self):
+        bad = self.bad_folder()
+        with redirect_stdout(self.out), redirect_stderr(self.out):
+            self.assertFalse(migrate.migrate(bad, data_dir=None)["ok"])   # the automatic first-start migration
+        self.assertFalse(self.status()["migration"]["ok"])
+        shutil.copy(os.path.join(self.src, migrate.ANIME_SHEET), os.path.join(bad, migrate.ANIME_SHEET))   # fixed
+        with redirect_stdout(self.out), redirect_stderr(self.out):
+            r = call("POST", "/api/migrate", json.dumps({"folder": bad}).encode())
+        self.assertTrue(json.loads(r.body)["ok"], r.body)
+        st = self.status()
+        self.assertTrue(st["migration"]["ok"])   # the failed report is replaced
+        self.assertTrue(st["has_shows"])
+
+
 if __name__ == "__main__":
     unittest.main()

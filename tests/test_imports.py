@@ -122,6 +122,13 @@ class Mal(Base):
         self.assertEqual(self.show("Kappa Parent")["rating"], 5)
         self.assertEqual(r["merged"], 1)
 
+    def test_linked_entry_keeps_more_progress(self):
+        with db.tx() as c:   # watched further than the import says (an optional entry with progress)
+            c.execute("UPDATE entries SET watched = 10 WHERE media_id = 5010")
+        self.run_mal()
+        e = db.conn().execute("SELECT * FROM entries WHERE media_id = 5010").fetchone()
+        self.assertEqual((e["on_list"], e["watched"]), (1, 10))
+
     def test_dated_events(self):
         self.run_mal()
         ev = [e for e in h.events() if e["source"] == "import"]

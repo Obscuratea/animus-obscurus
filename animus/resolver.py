@@ -47,10 +47,12 @@ def loop(max_runs=None):
 def run_once():
     """One full pass. Errors (AniList down, rate limited) are kept in resolve_state; nothing half-done is saved for
     the step that failed, and the next wake tries again."""
-    with _run_lock:
+    with _run_lock, db.pinned():
         resolve_state.update(running=True, error="")
         try:
             resolve_all()
+        except db.Stale:   # the list was restored meanwhile: start over on the restored one
+            wake()
         except Exception as e:
             resolve_state["error"] = str(e) or type(e).__name__
             print("resolve failed:", resolve_state["error"])
@@ -277,6 +279,8 @@ def sync_chains():
                 for mid in [p["media_id"] for p in chain] or [root["media_id"]]:
                     rel += related_ids(nodes.get(mid))
                 library.sync_chain(sid, chain, rel)
+            except db.Stale:
+                raise
             except Exception as e:   # one show's odd data doesn't stop the rest (1.x)
                 print("seasons failed:", sid, e)
                 failed.add(sid)

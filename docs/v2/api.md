@@ -41,7 +41,7 @@ web/tests/                node --test
 
 ```sql
 CREATE TABLE settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);            -- value is JSON
-CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);                -- 'created_at', 'migrated_from', 'migration_report'
+CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);                -- 'created_at', 'migrated_from', 'migration_report', 'v1_progress:<show id>'
 CREATE TABLE media(
   id INTEGER PRIMARY KEY,            -- AniList id
   type TEXT NOT NULL,                -- 'ANIME' | 'MANGA'
@@ -215,25 +215,25 @@ Library (new):
 | Method | Path | Body / query | Response |
 |---|---|---|---|
 | GET | `/api/library` | `type=anime\|manga` | `{"shows": [Show], "media": {id: Media}, "resolve": Resolve}` |
-| GET | `/api/status` | | `{"version", "resolve": Resolve, "migration": MigrationReport \| null, "data_dir"}` |
+| GET | `/api/status` | | `{"version", "resolve": Resolve, "migration": MigrationReport \| null, "has_shows": bool, "data_dir"}`. `migration` is the first-start migration's report; the page shows the failure screen only while `has_shows` is false |
 | GET | `/api/ids` | | `[int]` every media id in any anime entry plus every relation id of season media (anime only; for "On your list") |
 | POST | `/api/shows` | `{"type", "media_id"?, "title"?}` | Change (show created at once with one entry; chain filled in by the resolver) |
 | PATCH | `/api/shows/<id>` | any of `title, aliases, pinned, rec, rating, notes, with, override, cover_url` | Change |
 | DELETE | `/api/shows/<id>` | | Change (undoable) |
-| POST | `/api/shows/<id>/merge` | `{"from": id}` | Change |
+| POST | `/api/shows/<id>/merge` | `{"from": id}` | Change. The show keeps its rating, notes and cover; the other show's go on its first entry when they differ; "with" names are joined |
 | POST | `/api/progress` | `{"show_id", "set": [{"entry_id", "watched"}]}` | Change |
 | PATCH | `/api/entries/<id>` | any of `counted, link, rating, notes` | Change |
-| POST | `/api/entries/<id>/move` | `{"to": show_id \| "new"}` | Change |
+| POST | `/api/entries/<id>/move` | `{"to": show_id \| "new"}` | Change. Moving a show's last entry on the list carries that show's fields over, as merge does |
 | POST | `/api/entries/<id>/match` | `{"media_id"}` or `{"search"}` or `{"ok": true}` or `{"auto": true}` | Change |
 | POST | `/api/undo` | `{"event_id"?}` | Change (event = the undone one, `undoable: false`) |
 | GET | `/api/events` | `since=<t>&type=anime\|manga` | `[Event]` (all sources, newest last) |
 | GET | `/api/media/<id>` | `info=1` fetches info now if stale | `Media` |
 | POST | `/api/import` | `{"format": "mal"\|"animeplanet", "text"}` (MAL `.gz` is unzipped by the page) | `{"added", "merged", "skipped", "wont", "events", "note"}` |
 | GET | `/api/export.xlsx` | `type=anime\|manga` | xlsx download, 1.x sheet columns |
-| POST | `/api/update/rollback` | | `{ok}` then restart; 409 `{error}` when there is no `.update-backup` or an update is already running |
-| POST | `/api/migrate` | `{"folder"}` (bring in an older Animus folder) | `MigrationReport` |
+| POST | `/api/update/rollback` | | `{ok}` then restart; 409 `{error}` when there is no `.update-backup`, an update is already running, or a restart for one is on its way |
+| POST | `/api/migrate` | `{"folder"}` (bring in an older Animus folder) | `MigrationReport`. Not kept for `/api/status`, unless it is "Try again" for a failed first-start migration of that folder |
 
-Kept from 1.x (same shapes unless noted): `GET /api/settings`, `PUT /api/settings` (same keys and validation; also `layout`, `titleLang` are now saved server-side too), `GET /api/random`, `GET /api/discover`, `GET /api/calendar`, `GET /api/find`, `GET /api/img?url=`, `GET /api/cover?media=<id>` (was `?name=`), `GET /api/mascots`, `GET /assets/<file>`, `GET /api/about`, `GET /api/update`, `POST /api/update/check`, `POST /api/update/apply` (409 while another apply or rollback runs), `GET /api/changelog`, `GET /api/friends`, `POST /api/friends/remove`, `GET /api/relay`, `POST /api/relay/share|follow|sync`, `GET /api/recs/export`, `POST /api/recs/import`, `GET /api/backup` (zip now holds `animus.db` + `about.txt`), `POST /api/restore` (accepts a 2.0 or a 1.x backup), `GET /api/manga/browse`, `GET /api/manga/random`.
+Kept from 1.x (same shapes unless noted): `GET /api/settings`, `PUT /api/settings` (same keys and validation; also `layout`, `titleLang` are now saved server-side too), `GET /api/random`, `GET /api/discover`, `GET /api/calendar`, `GET /api/find`, `GET /api/img?url=`, `GET /api/cover?media=<id>` (was `?name=`), `GET /api/mascots`, `GET /assets/<file>`, `GET /api/about`, `GET /api/update`, `POST /api/update/check`, `POST /api/update/apply` (409 while another apply or rollback runs, or its restart is on its way), `GET /api/changelog`, `GET /api/friends`, `POST /api/friends/remove`, `GET /api/relay`, `POST /api/relay/share|follow|sync`, `GET /api/recs/export`, `POST /api/recs/import`, `GET /api/backup` (zip now holds `animus.db` + `about.txt`), `POST /api/restore` (accepts a 2.0 or a 1.x backup), `GET /api/manga/browse`, `GET /api/manga/random`.
 Gone: `/api/items`, `/api/known`, `/api/seasons`, `/api/info`, `/api/history*`, `/api/rename`, `/api/match/ok`, `/api/cover` POST, `/api/search`, `/api/manga/items|known|search|pick|rename` (replaced above).
 
 `Resolve` = `{"running": bool, "phase": str, "done": int, "total": int, "error": str}` (1.x phases: "Finding your shows", "Linking seasons", "Getting details"; manga adds "Finding your manga").

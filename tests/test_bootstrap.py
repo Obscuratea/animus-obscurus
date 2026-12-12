@@ -188,3 +188,23 @@ class BootstrapTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PortArgTest(unittest.TestCase):
+    """server.py (bootstrap) and animus.app read the port the same way (final review M10)."""
+
+    def test_same_rule_both_places(self):
+        from contextlib import redirect_stdout
+        from animus import app
+        boot = load_server()
+        cases = [([], 8765, ""), (["9000"], 9000, ""), (["--data", "7000", "9001"], 9001, ""), (["--open", "9002"], 9002, ""),
+                 (["oops"], 8765, "oops"), (["--data", "/x", "abc", "9003"], 8765, "abc")]
+        for argv, port, note in cases:
+            for fn in (app.port_arg, boot.port_arg):
+                out = io.StringIO()
+                with self.subTest(argv=argv, fn=fn.__module__), redirect_stdout(out):
+                    self.assertEqual(fn(argv), port)
+                if note:
+                    self.assertIn(f"{note} isn't a port number", out.getvalue())
+                else:
+                    self.assertEqual(out.getvalue(), "")

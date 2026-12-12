@@ -17,6 +17,7 @@ update_lock = threading.Lock()
 swap_lock = threading.Lock()   # one apply or rollback at a time: they share .update-new and .update-backup
 update_state = {"at": 0, "latest": "", "notes": "", "zip": "", "sha": "", "error": ""}
 RESTART = False
+RESTART_PENDING = [False]   # an apply or rollback is done and the restart is on its way: refuse another one
 _boot = [None]
 BOOT_FILE = os.path.join(paths.APP_ROOT, "server.py")   # this copy's own server.py
 _thread = [None]
@@ -31,11 +32,19 @@ class Busy(Exception):
 
 
 def _one_at_a_time(fn):
-    def run(*a, **kw):
+    """One apply or rollback at a time. With restart=True (the page's buttons), a successful one also starts the
+    restart, and every later one is refused until then, so a second click can't replace .update-backup."""
+    def run(*a, restart=False, **kw):
         if not swap_lock.acquire(blocking=False):
             raise Busy("An update is already running.")
         try:
-            return fn(*a, **kw)
+            if RESTART_PENDING[0]:
+                raise Busy("Animus is restarting for the update. Reload the page in a moment.")
+            out = fn(*a, **kw)
+            if restart:
+                RESTART_PENDING[0] = True
+                restart_soon()
+            return out
         finally:
             swap_lock.release()
     run.__name__, run.__doc__ = fn.__name__, fn.__doc__
@@ -154,21 +163,80 @@ def rollback(root=None, data_dir=None):
     shutil.rmtree(old, ignore_errors=True)
     shutil.rmtree(back, ignore_errors=True)
     if ver and b.vtuple(ver) < (2,):   # back to 1.x: it reads the sheets the migration renamed
-        restore_v1_sheets([os.path.join(root, "data"), paths.DATA_DIR if data_dir is None else data_dir])
+        dirs = [os.path.join(root, "data"), paths.DATA_DIR if data_dir is None else data_dir]
+        restore_v1_sheets(dirs)
+        move_db_aside(dirs)
 
 
 V1_SHEETS = (("Anime Watch List (before 2.0).xlsx", "Anime Watch List.xlsx"),
              ("Manga List (before 2.0).xlsx", "Manga List.xlsx"))
+DB_NAME = "animus.db"
+DB_ASIDE = "animus.db.before-1.x"
+GO_BACK_MARK = "animus.db.go-back"   # the database couldn't move while open (Windows): it moves at the next start
+DB_SUFFIXES = ("", "-wal", "-shm")
+
+
+def _dirs(dirs):
+    return list(dict.fromkeys(os.path.abspath(x) for x in dirs if x))
 
 
 def restore_v1_sheets(dirs):
-    """Give the 1.x sheets their names back (only where the original name is free). animus.db stays, so updating
-    again re-uses it."""
-    for d in dict.fromkeys(os.path.abspath(x) for x in dirs if x):
+    """Give the 1.x sheets their names back (only where the original name is free)."""
+    for d in _dirs(dirs):
         for renamed, name in V1_SHEETS:
             src, dst = os.path.join(d, renamed), os.path.join(d, name)
             if os.path.isfile(src) and not os.path.exists(dst):
                 os.replace(src, dst)
+
+
+def _move_db(d):
+    """animus.db (with its -wal and -shm) -> animus.db.before-1.x in folder d, replacing an older copy. When it is the
+    open database, the app keeps using the moved file until it restarts."""
+    src, dst = os.path.join(d, DB_NAME), os.path.join(d, DB_ASIDE)
+    live = bool(db.path()) and os.path.normcase(os.path.realpath(db.path())) == os.path.normcase(os.path.realpath(src))
+    with db.write_lock:
+        if live:
+            try:
+                db.conn().execute("PRAGMA wal_checkpoint(TRUNCATE)")
+            except Exception:
+                pass
+        os.replace(src, dst)
+        for suf in DB_SUFFIXES[1:]:
+            if os.path.lexists(dst + suf):
+                os.remove(dst + suf)
+            if os.path.lexists(src + suf):
+                os.replace(src + suf, dst + suf)
+        if live:
+            db.repoint(dst)
+
+
+def move_db_aside(dirs):
+    """Going back to 1.x: 1.x goes on with its sheets, so animus.db is put aside (kept as animus.db.before-1.x) and the
+    next 2.0 start brings the list over again from those sheets. Without a 1.x sheet there is nothing to bring over,
+    so the database stays."""
+    dirs = _dirs(dirs)
+    if not any(os.path.isfile(os.path.join(d, V1_SHEETS[0][1])) for d in dirs):
+        return
+    for d in dirs:
+        if not os.path.isfile(os.path.join(d, DB_NAME)):
+            continue
+        try:
+            _move_db(d)
+        except OSError as e:
+            print("couldn't move animus.db aside now, it moves at the next start:", e, flush=True)
+            with open(os.path.join(d, GO_BACK_MARK), "w") as f:
+                f.write("move animus.db to animus.db.before-1.x at the next start\n")
+
+
+def finish_going_back(dirs):
+    """At start, before the database opens: finish a move that couldn't happen while the file was open."""
+    for d in _dirs(dirs):
+        mark = os.path.join(d, GO_BACK_MARK)
+        if not os.path.exists(mark):
+            continue
+        if os.path.isfile(os.path.join(d, DB_NAME)):
+            _move_db(d)
+        os.remove(mark)
 
 
 def update_loop():

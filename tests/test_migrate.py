@@ -351,5 +351,194 @@ class Startup(Base):
         self.assertIsNone(db.meta("migration_report"))
 
 
+class OlderSeasonsCache(Base):
+    """1.3.x saved seasons.json without "v", 1.4.0-1.4.1 with v2, 1.4.2 with v3: same shape, still read (final review I4)."""
+
+    def test_older_versions_are_read(self):
+        v = V1(os.path.join(self.tmp.name, "v1"))
+        for base, name, ver in ((1000, "No version", None), (2000, "Version two", 2), (3000, "Version three", 3)):
+            chain_show(v, base, name, "S3 E4", "started", seasons=((12,), (13,), (12,)))
+            if ver is None:
+                v.seasons[name].pop("v")
+            else:
+                v.seasons[name]["v"] = ver
+            v.seasons[name].pop("rel")   # "rel" came with v4
+        chain_show(v, 4000, "Version nine", "S3 E4", "started", seasons=((12,), (13,), (12,)))
+        v.seasons["Version nine"]["v"] = 9   # not a shape 1.x ever wrote
+        rep = self.run_migrate(v.write())
+        self.assertTrue(rep["ok"], rep)
+        for name in ("No version", "Version two", "Version three"):
+            self.assertEqual([(e["season"], e["watched"]) for e in self.show(name)[1]], [(1, 12), (2, 13), (3, 4)], name)
+            self.assertNotIn("1.x progress", self.show(name)[0]["notes"])
+        self.assertEqual(len(self.show("Version nine")[1]), 1)
+
+    def test_damaged_entry_is_skipped(self):
+        v = V1(os.path.join(self.tmp.name, "v1"))
+        chain_show(v, 1000, "Odd", "S1 E4", "started")
+        v.seasons["Odd"]["seasons"] = [{"parts": [{"id": "x"}]}]
+        rep = self.run_migrate(v.write())
+        self.assertTrue(rep["ok"], rep)
+        self.assertEqual([(e["season"], e["watched"]) for e in self.show("Odd")[1]], [(1, 4)])
+
+
+class ProgressAfterSeasonsLinked(Base):
+    """A row 1.x never linked seasons for (or past the saved ones) keeps its S<n> E<m> until the resolver links the
+    seasons, then it is spread over them (final review I4)."""
+
+    def setUp(self):
+        super().setUp()
+        from animus import library, resolver
+        from tests import libhelp
+        self.library, self.h = library, libhelp
+        p = mock.patch.object(resolver, "wake")
+        p.start()
+        self.addCleanup(p.stop)
+        v = V1(os.path.join(self.tmp.name, "v1"))
+        v.add(row("Mob", "S3 E4", "started"), 1)                   # matched, no seasons saved
+        v.add(row("Done", "S2", "finished"), 10)
+        v.add(row("Late", "S3", "not started"), 20)
+        v.add(row("Watched since", "S3 E4", "started"), 30)
+        chain_show(v, 9600, "Past the end", "S4 E3", "started", seasons=((12,), (12,)))
+        self.rep = self.run_migrate(v.write())
+        self.assertTrue(self.rep["ok"], self.rep)
+        for base in (1, 10, 20, 30):
+            for k, n in enumerate((12, 13, 12)):
+                self.h.media(base + k, episodes=n)
+        for k in range(1, 5):
+            self.h.media(9600 + 100 * k + 1, episodes=12)
+
+    def chain(self, base, n=3):
+        return [{"media_id": base + k, "season": k + 1, "part": 1} for k in range(n)]
+
+    def sync(self, title, chain):
+        sid = self.show(title)[0]["id"]
+        self.library.sync_chain(sid, chain, [])
+        return [(e["season"], e["watched"], e["counted"]) for e in self.show(title)[1]]
+
+    def key(self, title):
+        return db.meta(f"v1_progress:{self.show(title)[0]['id']}")
+
+    def test_spread_once_the_seasons_are_linked(self):
+        self.assertIsNotNone(self.key("Mob"))
+        self.assertIn("1.x progress: S3 E4", self.show("Mob")[0]["notes"])
+        self.assertEqual(self.sync("Mob", self.chain(1, 2)), [(1, 0, 1), (2, 0, 1)])   # season 3 not linked yet: wait
+        self.assertIsNotNone(self.key("Mob"))
+        self.assertEqual(self.sync("Mob", self.chain(1)), [(1, 12, 1), (2, 13, 1), (3, 4, 1)])
+        self.assertIsNone(self.key("Mob"))
+        self.assertNotIn("1.x progress", self.show("Mob")[0]["notes"])
+        self.assertEqual(self.sync("Mob", self.chain(1)), [(1, 12, 1), (2, 13, 1), (3, 4, 1)])   # once only
+
+    def test_finished_and_not_started(self):
+        self.assertEqual(self.show("Done")[0]["override"], "finished")   # lengths weren't known at migration
+        self.assertEqual(self.sync("Done", self.chain(10)), [(1, 12, 1), (2, 13, 1), (3, 0, 1)])
+        self.assertIsNone(self.show("Done")[0]["override"])   # now they are: season 3 is simply not watched yet
+        self.assertEqual(self.sync("Late", self.chain(20)), [(1, 0, 0), (2, 0, 0), (3, 0, 1)])
+
+    def test_past_the_saved_seasons(self):
+        chain = [{"media_id": 9600 + 100 * k + 1, "season": k, "part": 1} for k in range(1, 5)]
+        self.assertEqual(self.sync("Past the end", chain), [(1, 12, 1), (2, 12, 1), (3, 12, 1), (4, 3, 1)])
+
+    def test_key_follows_a_gathered_show(self):
+        mob = self.show("Mob")[0]["id"]
+        other, _ = self.h.show("Mob II", entries=[{"media_id": 2}])
+        with db.tx() as c:
+            self.library.absorb(c, other, mob, False)
+        self.assertIsNotNone(db.meta(f"v1_progress:{other}"))
+        self.assertIsNone(db.meta(f"v1_progress:{mob}"))
+
+    def test_progress_gathered_in_after_migration_is_kept(self):
+        mob = self.show("Mob")[0]["id"]
+        other, _ = self.h.show("Mob III", entries=[{"media_id": 3, "watched": 10}])   # added in 2.0, no event
+        with db.tx() as c:
+            self.library.absorb(c, mob, other, False)
+        self.assertEqual(self.sync("Mob", self.chain(1)), [(1, 0, 1), (2, 0, 1), (3, 10, 1)])
+        self.assertIsNone(self.key("Mob"))
+        self.assertIn("1.x progress: S3 E4", self.show("Mob")[0]["notes"])   # not applied: the note stays
+
+    def test_key_goes_with_a_removed_show(self):
+        last = db.conn().execute("SELECT MAX(id) FROM shows").fetchone()[0]
+        self.assertEqual(self.show("Past the end")[0]["id"], last)
+        self.assertIsNotNone(db.meta(f"v1_progress:{last}"))
+        self.library.remove_show(last)
+        self.assertIsNone(db.meta(f"v1_progress:{last}"))
+        for i in (50, 51, 52, 53):
+            self.h.media(i)
+        ch = self.library.create_show("anime", media_id=50)
+        self.assertEqual(ch["shows"][0]["id"], last)   # the id is used again
+        self.assertEqual(self.sync(ch["shows"][0]["title"], self.chain(50, 4)), [(1, 0, 1), (2, 0, 1), (3, 0, 1), (4, 0, 1)])
+
+    def test_key_goes_when_the_last_entry_moves(self):
+        mob, (e,) = self.show("Mob")
+        other, _ = self.h.show("Elsewhere", entries=[{"media_id": 60}])
+        self.library.move_entry(e["id"], other)
+        self.assertIsNone(db.meta(f"v1_progress:{mob['id']}"))
+
+    def test_key_of_another_show_is_not_used(self):
+        # a key left behind by some other path: the show under that id now isn't the migrated one
+        mob = self.show("Mob")[0]["id"]
+        with db.tx() as c:
+            c.execute("DELETE FROM entries WHERE show_id = ?", (mob,))
+            c.execute("INSERT INTO entries(show_id, media_id, kind, season, part, position) VALUES(?, 40, 'season', 1, 1, 0)",
+                      (mob,))
+        for i in (40, 41, 42):
+            self.h.media(i)
+        self.assertEqual(self.sync("Mob", self.chain(40)), [(1, 0, 1), (2, 0, 1), (3, 0, 1)])
+        self.assertIsNone(self.key("Mob"))
+
+    def test_watched_since_migration_is_left_alone(self):
+        s, (e,) = self.show("Watched since")
+        self.library.set_progress(s["id"], [{"entry_id": e["id"], "watched": 2}])
+        self.assertEqual(self.sync("Watched since", self.chain(30)), [(1, 2, 1), (2, 0, 1), (3, 0, 1)])
+        self.assertIsNone(self.key("Watched since"))
+
+
+class RoundTrip(Base):
+    """2.0 -> back to 1.x -> edits in 1.x -> 2.0 again: the 1.x edits come over (final review C1)."""
+
+    def start(self, app):
+        out, err = quiet()
+        with mock.patch.object(paths, "APP_ROOT", app), mock.patch.object(paths, "DATA_DIR", self.data), out, err:
+            return migrate.maybe_migrate()
+
+    def restart(self, app):
+        from animus import updater
+        db.close()
+        updater.finish_going_back([self.data, os.path.join(app, "data")])
+        db.open_db(os.path.join(self.data, "animus.db"))
+        return self.start(app)
+
+    def test_edits_made_in_1x_come_over(self):
+        from animus import updater
+        app = os.path.join(self.tmp.name, "app")
+        v = V1(os.path.join(app, "data"))
+        v.add(row("Frieren", "S1 E3", "started", rating="9"), 1, [season(1, [(1, 28)])])
+        v.write()
+        self.assertTrue(self.start(app)["ok"])
+        with open(os.path.join(app, "server.py"), "w") as f:
+            f.write('VERSION = "2.0.0"\n')
+        os.makedirs(os.path.join(app, ".update-backup"))
+        with open(os.path.join(app, ".update-backup", "server.py"), "w") as f:
+            f.write('VERSION = "1.6.1"\n')
+        updater.rollback(app, data_dir=self.data)
+        self.assertIn("Anime Watch List.xlsx", os.listdir(v.path))
+        self.assertIn("animus.db.before-1.x", os.listdir(self.data))
+        # 1.x goes on with its sheet
+        v.anime[0]["progress"] = "S1 E20"
+        v.add(row("Dandadan", "S1 E5", "started"), 2, [season(1, [(2, 12)])])
+        v.write()
+        rep = self.restart(app)
+        self.assertTrue(rep and rep["ok"], rep)
+        _, ents = self.show("Frieren")
+        self.assertEqual([e["watched"] for e in ents], [20])
+        self.assertEqual([e["watched"] for e in self.show("Dandadan")[1]], [5])
+        self.assertIn("Anime Watch List (before 2.0).xlsx", os.listdir(v.path))
+        # what was in 2.0 before going back is kept aside, not lost
+        old = __import__("sqlite3").connect(os.path.join(self.data, "animus.db.before-1.x"))
+        try:
+            self.assertEqual(old.execute("SELECT title FROM shows").fetchall(), [("Frieren",)])
+        finally:
+            old.close()
+
+
 if __name__ == "__main__":
     unittest.main()

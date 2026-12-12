@@ -35,6 +35,7 @@ import { installShortcuts } from "./shortcuts.js";
 import { Tabs } from "./ui/tabs.js";
 import { Icon } from "./ui/icon.js";
 import { toast } from "./ui/toast.js";
+import { migrationView } from "./model.js";
 import { confirmAsk } from "./ui/confirm.js";
 import ListView from "./views/list.js";
 import DiscoverView from "./views/discover.js";
@@ -122,11 +123,22 @@ function ToTop() {
     onClick=${() => scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" })}><${Icon} name="chevronUp" class="" /></button>`;
 }
 
-// Shown instead of the app when moving the 1.x list into 2.0 failed. Nothing was written; the old files are as they were.
+// Shown instead of the app when moving the 1.x list into 2.0 failed on the first start and the list is still empty.
+// Nothing was written; the old files are as they were. "Try again" runs the migration of that folder again (POST /api/migrate).
 // "Go back to the old version" puts the app files from before the update back (POST /api/update/rollback), then the server restarts.
 function MigrationError({ m }) {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
+  const tryAgain = async () => {
+    if (!m.from) return location.reload();
+    setBusy(true); setMsg("Trying again…");
+    try {
+      const r = await api.migrate(m.from);
+      if (r?.ok) return location.reload();
+      setMsg("It didn't work: " + (r?.error || "unknown error"));
+    } catch (e) { setMsg("It didn't work: " + e.message); }
+    setBusy(false);
+  };
   const goBack = async () => {
     if (!await confirmAsk("Go back to the version of Animus you had before? Your list stays as it is.", { okText: "Go back" })) return;
     setBusy(true); setMsg("");
@@ -149,11 +161,27 @@ function MigrationError({ m }) {
     ${m.from && html`<p class="dim">Your list is still in ${m.from}</p>`}
     ${(m.notes || []).map(n => html`<p class="dim">${n}</p>`)}
     <div class="row">
-      <button type="button" disabled=${busy} onClick=${() => location.reload()}>Try again</button>
+      <button type="button" disabled=${busy} onClick=${tryAgain}>Try again</button>
       <button type="button" class="addbtn" disabled=${busy} onClick=${goBack}>Go back to the old version</button>
     </div>
     ${msg && html`<p class="dim" role="status">${msg}</p>`}
   </section></main>`;
+}
+
+// Notes from bringing the 1.x list over (a link with no season to go on, a second rating…), shown once after it worked.
+// Closing it is remembered per migration (its time).
+function MigrationNotes() {
+  const [closed, setClosed] = useState(() => ls.get("migrationNotesSeen"));
+  const at = useStore(s => migrationView(s.status, closed).notice?.at ?? null);
+  if (at == null) return null;
+  const m = store.status.migration;
+  const close = () => { ls.set("migrationNotesSeen", String(at)); setClosed(String(at)); };
+  return html`<section class="mignotes" role="status">
+    <h3>Your 1.x list is here</h3>
+    <p class="dim">A few things didn't fit 2.0 exactly, so they were kept in the notes:</p>
+    <ul>${m.notes.map(n => html`<li>${n}</li>`)}</ul>
+    <button type="button" class="btn-lite" onClick=${close}>Got it</button>
+  </section>`;
 }
 
 function App() {
@@ -162,7 +190,7 @@ function App() {
   const [adding, setAdding] = useState(null);    // "anime" | "manga" | null
   const [matching, setMatching] = useState(null);
   const [update, setUpdate] = useState(null);
-  const failed = useStore(s => s.status?.migration?.ok === false ? s.status.migration : null);   // not the whole status: it changes every poll
+  const failedAt = useStore(s => migrationView(s.status).lockout?.at ?? null);   // a plain value: status changes every poll
   const layout = useStore(s => s.settings.layout);
 
   const go = v => {
@@ -198,7 +226,7 @@ function App() {
     document.body.classList.toggle("full-cards", full);
   }, [layout]);
 
-  if (failed) return html`<${MigrationError} m=${failed} />`;
+  if (failedAt != null) return html`<${MigrationError} m=${store.status.migration} />`;
 
   const inAnime = ANIME_VIEWS.includes(route.view);
   const top = inAnime ? "anime" : route.view;
@@ -224,6 +252,7 @@ function App() {
         { key: "list", label: "My anime" }, { key: "discover", label: "Discover" }, { key: "calendar", label: "Calendar" }, { key: "stats", label: "Stats" }]} />`}
       ${route.view === "manga" && html`<${Tabs} id="msub" variant="seg" class="dmodes subnav" label="Manga" value=${route.mSub} onChange=${goManga} items=${[
         { key: "list", label: "My manga" }, { key: "discover", label: "Discover" }, { key: "stats", label: "Stats" }]} />`}
+      <${MigrationNotes} />
       ${page}
     </main>
     <${MascotHead} />

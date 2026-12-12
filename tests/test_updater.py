@@ -8,6 +8,7 @@ import tempfile
 import threading
 import unittest
 import zipfile
+from contextlib import redirect_stdout
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from unittest import mock
 
@@ -261,8 +262,42 @@ class UpdaterTest(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(self.root, "data", "Anime Watch List (before 2.0).xlsx")))
         self.assertEqual(read(other, "Anime Watch List.xlsx"), "already there")   # never overwritten
         self.assertEqual(read(other, "Anime Watch List (before 2.0).xlsx"), "other anime")
-        self.assertEqual(read(other, "animus.db"), "db")
+        # animus.db goes aside, so the next 2.0 start brings the list over again from the sheets 1.x keeps using
+        self.assertFalse(os.path.exists(os.path.join(other, "animus.db")))
+        self.assertEqual(read(other, "animus.db.before-1.x"), "db")
+        self.assertFalse(os.path.exists(os.path.join(self.root, "data", "animus.db")))
+        self.assertEqual(read(self.root, "data/animus.db.before-1.x"), "my list")
+
+    def test_rollback_to_1x_replaces_an_older_aside_copy(self):
+        write(self.root, ".update-backup/server.py", 'VERSION = "1.6.1"\n')
+        write(self.root, "data/Anime Watch List (before 2.0).xlsx", "anime")
+        write(self.root, "data/animus.db-wal", "wal")
+        write(self.root, "data/animus.db.before-1.x", "older")
+        write(self.root, "data/animus.db.before-1.x-shm", "older shm")
+        updater.rollback(self.root, data_dir=os.path.join(self.root, "data"))
+        self.assertEqual(read(self.root, "data/animus.db.before-1.x"), "my list")
+        self.assertEqual(read(self.root, "data/animus.db.before-1.x-wal"), "wal")
+        self.assertFalse(os.path.exists(os.path.join(self.root, "data", "animus.db.before-1.x-shm")))
+        self.assertFalse(os.path.exists(os.path.join(self.root, "data", "animus.db-wal")))
+
+    def test_rollback_to_1x_without_a_sheet_keeps_the_database(self):
+        write(self.root, ".update-backup/server.py", 'VERSION = "1.6.1"\n')
+        updater.rollback(self.root, data_dir=os.path.join(self.root, "data"))
+        self.assertEqual(read(self.root, "data/animus.db"), "my list")   # 1.x has no list to go on with: 2.0's stays
+
+    def test_database_that_cant_move_now_moves_at_next_start(self):
+        write(self.root, ".update-backup/server.py", 'VERSION = "1.6.1"\n')
+        write(self.root, "data/Anime Watch List (before 2.0).xlsx", "anime")
+        data = os.path.join(self.root, "data")
+        with mock.patch.object(updater, "_move_db", side_effect=PermissionError("in use")), \
+                redirect_stdout(io.StringIO()):   # Windows: the file is open
+            updater.rollback(self.root, data_dir=data)
         self.assertEqual(read(self.root, "data/animus.db"), "my list")
+        self.assertTrue(os.path.exists(os.path.join(data, updater.GO_BACK_MARK)))
+        updater.finish_going_back([data])
+        self.assertFalse(os.path.exists(os.path.join(data, "animus.db")))
+        self.assertEqual(read(self.root, "data/animus.db.before-1.x"), "my list")
+        self.assertFalse(os.path.exists(os.path.join(data, updater.GO_BACK_MARK)))
 
     def test_rollback_to_2x_keeps_sheet_names(self):
         self.serve(make_zip())
@@ -318,6 +353,7 @@ class UpdateApiTest(unittest.TestCase):
         db.open_db(os.path.join(self.tmp.name, "animus.db"))
 
     def tearDown(self):
+        updater.RESTART_PENDING[0] = False   # this process "restarts" between tests
         db.close()
         self.tmp.cleanup()
 
@@ -348,6 +384,19 @@ class UpdateApiTest(unittest.TestCase):
                 self.assertTrue(os.path.exists(os.path.join(self.tmp.name, ".update-backup", "server.py")))
             resp = self.call("POST", "/api/update/rollback")   # the lock is free again
             self.assertEqual(resp.status, 200)
+
+    def test_nothing_more_once_a_restart_is_on_its_way(self):
+        write(self.tmp.name, ".update-backup/server.py", 'VERSION = "1.6.1"\n')
+        with mock.patch.object(updater.paths, "APP_ROOT", self.tmp.name), \
+                mock.patch.object(updater, "restart_soon") as restart:
+            self.assertEqual(self.call("POST", "/api/update/rollback").status, 200)
+            write(self.tmp.name, ".update-backup/server.py", 'VERSION = "2.0.0"\n')
+            for path in ("/api/update/apply", "/api/update/rollback"):
+                resp = self.call("POST", path)
+                self.assertEqual(resp.status, 409, path)
+                self.assertIn("restarting", json.loads(resp.body)["error"])
+        restart.assert_called_once()
+        self.assertEqual(read(self.tmp.name, ".update-backup/server.py"), 'VERSION = "2.0.0"\n')
 
     def test_rollback_restarts(self):
         write(self.tmp.name, ".update-backup/server.py", 'VERSION = "1.6.1"\n')

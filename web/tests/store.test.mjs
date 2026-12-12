@@ -2,10 +2,12 @@
 // whose replies the test releases in any order.
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { register } from "node:module";
+import * as nodeModule from "node:module";
 
 const WEB = new URL("../", import.meta.url).href;   // .../web/
-register("data:text/javascript," + encodeURIComponent(`
+const toWeb = spec => spec.startsWith("/web/") ? WEB + spec.slice(5) : spec;
+if (nodeModule.registerHooks) nodeModule.registerHooks({ resolve: (spec, ctx, next) => next(toWeb(spec), ctx) });
+else nodeModule.register("data:text/javascript," + encodeURIComponent(`
   export async function resolve(spec, ctx, next) {
     if (spec.startsWith("/web/")) return next(${JSON.stringify(WEB)} + spec.slice(5), ctx);
     return next(spec, ctx);
@@ -123,4 +125,13 @@ test("keepalive only for bodies under 60000 bytes, not characters", async () => 
   const send = notes => { S.saveSettings({ notes }); const c = calls.pop(); c.ok({}); return c.opt.keepalive; };
   assert.equal(send("a".repeat(50000)), true);
   assert.equal(send("é".repeat(40000)), undefined);   // 40000 characters, 80000 bytes
+});
+
+test("Undo from a toast names its change; the server refuses another one", async () => {
+  const p = S.undo(7);
+  const c = calls.pop();
+  assert.equal(c.url, "/api/undo");
+  assert.deepEqual(c.body, { event_id: 7 });
+  c.fail(409, { error: "Only the latest change can be undone." });
+  assert.equal(await p, null);
 });

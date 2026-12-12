@@ -19,22 +19,20 @@ def check(req):
 @route("POST", "/api/update/apply")
 def apply(req):
     try:
-        ver = updater.apply_update()
+        ver = updater.apply_update(restart=True)
     except updater.Busy as e:
         raise ApiError(409, str(e))
     except Exception as e:
         raise ApiError(400, str(e) or "the update failed")
-    updater.restart_soon()
     return {"ok": True, "version": ver}
 
 
 @route("POST", "/api/update/rollback")
 def rollback(req):
     try:
-        updater.rollback()
+        updater.rollback(restart=True)
     except (updater.NoBackup, updater.Busy) as e:
         raise ApiError(409, str(e))
     except Exception as e:
         raise ApiError(400, str(e) or "going back failed")
-    updater.restart_soon()
     return {"ok": True}

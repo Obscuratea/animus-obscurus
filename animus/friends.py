@@ -152,11 +152,12 @@ def relay_status():
             "code": "animus:" + rid if share and rid else "", "error": relay_state["err"], "pushed": relay_state["pushed"]}
 
 
-def relay_push(force=False):
-    """Send my recommendations when they changed (or once a day, so the relay keeps them)."""
+def relay_push(force=False, background=False):
+    """Send my recommendations when they changed (or once a day, so the relay keeps them). `background`: the relay loop
+    (missing covers use AniList's background tries); a push for a click on the page doesn't wait on those."""
     if not db.setting("share") or not db.setting("relay_id"):
         return False
-    _, doc = export_recs(background=True)
+    _, doc = export_recs(background=background)
     body = json.dumps(doc, separators=(",", ":")).encode()
     h = hashlib.sha256(body).hexdigest()
     if not force and h == relay_state["hash"] and time.time() - relay_state["pushed"] < 86400:
@@ -237,7 +238,7 @@ def relay_loop():
         if not relay_url():
             continue
         try:
-            relay_push()
+            relay_push(background=True)
             if time.time() - last_pull > 3 * 3600:
                 last_pull = time.time()
                 relay_refresh()

@@ -143,6 +143,8 @@ def build_media(v1):
         return media.setdefault(int(i), {"type": mtype})
 
     for ent in v1["seasons"].values():
+        if not _seasons_ok(ent):
+            continue
         at = _int(ent.get("at"))
         for s in ent.get("seasons") or []:
             nxt_id = _next_part(s)
@@ -245,9 +247,23 @@ def match_of(v1, name):
     return v1["covers"].get(name)
 
 
+def _seasons_ok(ent):
+    """A seasons.json entry 1.x wrote: v4 (1.5+), v3 (1.4.2), v2 (1.4.0-1.4.1) or no "v" (1.3.x). They all hold
+    seasons -> parts -> {id, episodes}; only v4 has "rel"."""
+    v = ent.get("v")
+    if v is not None and (isinstance(v, bool) or not isinstance(v, int) or not 1 <= v <= SEASONS_V):
+        return False
+    ss = ent.get("seasons")
+    return isinstance(ss, list) and all(
+        isinstance(s, dict) and isinstance(s.get("parts") or [], list)
+        and all(isinstance(p, dict) and isinstance(p.get("id"), int) and not isinstance(p.get("id"), bool)
+                and (p.get("episodes") is None or isinstance(p.get("episodes"), int)) for p in s.get("parts") or [])
+        for s in ss)
+
+
 def seasons_of(v1, name):
     ent = v1["seasons"].get(name)
-    if ent and ent.get("v") == SEASONS_V and v1["covers"].get(name) is not None:
+    if ent and _seasons_ok(ent) and v1["covers"].get(name) is not None:
         ss = [s for s in ent.get("seasons") or [] if s.get("parts")]
         return ss or None
     return None
@@ -255,7 +271,7 @@ def seasons_of(v1, name):
 
 def rel_of(v1, name):
     ent = v1["seasons"].get(name)
-    if ent and ent.get("v") == SEASONS_V and v1["covers"].get(name) is not None:
+    if ent and _seasons_ok(ent) and v1["covers"].get(name) is not None:
         return [i for i in (ent.get("rel") or []) if isinstance(i, int)]
     return []
 
@@ -564,6 +580,14 @@ def plan_anime_group(v1, plan, rows, now):
     override = {"on hold": "hold", "dropped": "dropped"}.get(main["status"])
     if override is None and finished_unknown:
         override = "finished"
+    # Progress past the seasons 1.x had saved (or a show it never linked seasons for): kept per show until the resolver
+    # links the seasons, then spread over them (library.sync_chain), as step 4 does here.
+    v1_progress = None
+    main_e, mp = row_entry[id(main)][0], parse_prog(main["progress"])
+    if main_e["kind"] == "season" and main_e["media_id"] is not None and mp and mp[0] > len(chain) \
+            and (chain or mp[0] > 1 or mp[1] > 0 or main["status"] == "finished"):
+        v1_progress = {"prog": main["progress"], "status": main["status"],
+                       "override": "finished" if override == "finished" and finished_unknown else None}
     root = chain[0]["parts"][0]["id"] if chain else next((mid_of[it["name"]] for it in [main] + rows if mid_of[it["name"]]), None)
     show = {"type": "anime", "title": main["name"], "aliases": [n for n in dict.fromkeys(names) if n != main["name"]],
             "root_media": root, "pinned": int(any(it["pinned"] for it in rows)), "rec": int(any(it["rec"] for it in rows)),
@@ -571,7 +595,7 @@ def plan_anime_group(v1, plan, rows, now):
             "override": override,
             "cover_url": main["cover"] or next((it["cover"] for it in rows if it["cover"]), "") or None,
             "added_at": first or now, "updated_at": last or now, "chain_at": chain_at if chain else None,
-            "entries": entries, "chain": chain}
+            "entries": entries, "chain": chain, "v1_progress": v1_progress}
     idx = len(plan.shows)
     plan.shows.append(show)
     for n in names:
@@ -745,6 +769,11 @@ def write_plan(c, plan, merge):
                          s["chain_at"]))
         sid = cur.lastrowid
         show_ids.append(sid)
+        if s.get("v1_progress"):
+            left = {str(e["media_id"]): e["watched"] for e in s["entries"] if e["media_id"] is not None}
+            c.execute("INSERT OR REPLACE INTO meta(key, value) VALUES(?, ?)",
+                      (f"v1_progress:{sid}", db.jdump(dict(s["v1_progress"], t=int(time.time()), root=s["root_media"],
+                                                           left=left))))
         for e in s["entries"]:
             c.execute("INSERT INTO entries(show_id, media_id, query, kind, season, part, position, counted, on_list, "
                       "user_placed, watched, link, rating, notes, match_conf, match_manual, match_ok, match_search, match_v, "
@@ -861,10 +890,12 @@ def already_migrated(v1_dir, c=None):
 AUTO = object()
 
 
-def migrate(v1_dir, conn=None, dry_run=False, data_dir=AUTO, rename=True):
+def migrate(v1_dir, conn=None, dry_run=False, data_dir=AUTO, rename=True, record=True):
     """Move a 1.x data folder into the database in one transaction and return a MigrationReport.
     Cover images go to <data_dir>/covers (default: the app's data folder; None skips them).
-    On any error nothing is written (except the report itself, kept in meta for the page) and the 1.x files are untouched."""
+    `record`: keep the report in meta for the page (the automatic first-start migration). "Bring in an older Animus
+    folder" passes False: its report is only its answer.
+    On any error nothing is written (except a recorded report) and the 1.x files are untouched."""
     v1_dir = os.path.abspath(v1_dir)
     c = conn if conn is not None else db.conn()
     plan = None
@@ -884,12 +915,13 @@ def migrate(v1_dir, conn=None, dry_run=False, data_dir=AUTO, rename=True):
             c.execute("INSERT OR REPLACE INTO meta(key, value) VALUES('migrated_folders', ?)",
                       (db.jdump(folders + [os.path.realpath(v1_dir)]),))
             c.execute("INSERT OR REPLACE INTO meta(key, value) VALUES('migrated_from', ?)", (db.jdump(v1_dir),))
-            c.execute("INSERT OR REPLACE INTO meta(key, value) VALUES('migration_report', ?)", (db.jdump(report),))
+            if record:
+                c.execute("INSERT OR REPLACE INTO meta(key, value) VALUES('migration_report', ?)", (db.jdump(report),))
     except Exception as e:
         traceback.print_exc()
         msg = str(e) if isinstance(e, MigrationError) else f"{type(e).__name__}: {e}"
         report = report_for(v1_dir, plan, ok=False, error=msg, notes=plan.notes if plan else [])
-        if not dry_run:
+        if not dry_run and record:
             try:
                 with _write(c, False):
                     c.execute("INSERT OR REPLACE INTO meta(key, value) VALUES('migration_report', ?)", (db.jdump(report),))
@@ -913,6 +945,7 @@ def migrate(v1_dir, conn=None, dry_run=False, data_dir=AUTO, rename=True):
         extra += _rename_sheets(v1)
     if extra:
         report["notes"] += extra
+    if extra and record:
         with _write(c, False):
             c.execute("INSERT OR REPLACE INTO meta(key, value) VALUES('migration_report', ?)", (db.jdump(report),))
     return report
@@ -927,6 +960,12 @@ def wake_resolver():
             mod.wake()
     except Exception:
         traceback.print_exc()
+
+
+def retrying_first_start(v1_dir):
+    """Whether bringing in this folder is "Try again" after the automatic migration of it failed."""
+    rep = db.meta("migration_report")
+    return isinstance(rep, dict) and rep.get("ok") is False and same_folder(rep.get("from"), v1_dir)
 
 
 def find_v1(app_root, data_dir):

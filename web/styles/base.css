@@ -196,3 +196,8 @@ body.nomascot #xfer { top: 78px; }
 #resolvePill::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--accent); border-right-color: transparent; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { #resolvePill::before { animation: none; } }
+/* Notes from bringing the 1.x list over, shown once */
+.mignotes { margin: 0 auto 16px; max-width: 760px; padding: 14px 18px; border-radius: 16px; background: var(--panel); }
+.mignotes h3 { margin: 0 0 4px; font: 700 16px var(--sans); }
+.mignotes p.dim { margin: 0 0 6px; color: var(--dim); font-size: 13px; }
+.mignotes ul { margin: 0 0 10px; padding-left: 20px; font-size: 13px; max-height: 220px; overflow: auto; }

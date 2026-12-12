@@ -61,7 +61,7 @@ function TabActions({ type, tab, shows, media, nav }) {
     for (const [into, from] of pairs) if (!(last = await act(api.mergeShows(into, from), { quiet: true }))) return;
     const ev = last?.event;
     toast(pairs.length > 1 ? `Combined ${pairs.length + dups.length} shows into ${dups.length}. Only the last one can be undone.` : ev?.label || "Combined",
-      ev?.undoable ? { undo: () => undo() } : {});
+      ev?.undoable ? { undo: () => undo(ev.id) } : {});
   };
   const rec = tab === "rec";
   if (!rec && !nDoubt && !dups.length) return null;

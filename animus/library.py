@@ -86,9 +86,11 @@ def show_status(show_row, entry_rows, media_by_id):
         if all(m is not None and _get(m, "status") == "NOT_YET_RELEASED" for m in ms):
             return "upcoming"
         return "plan"
-    if any(r is not None and w < r for r, w in zip(rel, watched)) or any(r is None and w > 0 for r, w in zip(rel, watched)):
+    # Only seasons you've started count: a new season that's out, airing or announced doesn't make it "watching".
+    started = [(e, r, w) for e, r, w in zip(counted, rel, watched) if w > 0]
+    if any(r is None or w < r for e, r, w in started):
         return "watching"
-    if any(_airing(_media_of(media_by_id, e)) or r is None for e, r in zip(counted, rel)):
+    if any(_airing(_media_of(media_by_id, e)) for e, r, w in started):
         return "caught"
     return "finished"
 

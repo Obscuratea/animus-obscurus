@@ -1254,7 +1254,7 @@
   }
  },
  {
-  "name": "caught up with an announced season",
+  "name": "finished: next season only announced",
   "show": {
    "id": 13,
    "type": "anime",
@@ -1379,7 +1379,7 @@
     "relations": []
    }
   },
-  "status": "caught",
+  "status": "finished",
   "posText": {
    "season": "S1 · E12 / 12",
    "overall": "Ep 12 / 12"
@@ -2249,6 +2249,273 @@
   "posText": {
    "season": "E4",
    "overall": "E4"
+  }
+ },
+ {
+  "name": "finished: next season out, not started",
+  "show": {
+   "id": 8,
+   "type": "anime",
+   "title": "Two seasons",
+   "aliases": [],
+   "root": 81,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": null,
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 111,
+     "media_id": 81,
+     "kind": "season",
+     "season": 1,
+     "part": 1,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 12,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    },
+    {
+     "id": 112,
+     "media_id": 82,
+     "kind": "season",
+     "season": 2,
+     "part": 1,
+     "position": 1,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 0,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {
+   "81": {
+    "id": 81,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "FINISHED",
+    "titles": {
+     "en": "Show 81",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 12,
+    "released": 12,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/81",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   },
+   "82": {
+    "id": 82,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "FINISHED",
+    "titles": {
+     "en": "Show 82",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 12,
+    "released": 12,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/82",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   }
+  },
+  "status": "finished",
+  "posText": {
+   "season": "S2 · E0 / 12",
+   "overall": "Ep 12 / 24"
+  }
+ },
+ {
+  "name": "finished: next season airing, not started",
+  "show": {
+   "id": 8,
+   "type": "anime",
+   "title": "Two seasons",
+   "aliases": [],
+   "root": 81,
+   "pinned": false,
+   "rec": false,
+   "rating": null,
+   "notes": "",
+   "with": "",
+   "override": null,
+   "cover_url": null,
+   "added_at": 1790000000,
+   "updated_at": 1790000000,
+   "entries": [
+    {
+     "id": 111,
+     "media_id": 81,
+     "kind": "season",
+     "season": 1,
+     "part": 1,
+     "position": 0,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 12,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    },
+    {
+     "id": 112,
+     "media_id": 82,
+     "kind": "season",
+     "season": 2,
+     "part": 1,
+     "position": 1,
+     "counted": true,
+     "on_list": true,
+     "user_placed": false,
+     "watched": 0,
+     "link": "",
+     "rating": null,
+     "notes": "",
+     "query": "",
+     "match": {
+      "conf": 1,
+      "manual": false,
+      "ok": false,
+      "search": null
+     }
+    }
+   ]
+  },
+  "media": {
+   "81": {
+    "id": 81,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "FINISHED",
+    "titles": {
+     "en": "Show 81",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 12,
+    "released": 12,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": null,
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/81",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   },
+   "82": {
+    "id": 82,
+    "type": "ANIME",
+    "format": "TV",
+    "status": "RELEASING",
+    "titles": {
+     "en": "Show 82",
+     "ro": null,
+     "jp": null
+    },
+    "synonyms": [],
+    "episodes": 12,
+    "released": 4,
+    "chapters": null,
+    "volumes": null,
+    "country": "JP",
+    "next": {
+     "episode": 5,
+     "at": 1793973600
+    },
+    "cover": null,
+    "cover_xl": null,
+    "url": "https://anilist.co/anime/82",
+    "year": 2020,
+    "start": {
+     "year": 2020,
+     "month": 1,
+     "day": 1
+    },
+    "genres": [],
+    "tags": [],
+    "relations": []
+   }
+  },
+  "status": "finished",
+  "posText": {
+   "season": "S2 · E0 / 4 so far",
+   "overall": "Ep 12 / 16"
   }
  }
 ]

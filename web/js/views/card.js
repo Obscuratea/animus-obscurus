@@ -183,7 +183,7 @@ function Badge({ v, type }) {
   if (v.behind > 13) return html`<span class="badge">${v.behind} to go</span>`;
   if (v.airing && v.behind === 0) return html`<span class="badge">Caught up</span>`;
   if (v.airing && !air && v.status !== "upcoming") return html`<span class="badge">Airing · E${v.airing.next.episode} ${inText(v.airing.next.at)}</span>`;
-  if (v.status === "caught" && v.upcoming) return html`<span class="badge">${entryTitle(v.upcoming, store.media) || "More"} announced</span>`;
+  if ((v.status === "caught" || v.status === "finished") && v.upcoming) return html`<span class="badge">${entryTitle(v.upcoming, store.media) || "More"} announced</span>`;
   if (v.cur && v.pos?.total != null && v.status === "watching") return html`<span class="badge">${v.pos.total - v.pos.ep} left</span>`;
   return null;
 }

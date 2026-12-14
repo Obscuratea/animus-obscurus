@@ -13,6 +13,7 @@ from contextlib import redirect_stderr, redirect_stdout
 import animus.api  # noqa: F401  (registers the routes)
 from animus import backup, db, http as router, migrate, paths
 from tests.v1_helpers import DEV
+from tests.test_updater import CUR
 
 TABLES = ("shows", "entries", "media", "events", "settings", "friends")
 
@@ -53,7 +54,7 @@ class Roundtrip(Base):
         data = backup.make_backup()
         with zipfile.ZipFile(io.BytesIO(data)) as z:
             self.assertEqual(sorted(z.namelist()), ["about.txt", "animus.db"])
-            self.assertTrue(z.read("about.txt").startswith(b"Animus Obscurus 2.0.0 backup, "))
+            self.assertTrue(z.read("about.txt").startswith(f"Animus Obscurus {CUR} backup, ".encode()))
         with db.tx() as c:   # change things after the backup
             c.execute("DELETE FROM shows WHERE title = 'ONE PIECE'")
             c.execute("UPDATE entries SET watched = 99")

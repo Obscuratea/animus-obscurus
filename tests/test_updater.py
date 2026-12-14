@@ -13,11 +13,15 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from unittest import mock
 
 from animus import db, updater
+from animus import VERSION
+
+CUR = VERSION   # this app
+NEXT = ".".join(VERSION.split(".")[:2] + [str(int(VERSION.split(".")[2]) + 1)])   # a newer release
 
 TOP = "Animus Obscurus"
 
 
-def make_zip(version="2.0.1", extra=None, drop=()):
+def make_zip(version=NEXT, extra=None, drop=()):
     """An Update zip like build_windows.py makes; `extra` adds or replaces files, `drop` leaves some out."""
     files = {
         "server.py": f'VERSION = "{version}"\nprint("new server")\n',
@@ -45,7 +49,7 @@ def make_zip(version="2.0.1", extra=None, drop=()):
 class FakeRelease:
     """GitHub's "latest release" answer and its two assets, served on 127.0.0.1."""
 
-    def __init__(self, blob, version="2.0.1", sha=None):
+    def __init__(self, blob, version=NEXT, sha=None):
         self.files = {"/zip": blob, "/zip.sha256": ((sha or hashlib.sha256(blob).hexdigest()) + "\n").encode()}
         self.version = version
         fake = self
@@ -105,14 +109,14 @@ def snapshot(root):
 
 
 def installed_v2(root):
-    """A 2.0.0 app folder with a portable data folder beside it."""
-    write(root, "server.py", 'VERSION = "2.0.0"\n')
+    """An app folder of this version with a portable data folder beside it."""
+    write(root, "server.py", f'VERSION = "{CUR}"\n')
     write(root, "index.html", "old stub")
-    write(root, "animus/__init__.py", 'VERSION = "2.0.0"\n')
+    write(root, "animus/__init__.py", f'VERSION = "{CUR}"\n')
     write(root, "animus/old_module.py", "x = 1\n")
     write(root, "web/index.html", "old page")
     write(root, "template/Anime Watch List.xlsx", "old xlsx")
-    write(root, "CHANGELOG.txt", "## 2.0.0\n")
+    write(root, "CHANGELOG.txt", f"## {CUR}\n")
     write(root, "portable", "")
     write(root, "data/animus.db", "my list")
     write(root, "data/covers/1.jpg", "img")
@@ -143,7 +147,7 @@ class UpdaterTest(unittest.TestCase):
         self.serve(make_zip())
         info = updater.update_info()
         self.assertTrue(info["available"])
-        self.assertEqual((info["current"], info["latest"], info["notes"], info["error"]), ("2.0.0", "2.0.1", "notes here", ""))
+        self.assertEqual((info["current"], info["latest"], info["notes"], info["error"]), (CUR, NEXT, "notes here", ""))
         self.assertTrue(info["auto"])
 
     def test_unreachable_release(self):
@@ -156,7 +160,7 @@ class UpdaterTest(unittest.TestCase):
     def test_installs_whole_app(self):
         self.serve(make_zip())
         data_before = {k: v for k, v in snapshot(self.root).items() if k.startswith("data")}
-        self.assertEqual(updater.apply_update(self.root), "2.0.1")
+        self.assertEqual(updater.apply_update(self.root), NEXT)
         self.assertIn("new server", read(self.root, "server.py"))
         self.assertEqual(read(self.root, "web/index.html"), "<!DOCTYPE html><title>new page</title>")
         self.assertTrue(os.path.exists(os.path.join(self.root, "animus", "app.py")))
@@ -165,7 +169,7 @@ class UpdaterTest(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(self.root, "UPDATE.txt")))
         self.assertFalse(os.path.exists(os.path.join(self.root, ".update-new")))
         self.assertEqual(read(self.root, ".update-backup/animus/old_module.py"), "x = 1\n")
-        self.assertEqual(read(self.root, ".update-backup/server.py"), 'VERSION = "2.0.0"\n')
+        self.assertEqual(read(self.root, ".update-backup/server.py"), f'VERSION = "{CUR}"\n')
         self.assertEqual({k: v for k, v in snapshot(self.root).items() if k.startswith("data")}, data_before)
         self.assertFalse(os.path.exists(os.path.join(self.root, "data", "settings.json")))   # the zip's data/ is ignored
 
@@ -222,14 +226,14 @@ class UpdaterTest(unittest.TestCase):
         self.serve(make_zip())
         with self.assertRaisesRegex(ValueError, "git working copy"):
             updater.apply_update(self.root)
-        self.assertEqual(read(self.root, "server.py"), 'VERSION = "2.0.0"\n')
+        self.assertEqual(read(self.root, "server.py"), f'VERSION = "{CUR}"\n')
 
     def test_rollback_after_update(self):
         self.serve(make_zip())
         updater.apply_update(self.root)
         self.assertTrue(updater.has_backup(self.root))
         updater.rollback(self.root)
-        self.assertEqual(read(self.root, "server.py"), 'VERSION = "2.0.0"\n')
+        self.assertEqual(read(self.root, "server.py"), f'VERSION = "{CUR}"\n')
         self.assertEqual(read(self.root, "animus/old_module.py"), "x = 1\n")
         self.assertFalse(os.path.exists(os.path.join(self.root, "animus", "app.py")))
         self.assertEqual(read(self.root, "data/animus.db"), "my list")
@@ -325,14 +329,14 @@ class PackagingTest(unittest.TestCase):
         spec.loader.exec_module(bw)
         with tempfile.TemporaryDirectory() as tmp:
             root = os.path.join(tmp, "src")
-            for rel, text in (("server.py", 'VERSION = "2.0.1"\n'), ("index.html", "stub"), ("animus/__init__.py", 'VERSION = "2.0.1"\n'),
+            for rel, text in (("server.py", f'VERSION = "{NEXT}"\n'), ("index.html", "stub"), ("animus/__init__.py", f'VERSION = "{NEXT}"\n'),
                               ("animus/api/system.py", ""), ("animus/__pycache__/x.cpython-312.pyc", "pyc"), ("animus/notes.txt", ""),
                               ("web/index.html", "page"), ("web/js/app.js", ""), ("web/tests/model.test.mjs", ""),
-                              ("template/Anime Watch List.xlsx", "x"), ("CHANGELOG.md", "## 2.0.1\n"), ("tests/test_x.py", ""),
+                              ("template/Anime Watch List.xlsx", "x"), ("CHANGELOG.md", f"## {NEXT}\n"), ("tests/test_x.py", ""),
                               ("data/animus.db", "mine"), ("README.md", "")):
                 write(root, rel, text)
             path = bw.build_update(root, os.path.join(tmp, "dist"))
-            self.assertTrue(path.endswith("Animus-Obscurus-Update-v2.0.1.zip"))
+            self.assertTrue(path.endswith(f"Animus-Obscurus-Update-v{NEXT}.zip"))
             with zipfile.ZipFile(path) as z:
                 names = sorted(z.namelist())
             self.assertEqual(names, sorted(f"{TOP}/{n}" for n in (
@@ -344,7 +348,7 @@ class PackagingTest(unittest.TestCase):
                 self.assertEqual(f.read().strip(), hashlib.sha256(blob).hexdigest())
             rels = updater.boot().unpack(blob, os.path.join(tmp, "check"))
             self.assertNotIn("UPDATE.txt", rels)
-            self.assertEqual(updater.boot().staged_version(os.path.join(tmp, "check")), "2.0.1")
+            self.assertEqual(updater.boot().staged_version(os.path.join(tmp, "check")), NEXT)
 
 
 class UpdateApiTest(unittest.TestCase):
@@ -390,13 +394,13 @@ class UpdateApiTest(unittest.TestCase):
         with mock.patch.object(updater.paths, "APP_ROOT", self.tmp.name), \
                 mock.patch.object(updater, "restart_soon") as restart:
             self.assertEqual(self.call("POST", "/api/update/rollback").status, 200)
-            write(self.tmp.name, ".update-backup/server.py", 'VERSION = "2.0.0"\n')
+            write(self.tmp.name, ".update-backup/server.py", f'VERSION = "{CUR}"\n')
             for path in ("/api/update/apply", "/api/update/rollback"):
                 resp = self.call("POST", path)
                 self.assertEqual(resp.status, 409, path)
                 self.assertIn("restarting", json.loads(resp.body)["error"])
         restart.assert_called_once()
-        self.assertEqual(read(self.tmp.name, ".update-backup/server.py"), 'VERSION = "2.0.0"\n')
+        self.assertEqual(read(self.tmp.name, ".update-backup/server.py"), f'VERSION = "{CUR}"\n')
 
     def test_rollback_restarts(self):
         write(self.tmp.name, ".update-backup/server.py", 'VERSION = "1.6.1"\n')

@@ -1,5 +1,9 @@
 # Animus Obscurus: what's new since your first copy
 
+## 2.0.1
+**Fixed**
+- **Watching only holds what you're watching.** A show you finished no longer moves to Watching because a new season was announced, came out or started airing. It stays in Finished (the card still says the new season is coming) until you mark an episode of the new season.
+
 ## 2.0.0
 A rebuilt Animus. Everything from 1.6 is still here; what's underneath is new.
 

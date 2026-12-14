@@ -58,7 +58,7 @@ For a show, over its entries in `position` order, using `counted` entries only:
 - `released(e)`: anime: the media's `released` (episodes out so far; null if unknown or not out). Manga: `chapters` if the media status is FINISHED, else null. Unmatched entries: null.
 - `done(e)`: `released(e) != null and watched >= released(e)`.
 - `cur`: first counted entry with `released != null` and not done.
-- Status, first match wins: `override` if set (`hold`, `dropped`, `finished`); `upcoming` if nothing watched and every counted entry is matched and its media status is NOT_YET_RELEASED; `plan` if nothing watched; `watching` if `cur` exists, or if any counted entry has `released == null` and `watched > 0` (unknown length); `caught` if any counted entry is airing (`next` set) or not out yet; else `finished`.
+- Status, first match wins: `override` if set (`hold`, `dropped`, `finished`); `upcoming` if nothing watched and every counted entry is matched and its media status is NOT_YET_RELEASED; `plan` if nothing watched; Only started entries (`watched > 0`) count from here: `watching` if a started entry isn't done (`watched < released`, or `released == null`); `caught` if a started entry is airing (`next` set); else `finished`. A new season that's out, airing or announced but not started never makes a show watching.
 - A show with no counted entries is `plan`.
 Page tabs: Watching (watching + caught), On hold, Plan to watch, Upcoming, Finished, Dropped, Recommended (rec), All, Airing (any entry airing, any status except upcoming). Manga labels: Reading, Caught up, Plan to read, Upcoming, On hold, Finished, Dropped.
 

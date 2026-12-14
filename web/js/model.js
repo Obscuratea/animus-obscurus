@@ -48,9 +48,10 @@ export function status(show, media) {
   const anyWatched = counted.some(e => e.watched > 0);
   if (!anyWatched && counted.every(e => mediaOf(media, e.media_id)?.status === "NOT_YET_RELEASED")) return "upcoming";
   if (!anyWatched) return "plan";
-  const cur = counted.some((e, i) => rel[i] != null && e.watched < rel[i]);
-  if (cur || counted.some((e, i) => rel[i] == null && e.watched > 0)) return "watching";
-  if (counted.some((e, i) => mediaOf(media, e.media_id)?.next || rel[i] == null)) return "caught";
+  // Only seasons you've started count: a new season that's out, airing or announced doesn't make it "watching".
+  const started = counted.map((e, i) => [e, rel[i]]).filter(([e]) => e.watched > 0);
+  if (started.some(([e, r]) => r == null || e.watched < r)) return "watching";
+  if (started.some(([e]) => mediaOf(media, e.media_id)?.next)) return "caught";
   return "finished";
 }
 
